@@ -1,0 +1,26 @@
+---
+page_id: attach-company-list
+language: en
+title: "Attaching a company list to the chat"
+applies_to: [AGENT_TOOLS_ENABLED]
+since: "1.10.0"
+---
+You can attach a company list to a chat with the paperclip icon in the text box. A panel with the file name appears, which you can close with the X.
+
+The button accepts .txt, .md, .csv, .xlsx and .pdf. The file stays tied to that chat.
+
+With a list attached you can ask, for example, to:
+
+- **recognize the companies** in the database (CSV, XLSX or plain text, one company per line): Retriva removes duplicates and tells apart the companies found, the ambiguous ones and the ones not found;
+- **check whether they were already addressed** by a campaign (see *Checking whether companies were already addressed*);
+- **qualify** the companies against the ACP (see *How ACP qualification works*);
+- **import** an ERP file or a campaign history (see *Importing an ERP file*).
+
+Limits for recognizing companies: files up to 10 MiB and, by default, up to 5000 rows; if the file is longer, the answer says so.
+
+**Note.** While a list is attached, every message in the chat uses the company database tools, including questions about documents. To ask a question about documents, first remove the list with the X on the panel.
+
+## Sources
+- retriva-webui/src/features/chat/components/ChatContainer.tsx (accept=".txt,.md,.csv,.xlsx,.pdf"; attachment panel; agent mode with session and attachment)
+- retriva-crm-assistant/specs/044-company-list-attachment-resolution/spec.md §2, §3.1 (formats, deduplication, results, 10 MiB and 5000-row limits)
+- retriva-gateway/specs/050-capability-grounded-multi-plane-routing/spec.md §10.3 (every turn of a chat with an attachment uses the full tools)

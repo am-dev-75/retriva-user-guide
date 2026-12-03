@@ -2,6 +2,9 @@
 # Only uppercase flag names are read, and only as true/false; values are
 # never stored or printed. Generate it from the deployment's .env with:
 #   grep -E '^(export )?[A-Z][A-Z0-9_]*_ENABLED=' .env > guide-flags.env
-AGENT_PLANE_HINT_ENABLED=true
+# Pages declare the flags they depend on in `applies_to`; a flag that a
+# page names must appear here (the validator rejects an undeclared flag).
+AGENT_TOOLS_ENABLED=true
+AGENT_ACP_TOOLS_ENABLED=true
 AGENT_CRM_PRESENCE_TOOLS_ENABLED=true
-AGENT_KB_TOOL_ENABLED=false
+DYNAMIC_INGESTION_ENABLED=true
