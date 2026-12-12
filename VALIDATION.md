@@ -35,6 +35,7 @@ that the page is meant to answer.
 | `languages` | none | PROPOSED_AWAITING_OWNER_VALIDATION | kb_036 |
 | `limits` | none | PROPOSED_AWAITING_OWNER_VALIDATION | none (scope page) |
 | `glossary` | none | PROPOSED_AWAITING_OWNER_VALIDATION | kb_014, kb_028, cx_018 |
+| `organization-edits` | `AGENT_TOOLS_ENABLED`, `CHANGE_SETS_ENABLED` | PROPOSED_AWAITING_OWNER_VALIDATION | none (Spec 054) |
 
 ## Statements that depend on work not yet released
 
