@@ -17,7 +17,7 @@ Si possono fare cinque correzioni:
 
 Ritirare un alias, chiudere un ruolo e correggere un campo chiedono una seconda conferma che nomina l'azienda.
 
-Non si possono cambiare da chat il nome legale, la partita IVA e gli altri identificativi, i domini, le esclusioni, né unire due aziende. Dove sono attive le correzioni dirette (pagina *Correggere i dati con un'istruzione SQL*), anche il nome legale e i domini si possono correggere in quel modo.
+Con queste correzioni non si possono cambiare il nome legale, la partita IVA e gli altri identificativi, i domini e le esclusioni. Per due schede della stessa azienda, unirle, eliminarne o archiviarne una, vedi la pagina *Gestire le aziende duplicate*. Dove sono attive le correzioni dirette (pagina *Correggere i dati con un'istruzione SQL*), anche il nome legale e i domini si possono correggere in quel modo.
 
 **Esempio.** Un'azienda ha cambiato nome ma ha mantenuto la partita IVA. Scrivi: «Aggiungi l'alias "Beta Telecom Srl a socio unico" all'azienda con partita IVA IT12345678903, aggiungi il ruolo CUSTOMER e imposta il paese IT». Retriva trova l'azienda e prepara tre modifiche: il nome legale resta quello registrato, il nuovo nome diventa un alias, CUSTOMER si aggiunge a LEAD e il paese diventa IT.
 
@@ -26,4 +26,5 @@ Non si possono cambiare da chat il nome legale, la partita IVA e gli altri ident
 ## Fonti
 - retriva-core/specs/054-clear-import-review-and-organization-edits/spec.md §4, §5
 - retriva-crm-assistant/src/retriva_crm_assistant/change_set_operations.py (operazioni crm.add_organization_alias, crm.retire_organization_alias, crm.add_organization_role, crm.end_organization_role, crm.update_organization_fields)
+- retriva-core/specs/057-complete-organization-merge/spec.md §5–§8 (unione, eliminazione, archiviazione)
 - retriva-crm-assistant/src/retriva_crm_assistant/postgres/imports/review_view.py (adesso e dopo il commit)

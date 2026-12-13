@@ -17,7 +17,7 @@ Five corrections are available:
 
 Retiring an alias, ending a role and correcting a field ask for a second confirmation that names the organization.
 
-The legal name, the VAT number and other identifiers, domains and exclusions cannot be changed from chat, and two organizations cannot be merged. Where direct corrections are enabled (page *Correct data with an SQL statement*), the legal name and domains can be corrected that way too.
+These corrections cannot change the legal name, the VAT number and other identifiers, domains or exclusions. To merge two records of one company, or to delete or archive one, see the page *Handling duplicate organizations*. Where direct corrections are enabled (page *Correct data with an SQL statement*), the legal name and domains can be corrected that way too.
 
 **Example.** A company changed its name but kept its VAT number. Write: "Add the alias 'Beta Telecom Srl a socio unico' to the company with VAT number IT12345678903, add the role CUSTOMER and set the country to IT". Retriva finds the organization and prepares three changes: the legal name stays as registered, the new name becomes an alias, CUSTOMER is added next to LEAD and the country becomes IT.
 
@@ -26,4 +26,5 @@ The legal name, the VAT number and other identifiers, domains and exclusions can
 ## Sources
 - retriva-core/specs/054-clear-import-review-and-organization-edits/spec.md §4, §5
 - retriva-crm-assistant/src/retriva_crm_assistant/change_set_operations.py (operations crm.add_organization_alias, crm.retire_organization_alias, crm.add_organization_role, crm.end_organization_role, crm.update_organization_fields)
+- retriva-core/specs/057-complete-organization-merge/spec.md §5–§8 (merge, delete, archive)
 - retriva-crm-assistant/src/retriva_crm_assistant/postgres/imports/review_view.py (now and after commit)

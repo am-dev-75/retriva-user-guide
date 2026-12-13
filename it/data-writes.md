@@ -8,7 +8,7 @@ since: "1.10.0"
 Quando nessuna correzione guidata fa al caso tuo, puoi chiedere in chat una correzione diretta dei dati aziendali. Retriva la scrive come una sola istruzione SQL (INSERT, UPDATE o DELETE) su una tabella modificabile e la prepara nel pannello delle modifiche in attesa. Non cambia nulla finché una persona con il permesso non conferma.
 
 Le tabelle modificabili sono:
-- **aziende**, solo in modifica: nome legale, paese, indirizzo, città, regione, CAP, stato e "unita a";
+- **aziende**, solo in modifica: nome legale, paese, indirizzo, città, regione, CAP e stato (attiva, archiviata o cessata);
 - **nomi**, **domini**, **ruoli**, **indirizzi**, **recapiti** dell'azienda e **relazioni** tra aziende, che si possono anche aggiungere ed eliminare.
 
 Per sapere quali colonne puoi cambiare, chiedi a Retriva di descrivere la tabella.
@@ -20,7 +20,7 @@ Per sapere quali colonne puoi cambiare, chiedi a Retriva di descrivere la tabell
 
 Alcuni valori li imposta Retriva: gli identificativi delle righe nuove, i nomi e i domini normalizzati, l'impronta dell'indirizzo, la fonte (RETRIVA_CHAT) e chi ha confermato. Se aggiungi un dominio che appartiene già a un'altra azienda, la modifica viene rifiutata.
 
-Non si possono modificare in questo modo la partita IVA e gli altri identificativi, le esclusioni, le osservazioni, i punteggi finanziari, gli import, le campagne e gli ACP. Segnare un'azienda come unita a un'altra non sposta identificativi, domini e storia: Retriva te lo ricorda nell'anteprima.
+Non si possono modificare in questo modo la partita IVA e gli altri identificativi, le esclusioni, le osservazioni, i punteggi finanziari, gli import, le campagne e gli ACP, né unire due aziende: per i duplicati vedi la pagina *Gestire le aziende duplicate*.
 
 Una correzione cambia al massimo 200 righe; le modifiche in attesa di una conversazione, al massimo 1000. Ogni correzione confermata resta registrata, con l'istruzione, chi l'ha proposta e chi l'ha confermata, e le righe prima e dopo.
 
@@ -29,6 +29,7 @@ Una correzione cambia al massimo 200 righe; le modifiche in attesa di una conver
 - retriva-core/docs/adr/adr-053-generic-writes-declared-operation.md
 - retriva-core/src/retriva/data_access/write_service.py (preview, commit, limiti, audit)
 - retriva-core/src/retriva/data_access/sqlcheck.py (check_write)
-- retriva-crm-assistant/src/retriva_crm_assistant/data_writes.py (le sette tabelle, colonne modificabili, valori derivati, avviso sull'unione)
+- retriva-crm-assistant/src/retriva_crm_assistant/data_writes.py (le sette tabelle, colonne modificabili, valori derivati)
+- retriva-core/specs/057-complete-organization-merge/spec.md §10 ("unita a" non è più modificabile)
 - retriva-gateway/src/retriva_gateway/agent/data_tools.py (data_write_prompt_rule)
 - retriva-webui/src/features/change-sets/components/PreviewView.tsx (anteprima riga per riga)

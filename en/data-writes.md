@@ -8,7 +8,7 @@ since: "1.10.0"
 When no guided correction fits, you can ask in chat for a direct correction of the company data. Retriva writes it as one SQL statement (INSERT, UPDATE or DELETE) on a writable table and prepares it in the pending-changes panel. Nothing changes until a person with the permission commits it.
 
 The writable tables are:
-- **organizations**, update only: legal name, country, address, city, region, postal code, status and "merged into";
+- **organizations**, update only: legal name, country, address, city, region, postal code and status (active, archived or dissolved);
 - the company's **names**, **domains**, **roles**, **addresses**, **contact points** and the **relationships** between companies, which can also be added and deleted.
 
 To learn which columns you can change, ask Retriva to describe the table.
@@ -20,7 +20,7 @@ To learn which columns you can change, ask Retriva to describe the table.
 
 Retriva sets some values itself: the ids of new rows, the normalized names and domains, the address fingerprint, the source (RETRIVA_CHAT) and who committed. Adding a domain that already belongs to another company is refused.
 
-This way you cannot change VAT numbers and other identifiers, exclusions, observations, financial scores, imports, campaigns or ACPs. Marking a company as merged into another does not move identifiers, domains or history: Retriva reminds you in the preview.
+This way you cannot change VAT numbers and other identifiers, exclusions, observations, financial scores, imports, campaigns or ACPs, nor merge two companies: for duplicates see the page *Handling duplicate organizations*.
 
 One correction changes at most 200 rows; the pending changes of one conversation, at most 1000. Every committed correction is recorded with the statement, who proposed and who committed it, and the rows before and after.
 
@@ -29,6 +29,7 @@ One correction changes at most 200 rows; the pending changes of one conversation
 - retriva-core/docs/adr/adr-053-generic-writes-declared-operation.md
 - retriva-core/src/retriva/data_access/write_service.py (preview, commit, limits, audit)
 - retriva-core/src/retriva/data_access/sqlcheck.py (check_write)
-- retriva-crm-assistant/src/retriva_crm_assistant/data_writes.py (the seven tables, writable columns, derived values, merge warning)
+- retriva-crm-assistant/src/retriva_crm_assistant/data_writes.py (the seven tables, writable columns, derived values)
+- retriva-core/specs/057-complete-organization-merge/spec.md §10 ("merged into" is no longer writable)
 - retriva-gateway/src/retriva_gateway/agent/data_tools.py (data_write_prompt_rule)
 - retriva-webui/src/features/change-sets/components/PreviewView.tsx (row-by-row preview)
