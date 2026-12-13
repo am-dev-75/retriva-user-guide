@@ -36,6 +36,7 @@ that the page is meant to answer.
 | `limits` | none | PROPOSED_AWAITING_OWNER_VALIDATION | none (scope page) |
 | `glossary` | none | PROPOSED_AWAITING_OWNER_VALIDATION | kb_014, kb_028, cx_018 |
 | `organization-edits` | `AGENT_TOOLS_ENABLED`, `CHANGE_SETS_ENABLED` | PROPOSED_AWAITING_OWNER_VALIDATION | none (Spec 054) |
+| `data-writes` | `AGENT_TOOLS_ENABLED`, `CHANGE_SETS_ENABLED`, `DATA_QUERY_ENABLED`, `DATA_WRITE_ENABLED` | PROPOSED_AWAITING_OWNER_VALIDATION | none (Spec 056) |
 | `acp-enrichment` | `AGENT_TOOLS_ENABLED`, `AGENT_ACP_TOOLS_ENABLED` | PROPOSED_AWAITING_OWNER_VALIDATION | none (Spec 055) |
 
 ## Statements that depend on work not yet released

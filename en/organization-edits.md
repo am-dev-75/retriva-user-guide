@@ -17,7 +17,7 @@ Five corrections are available:
 
 Retiring an alias, ending a role and correcting a field ask for a second confirmation that names the organization.
 
-The legal name, the VAT number and other identifiers, domains and exclusions cannot be changed from chat, and two organizations cannot be merged.
+The legal name, the VAT number and other identifiers, domains and exclusions cannot be changed from chat, and two organizations cannot be merged. Where direct corrections are enabled (page *Correct data with an SQL statement*), the legal name and domains can be corrected that way too.
 
 **Example.** A company changed its name but kept its VAT number. Write: "Add the alias 'Beta Telecom Srl a socio unico' to the company with VAT number IT12345678903, add the role CUSTOMER and set the country to IT". Retriva finds the organization and prepares three changes: the legal name stays as registered, the new name becomes an alias, CUSTOMER is added next to LEAD and the country becomes IT.
 

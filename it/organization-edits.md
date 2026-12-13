@@ -17,7 +17,7 @@ Si possono fare cinque correzioni:
 
 Ritirare un alias, chiudere un ruolo e correggere un campo chiedono una seconda conferma che nomina l'azienda.
 
-Non si possono cambiare da chat il nome legale, la partita IVA e gli altri identificativi, i domini, le esclusioni, né unire due aziende.
+Non si possono cambiare da chat il nome legale, la partita IVA e gli altri identificativi, i domini, le esclusioni, né unire due aziende. Dove sono attive le correzioni dirette (pagina *Correggere i dati con un'istruzione SQL*), anche il nome legale e i domini si possono correggere in quel modo.
 
 **Esempio.** Un'azienda ha cambiato nome ma ha mantenuto la partita IVA. Scrivi: «Aggiungi l'alias "Beta Telecom Srl a socio unico" all'azienda con partita IVA IT12345678903, aggiungi il ruolo CUSTOMER e imposta il paese IT». Retriva trova l'azienda e prepara tre modifiche: il nome legale resta quello registrato, il nuovo nome diventa un alias, CUSTOMER si aggiunge a LEAD e il paese diventa IT.
 

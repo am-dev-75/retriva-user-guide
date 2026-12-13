@@ -1,0 +1,34 @@
+---
+page_id: data-writes
+language: it
+title: "Correggere i dati con un'istruzione SQL"
+applies_to: [AGENT_TOOLS_ENABLED, CHANGE_SETS_ENABLED, DATA_QUERY_ENABLED, DATA_WRITE_ENABLED]
+since: "1.10.0"
+---
+Quando nessuna correzione guidata fa al caso tuo, puoi chiedere in chat una correzione diretta dei dati aziendali. Retriva la scrive come una sola istruzione SQL (INSERT, UPDATE o DELETE) su una tabella modificabile e la prepara nel pannello delle modifiche in attesa. Non cambia nulla finché una persona con il permesso non conferma.
+
+Le tabelle modificabili sono:
+- **aziende**, solo in modifica: nome legale, paese, indirizzo, città, regione, CAP, stato e "unita a";
+- **nomi**, **domini**, **ruoli**, **indirizzi**, **recapiti** dell'azienda e **relazioni** tra aziende, che si possono anche aggiungere ed eliminare.
+
+Per sapere quali colonne puoi cambiare, chiedi a Retriva di descrivere la tabella.
+
+1. **Chiedi la correzione**, per esempio: «Imposta la città a Lucca per le aziende con partita IVA IT01111111111 e IT02222222222».
+2. **Retriva trova le righe esatte** con una ricerca e scrive l'istruzione limitata a quelle righe. Un UPDATE o un DELETE senza condizione viene rifiutato.
+3. **Controlla l'anteprima.** Il pannello mostra lo scopo, l'istruzione e ogni riga che cambia, colonna per colonna: com'è adesso e come sarà. Le righe sono calcolate eseguendo davvero l'istruzione e annullandola subito.
+4. **Conferma.** Alla conferma Retriva esegue di nuovo l'istruzione. Se nel frattempo una di quelle righe è cambiata, la modifica non viene applicata e devi prepararla di nuovo.
+
+Alcuni valori li imposta Retriva: gli identificativi delle righe nuove, i nomi e i domini normalizzati, l'impronta dell'indirizzo, la fonte (RETRIVA_CHAT) e chi ha confermato. Se aggiungi un dominio che appartiene già a un'altra azienda, la modifica viene rifiutata.
+
+Non si possono modificare in questo modo la partita IVA e gli altri identificativi, le esclusioni, le osservazioni, i punteggi finanziari, gli import, le campagne e gli ACP. Segnare un'azienda come unita a un'altra non sposta identificativi, domini e storia: Retriva te lo ricorda nell'anteprima.
+
+Una correzione cambia al massimo 200 righe; le modifiche in attesa di una conversazione, al massimo 1000. Ogni correzione confermata resta registrata, con l'istruzione, chi l'ha proposta e chi l'ha confermata, e le righe prima e dopo.
+
+## Fonti
+- retriva-core/specs/056-generic-data-writes/spec.md (tabelle modificabili, controlli, anteprima annullata, STALE alla conferma, limiti)
+- retriva-core/docs/adr/adr-053-generic-writes-declared-operation.md
+- retriva-core/src/retriva/data_access/write_service.py (preview, commit, limiti, audit)
+- retriva-core/src/retriva/data_access/sqlcheck.py (check_write)
+- retriva-crm-assistant/src/retriva_crm_assistant/data_writes.py (le sette tabelle, colonne modificabili, valori derivati, avviso sull'unione)
+- retriva-gateway/src/retriva_gateway/agent/data_tools.py (data_write_prompt_rule)
+- retriva-webui/src/features/change-sets/components/PreviewView.tsx (anteprima riga per riga)
