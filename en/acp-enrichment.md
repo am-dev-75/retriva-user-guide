@@ -1,0 +1,28 @@
+---
+page_id: acp-enrichment
+language: en
+title: "Enriching the companies of an ACP cohort"
+applies_to: [AGENT_TOOLS_ENABLED, AGENT_ACP_TOOLS_ENABLED]
+since: "1.10.0"
+---
+To generate an ACP, every company in the cohort needs some accepted data: industry, country, and employee count or revenue. When data is missing, you can ask Retriva to look for it.
+
+1. **Propose the cohort, as a sample if you like.** You can ask for a cohort with a set number of customers, for example "propose a sample of 40 customers". The sample is deterministic: with the same data it holds the same companies.
+2. **Read the cost estimate.** Before enriching, Retriva shows the most paid calls it might make: Creditsafe searches and reports, Apollo credits. It also shows the daily limits. No provider is called at this point.
+3. **Approve the paid calls.** Retriva uses them only when your message explicitly approves them, for example "I approve the paid calls". Without approval it runs the free searches only. If the cohort has changed in the meantime, the estimate no longer holds and Retriva shows you a new one.
+4. **Enrichment runs in the background.** For each company Retriva queries, in this order:
+   - **Creditsafe**, with the VAT or registration number. The same report gives the official website, employees, revenue and activity;
+   - **Apollo**, with the domain found. When there is no domain, Apollo looks the company up by name and country and uses the result only when it is unique;
+   - **web research**, for whatever is still missing.
+5. **Compare the values.** Every value stays *unverified* and carries its source. When sources disagree, you see all the values. Retriva proposes the Creditsafe value, then Apollo's, then the web's. An employee range (for example "10-19") or revenue in a currency other than the euro appears only as a note.
+6. **Accept the evidence.** This is a separate decision. For each field you accept one value: the proposed one or another of your choice. When you accept the official website, the domain is added to the company. If another company already holds it, Retriva does not add it and tells you.
+
+Retriva accepts nothing on its own and does not invent values. The per-job and per-day limits hold even if the service restarts.
+
+## Sources
+- retriva-core/specs/055-provider-backed-acp-enrichment/spec.md (source order, precedence, estimate and approval, sample, domain on acceptance)
+- retriva-crm-assistant/src/retriva_crm_assistant/postgres/qualification/enrichment/service.py (compute_paid_estimate, _execute, accept_job_evidence)
+- retriva-crm-assistant/src/retriva_crm_assistant/creditsafe/firmographics.py (data read from the Creditsafe report, ranges and currencies as notes)
+- retriva-crm-assistant/src/retriva_crm_assistant/postgres/qualification/enrichment/apollo_stage.py (Apollo name and country search, unique result only)
+- retriva-crm-assistant/src/retriva_crm_assistant/postgres/qualification/enrichment/paid_ledger.py (per-job and per-day limits, durable)
+- retriva-gateway/src/retriva_gateway/agent/tools.py (propose_acp_cohort sample_size, estimate_acp_enrichment_paid_calls, enrich_acp_cohort_evidence, accept_acp_enrichment_evidence)
