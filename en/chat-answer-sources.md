@@ -9,18 +9,21 @@ A question can be answered in two ways: by searching the **documents** of the se
 
 **Default.** Retriva decides by itself which source to use, based on the question. Answers taken from documents show their citations.
 
-**The "Company database" switch.** On the Chat page, at the top right, the *Company database* switch makes Retriva answer from the company database instead of the documents.
+**The Auto, KB, DB selector.** On the Chat page, at the top right, choose where the answer comes from:
+- *Auto*: Retriva decides, based on the question;
+- *KB*: it searches only the documents of the knowledge bases;
+- *DB*: it answers from the company database.
 
-- Use it when you want CRM data (counts, lists, statuses) and the answer seems to come from documents.
-- It stays read-only. If you ask for an operation that changes data, the usual confirmation rules still apply: the switch does not bypass them.
+If your installation has no selector, the *Company database* switch is there instead, and it works like *DB*.
+
+- Choose *DB* when you want CRM data (counts, lists, statuses) and the answer seems to come from documents.
+- A data change is only ever a proposal: the usual confirmation rules apply, and the selector does not bypass them.
 - An ambiguous request still gets a clarifying question.
 
 **Which documents.** The *Active KBs* selector at the top chooses the knowledge bases to search. See *Knowledge bases and the Retriva guide*.
 
-In this version the only switch in the chat is *Company database*: there is no separate *Documents* switch.
-
 ## Sources
 - retriva-webui/src/features/chat/components/ChatContainer.tsx (forced-routing switch)
-- retriva-webui/src/locales/en.json (chat.routing_override_label, chat.routing_override_tooltip)
+- retriva-webui/src/locales/en.json (chat.plane_auto, chat.plane_kb, chat.plane_data, chat.routing_override_label, chat.routing_override_tooltip)
 - retriva-gateway/src/retriva_gateway/api/v2/chat.py (`_forced_agent_route`: read-only, guards and confirmations unchanged)
 - retriva-gateway/specs/050-capability-grounded-multi-plane-routing/spec.md §1.1

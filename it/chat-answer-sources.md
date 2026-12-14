@@ -9,18 +9,21 @@ Una domanda può essere risolta in due modi: cercando nei **documenti** delle kn
 
 **Scelta predefinita.** Retriva decide da solo quale fonte usare, in base alla domanda. Le risposte tratte dai documenti riportano le citazioni.
 
-**L'interruttore "Database aziendale".** Nella pagina Chat, in alto a destra, l'interruttore *Database aziendale* fa rispondere Retriva dal database aziendale invece che dai documenti.
+**Il selettore Auto, KB, DB.** Nella pagina Chat, in alto a destra, scegli da dove arriva la risposta:
+- *Auto*: decide Retriva, in base alla domanda;
+- *KB*: cerca solo nei documenti delle knowledge base;
+- *DB*: risponde dal database aziendale.
 
-- Usalo quando vuoi dati del CRM (conteggi, elenchi, stati) e la risposta sembra arrivare dai documenti.
-- Resta in sola lettura. Se chiedi un'operazione che modifica dati, valgono le consuete regole di conferma: l'interruttore non le aggira.
+Se nella tua installazione il selettore non c'è, al suo posto c'è l'interruttore *Database aziendale*, che equivale a *DB*.
+
+- Scegli *DB* quando vuoi dati del CRM (conteggi, elenchi, stati) e la risposta sembra arrivare dai documenti.
+- Una modifica ai dati è sempre e solo una proposta: valgono le consuete regole di conferma, e il selettore non le aggira.
 - Una richiesta ambigua riceve comunque la richiesta di chiarimento.
 
 **Quali documenti.** Il selettore *Active KBs*, in alto, sceglie le knowledge base in cui cercare. Vedi *Le knowledge base e la guida di Retriva*.
 
-In questa versione l'unico interruttore nella chat è *Database aziendale*: non esiste un interruttore separato *Documenti*.
-
 ## Fonti
 - retriva-webui/src/features/chat/components/ChatContainer.tsx (interruttore di instradamento forzato)
-- retriva-webui/src/locales/it.json (chat.routing_override_label, chat.routing_override_tooltip)
+- retriva-webui/src/locales/it.json (chat.plane_auto, chat.plane_kb, chat.plane_data, chat.routing_override_label, chat.routing_override_tooltip)
 - retriva-gateway/src/retriva_gateway/api/v2/chat.py (`_forced_agent_route`: sola lettura, guardie e conferme invariate)
 - retriva-gateway/specs/050-capability-grounded-multi-plane-routing/spec.md §1.1
