@@ -13,6 +13,7 @@ Knowing the limits helps you phrase requests that work.
 - **It does not rewrite history.** Corrections are added as new entries.
 - **Files it can produce in chat**: the Excel list of a campaign's companies and the qualification reports (Markdown and Excel). It has no tool for creating presentations or other documents.
 - **The guide cannot be edited from the chat.** It is read-only.
+- **It sets no spending cap of its own by default.** The subscription plans of the paid services it uses (the AI model, Creditsafe, Apollo) cap the spend. A long request continues until the answer is ready; press Stop to end it. Your administrator can set caps, for example on tool calls per message or on paid credits; when one is reached, the answer says which limit, what was done and which files were created.
 
 If a request falls outside these capabilities, rephrase it or ask your administrator.
 
@@ -21,3 +22,4 @@ If a request falls outside these capabilities, rephrase it or ask your administr
 - retriva-crm-assistant/docs/adr/adr-017-icp-to-acp-migration.md (what the ACP does not represent)
 - retriva-crm-assistant/specs/038-campaign-governance-grace-exclusions-history/spec.md §3.3 (append-only corrections)
 - retriva-core/specs/051-system-product-guide-kb/spec.md §8
+- retriva-core/specs/058-spending-limits-opt-in/spec.md (no spending cap by default, Stop, the limit message)

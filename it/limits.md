@@ -13,6 +13,7 @@ Conoscere i limiti ti aiuta a formulare richieste che funzionano.
 - **Non riscrive lo storico.** Le correzioni si aggiungono come nuove voci.
 - **File che può produrre in chat**: l'elenco Excel delle aziende di una campagna e i rapporti di qualificazione (Markdown ed Excel). Non ha uno strumento per creare presentazioni o altri documenti.
 - **La guida non si modifica dalla chat.** È in sola lettura.
+- **Di default non imposta tetti di spesa propri.** La spesa è limitata dai piani di abbonamento dei servizi a pagamento che usa (il modello di IA, Creditsafe, Apollo). Una richiesta lunga prosegue finché la risposta è pronta; premi Stop per interromperla. L'amministratore può impostare dei tetti, per esempio sulle chiamate agli strumenti per messaggio o sui crediti a pagamento; quando se ne raggiunge uno, la risposta dice quale limite, cosa è stato fatto e quali file sono stati creati.
 
 Se una richiesta non rientra in queste capacità, riformulala o chiedi all'amministratore.
 
@@ -21,3 +22,4 @@ Se una richiesta non rientra in queste capacità, riformulala o chiedi all'ammin
 - retriva-crm-assistant/docs/adr/adr-017-icp-to-acp-migration.md (cosa non rappresenta l'ACP)
 - retriva-crm-assistant/specs/038-campaign-governance-grace-exclusions-history/spec.md §3.3 (correzioni in sola aggiunta)
 - retriva-core/specs/051-system-product-guide-kb/spec.md §8
+- retriva-core/specs/058-spending-limits-opt-in/spec.md (nessun tetto di spesa di default, Stop, il messaggio di limite)
