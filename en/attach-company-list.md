@@ -18,9 +18,21 @@ With a list attached you can ask, for example, to:
 
 Limits for recognizing companies: files up to 10 MiB and, by default, up to 5000 rows; if the file is longer, the answer says so.
 
+**The chat's files.** Above the text box, a bar has a button for each kind of file:
+- *Conversation files (n)*: the files you attached to this conversation;
+- *Files created (n)*: the files Retriva made for you, for example a cleaned list or a query result.
+
+A button opens its list in a panel on the right; the Escape key closes it. A dot on a button marks something new. Click a file's name to read it without downloading it:
+- CSV and Excel files show their first 100 rows;
+- text files show their first 64 KiB.
+
+Files Retriva used only while working (for example batches of an SQL statement) are under *Working files*, closed by default: you do not need them to read the result.
+
 **Note.** While a list is attached, every message in the chat uses the company database tools, including questions about documents. To ask a question about documents, first remove the list with the X on the panel.
 
 ## Sources
 - retriva-webui/src/features/chat/components/ChatContainer.tsx (accept=".txt,.md,.csv,.xlsx,.pdf"; attachment panel; agent mode with session and attachment)
+- retriva-core/specs/062-chat-space-and-readable-files/spec.md (bar and drawer, working files, preview limits)
+- retriva-webui/src/features/chat/components/ChatPanels.tsx, DerivedFilesPanel.tsx, FilePreview.tsx
 - retriva-crm-assistant/specs/044-company-list-attachment-resolution/spec.md §2, §3.1 (formats, deduplication, results, 10 MiB and 5000-row limits)
 - retriva-gateway/specs/050-capability-grounded-multi-plane-routing/spec.md §10.3 (every turn of a chat with an attachment uses the full tools)

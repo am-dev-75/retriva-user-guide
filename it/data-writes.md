@@ -18,7 +18,7 @@ Con i pieni diritti sui dati (i permessi di lettura completa e di scrittura) Ret
 
 1. **Chiedi la correzione**, per esempio: «Imposta la città a Lucca per le aziende con partita IVA IT01111111111 e IT02222222222».
 2. **Retriva trova le righe esatte** con una ricerca e scrive l'istruzione limitata a quelle righe. Un UPDATE o un DELETE senza condizione viene rifiutato.
-3. **Controlla l'anteprima.** Il pannello mostra lo scopo, l'istruzione e ogni riga che cambia, colonna per colonna: com'è adesso e come sarà. Le righe sono calcolate eseguendo davvero l'istruzione e annullandola subito.
+3. **Controlla l'anteprima.** Aprila con il pulsante *Modifiche in attesa (n)* sopra la casella di testo: un punto sul pulsante segnala una nuova proposta. Il pannello mostra lo scopo, l'istruzione e ogni riga che cambia, colonna per colonna: com'è adesso e come sarà. Le righe sono calcolate eseguendo davvero l'istruzione e annullandola subito.
 4. **Conferma.** Alla conferma Retriva esegue di nuovo l'istruzione. Se nel frattempo una di quelle righe è cambiata, la modifica non viene applicata e devi prepararla di nuovo.
 
 Una modifica **ordinaria** richiede solo la conferma del pannello. Una modifica **delicata** ti chiede di confermare una seconda volta, e il pannello dice perché: elimina righe, cambia nome legale, paese, stato o «unita a», cambia un identificativo, o cambia più di 50 righe. Retriva lo decide dalle righe che la modifica tocca, non da come l'hai chiesta. Una modifica che diventa delicata prima della conferma non viene applicata.

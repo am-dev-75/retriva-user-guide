@@ -9,7 +9,7 @@ Una domanda può essere risolta in due modi: cercando nei **documenti** delle kn
 
 **Scelta predefinita.** Retriva decide da solo quale fonte usare, in base alla domanda. Le risposte tratte dai documenti riportano le citazioni.
 
-**Il selettore Auto, KB, DB.** Nella pagina Chat, in alto a destra, scegli da dove arriva la risposta:
+**Il selettore Auto, KB, DB.** Nella pagina Chat, nella riga in alto accanto ad *Active KBs*, scegli da dove arriva la risposta:
 - *Auto*: decide Retriva, in base alla domanda;
 - *KB*: cerca solo nei documenti delle knowledge base;
 - *DB*: risponde dal database aziendale.
@@ -20,7 +20,7 @@ Se nella tua installazione il selettore non c'è, al suo posto c'è l'interrutto
 - Una modifica ai dati è sempre e solo una proposta: valgono le consuete regole di conferma, e il selettore non le aggira.
 - Una richiesta ambigua riceve comunque la richiesta di chiarimento.
 
-**Quali documenti.** Il selettore *Active KBs*, in alto, sceglie le knowledge base in cui cercare. Vedi *Le knowledge base e la guida di Retriva*.
+**Quali documenti.** Il selettore *Active KBs*, in alto, sceglie le knowledge base in cui cercare; con *DB* appare attenuato, perché le knowledge base non vengono usate. Vedi *Le knowledge base e la guida di Retriva*.
 
 ## Fonti
 - retriva-webui/src/features/chat/components/ChatContainer.tsx (interruttore di instradamento forzato)

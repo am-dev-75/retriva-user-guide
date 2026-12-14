@@ -18,9 +18,21 @@ Con un elenco allegato puoi chiedere, per esempio, di:
 
 Limiti per il riconoscimento delle aziende: file fino a 10 MiB e, per impostazione predefinita, fino a 5000 righe; se il file è più lungo, la risposta lo segnala.
 
+**I file della chat.** Sopra la casella di testo, una barra ha un pulsante per ogni tipo di file:
+- *File della conversazione (n)*: i file che hai allegato a questa conversazione;
+- *File creati (n)*: i file che Retriva ha preparato per te, per esempio un elenco ripulito o il risultato di una ricerca.
+
+Un pulsante apre il suo elenco in un pannello a destra; il tasto Esc lo chiude. Un punto su un pulsante segnala una novità. Fai clic sul nome di un file per leggerlo senza scaricarlo:
+- i file CSV ed Excel mostrano le prime 100 righe;
+- i file di testo mostrano i primi 64 KiB.
+
+I file che Retriva ha usato solo per lavorare (per esempio i blocchi di un'istruzione SQL) sono in *File di lavoro*, chiuso all'inizio: non ti servono per consultare il risultato.
+
 **Attenzione.** Finché un elenco è allegato, tutti i messaggi della chat usano gli strumenti del database aziendale, comprese le domande sui documenti. Per fare una domanda sui documenti, rimuovi prima l'elenco con la X del pannello.
 
 ## Fonti
 - retriva-webui/src/features/chat/components/ChatContainer.tsx (accept=".txt,.md,.csv,.xlsx,.pdf"; pannello dell'allegato; modalità agente con sessione e allegato)
+- retriva-core/specs/062-chat-space-and-readable-files/spec.md (barra e pannello laterale, file di lavoro, limiti dell'anteprima)
+- retriva-webui/src/features/chat/components/ChatPanels.tsx, DerivedFilesPanel.tsx, FilePreview.tsx
 - retriva-crm-assistant/specs/044-company-list-attachment-resolution/spec.md §2, §3.1 (formati, deduplicazione, risultati, limiti 10 MiB e 5000 righe)
 - retriva-gateway/specs/050-capability-grounded-multi-plane-routing/spec.md §10.3 (ogni turno di una chat con allegato usa gli strumenti completi)

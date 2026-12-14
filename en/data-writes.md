@@ -18,7 +18,7 @@ With full rights on the data (the read-everything and write permissions) Retriva
 
 1. **Ask for the correction**, for example: "Set the city to Lucca for the companies with VAT numbers IT01111111111 and IT02222222222".
 2. **Retriva finds the exact rows** with a query and writes the statement limited to those rows. An UPDATE or DELETE without a condition is refused.
-3. **Check the preview.** The panel shows the purpose, the statement and every row that changes, column by column: as it is now and as it will be. The rows come from actually running the statement and rolling it back at once.
+3. **Check the preview.** Open it with the *Pending changes (n)* button above the text box: a dot on the button marks a new proposal. The panel shows the purpose, the statement and every row that changes, column by column: as it is now and as it will be. The rows come from actually running the statement and rolling it back at once.
 4. **Commit.** On commit Retriva runs the statement again. If one of those rows changed in the meantime, the change is not applied and you prepare it again.
 
 A **routine** change needs only the panel's confirmation. A **delicate** change asks you to confirm a second time, and the panel says why: it deletes rows, changes a legal name, country, status or "merged into", changes an identifier, or changes more than 50 rows. Retriva decides this from the rows the change touches, not from how you asked. A change that becomes delicate before the commit is not applied.
