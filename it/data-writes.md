@@ -18,7 +18,7 @@ Con i pieni diritti sui dati (i permessi di lettura completa e di scrittura) Ret
 
 1. **Chiedi la correzione**, per esempio: «Imposta la città a Lucca per le aziende con partita IVA IT01111111111 e IT02222222222».
 2. **Retriva trova le righe esatte** con una ricerca e scrive l'istruzione limitata a quelle righe. Un UPDATE o un DELETE senza condizione viene rifiutato.
-3. **Controlla l'anteprima.** Aprila con il pulsante *Modifiche in attesa (n)* sopra la casella di testo: un punto sul pulsante segnala una nuova proposta. Il pannello mostra lo scopo, l'istruzione e ogni riga che cambia, colonna per colonna: com'è adesso e come sarà. Le righe sono calcolate eseguendo davvero l'istruzione e annullandola subito.
+3. **Controlla l'anteprima.** Aprila con il pulsante *Modifiche in attesa (n)* sopra la casella di testo: un punto sul pulsante segnala una nuova proposta. Il pannello mostra lo scopo, quante righe cambiano e una tabella con una riga per azienda. Per ogni colonna che cambia ci sono una colonna *prima* e una *dopo*: un valore cambiato è evidenziato, un valore che resta uguale è attenuato e un valore vuoto appare come «—». L'istruzione SQL è sotto *Mostra l'istruzione SQL*. *Scarica la tabella (CSV)* salva la tabella. Le righe sono calcolate eseguendo davvero l'istruzione e annullandola subito.
 4. **Conferma.** Alla conferma Retriva esegue di nuovo l'istruzione. Se nel frattempo una di quelle righe è cambiata, la modifica non viene applicata e devi prepararla di nuovo.
 
 Una modifica **ordinaria** richiede solo la conferma del pannello. Una modifica **delicata** ti chiede di confermare una seconda volta, e il pannello dice perché: elimina righe, cambia nome legale, paese, stato o «unita a», cambia un identificativo, o cambia più di 50 righe. Retriva lo decide dalle righe che la modifica tocca, non da come l'hai chiesta. Una modifica che diventa delicata prima della conferma non viene applicata.
@@ -42,3 +42,4 @@ Una correzione cambia al massimo 200 righe; le modifiche in attesa di una conver
 - retriva-webui/src/features/change-sets/components/PreviewView.tsx (anteprima riga per riga, etichette ordinaria e delicata)
 - retriva-core/specs/061-full-rights-data-control/spec.md (lettura completa, identificativi, modifiche ordinarie e delicate, ammissione con pieni diritti)
 - retriva-crm-assistant/src/retriva_crm_assistant/data_views_full.py (viste di lettura completa)
+- retriva-core/specs/063-before-after-table/spec.md (tabella prima e dopo, nomi delle righe, CSV)
