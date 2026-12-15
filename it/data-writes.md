@@ -18,10 +18,10 @@ Con i pieni diritti sui dati (i permessi di lettura completa e di scrittura) Ret
 
 1. **Chiedi la correzione**, per esempio: «Imposta la città a Lucca per le aziende con partita IVA IT01111111111 e IT02222222222».
 2. **Retriva trova le righe esatte** con una ricerca e scrive l'istruzione limitata a quelle righe. Un UPDATE o un DELETE senza condizione viene rifiutato.
-3. **Controlla l'anteprima.** Aprila con il pulsante *Modifiche in attesa (n)* sopra la casella di testo: un punto sul pulsante segnala una nuova proposta. Il pannello mostra lo scopo, quante righe cambiano e una tabella con una riga per azienda. Per ogni colonna che cambia ci sono una colonna *prima* e una *dopo*: un valore cambiato è evidenziato, un valore che resta uguale è attenuato e un valore vuoto appare come «—». L'istruzione SQL è sotto *Mostra l'istruzione SQL*. *Scarica la tabella (CSV)* salva la tabella. Le righe sono calcolate eseguendo davvero l'istruzione e annullandola subito.
+3. **Controlla l'anteprima.** Retriva ti dà il link *Apri la pagina di revisione*, che si apre in una nuova scheda; lo trovi anche nel pannello *Modifiche in attesa (n)* sopra la casella di testo e nella pagina *Modifiche*. La pagina mostra tutti i blocchi in una sola tabella, con una riga per azienda: per ogni campo che cambia c'è il valore nuovo, con quello vecchio barrato accanto. Le righe sono calcolate eseguendo davvero l'istruzione e annullandola subito.
 4. **Conferma.** Alla conferma Retriva esegue di nuovo l'istruzione. Se nel frattempo una di quelle righe è cambiata, la modifica non viene applicata e devi prepararla di nuovo.
 
-Una modifica **ordinaria** richiede solo la conferma del pannello. Una modifica **delicata** ti chiede di confermare una seconda volta, e il pannello dice perché: elimina righe, cambia nome legale, paese, stato o «unita a», cambia un identificativo, o cambia più di 50 righe. Retriva lo decide dalle righe che la modifica tocca, non da come l'hai chiesta. Una modifica che diventa delicata prima della conferma non viene applicata.
+Una modifica **ordinaria** richiede una sola conferma. Una modifica **delicata** ti chiede di confermare una seconda volta, e il pannello dice perché: elimina righe, cambia nome legale, paese, stato o «unita a», cambia un identificativo, o cambia più di 50 righe. Retriva lo decide dalle righe che la modifica tocca, non da come l'hai chiesta. Una modifica che diventa delicata prima della conferma non viene applicata.
 
 Per completare solo i valori mancanti, chiedilo: Retriva mette la condizione nell'istruzione (per esempio, solo dove la città è vuota), così i valori già presenti restano come sono.
 
@@ -30,6 +30,18 @@ Alcuni valori li imposta Retriva: gli identificativi delle righe nuove, i nomi e
 Non si possono eliminare in questo modo gli identificativi, né modificare le esclusioni, le osservazioni, i punteggi finanziari, gli import, le campagne e gli ACP, né unire due aziende: per i duplicati vedi la pagina *Gestire le aziende duplicate*.
 
 Una correzione cambia al massimo 200 righe; le modifiche in attesa di una conversazione, al massimo 1000. Ogni correzione confermata resta registrata, con l'istruzione, chi l'ha proposta e chi l'ha confermata, e le righe prima e dopo.
+
+## Rivedere una modifica grande
+
+Nella pagina di revisione:
+
+- **Riepilogo:** in alto vedi quanti blocchi, righe, aziende e campi cambiano. *Righe delicate* mostra solo le righe che chiedono una seconda conferma.
+- **Blocchi:** a sinistra c'è l'elenco dei blocchi. Scegli *Tutti i blocchi* o un blocco solo; la casella accanto a ogni blocco lo include nella conferma.
+- **Cerca e ordina:** la casella di ricerca (tasto `/`) trova un'azienda o un valore; un clic sull'intestazione di una colonna ordina la tabella.
+- **Campi:** *Solo i campi che cambiano* nasconde i campi che non cambiano in nessuna riga visibile. *Mostra i campi tecnici* mostra i valori impostati da Retriva (identificativi, fonte, impronta). *Prima e dopo affiancati* mostra due colonne per campo.
+- **Righe nuove e rimosse:** una riga nuova ha l'etichetta *Nuovo*; una riga rimossa è barrata.
+- **CSV:** *Scarica CSV* salva le righe che vedi.
+- **Decidere:** la barra in basso conferma i blocchi selezionati, rimuove il blocco scelto o scarta tutto. Dopo la conferma la pagina resta e mostra l'esito di ogni blocco.
 
 ## Fonti
 - retriva-core/specs/056-generic-data-writes/spec.md (tabelle modificabili, controlli, anteprima annullata, STALE alla conferma, limiti)
@@ -43,3 +55,4 @@ Una correzione cambia al massimo 200 righe; le modifiche in attesa di una conver
 - retriva-core/specs/061-full-rights-data-control/spec.md (lettura completa, identificativi, modifiche ordinarie e delicate, ammissione con pieni diritti)
 - retriva-crm-assistant/src/retriva_crm_assistant/data_views_full.py (viste di lettura completa)
 - retriva-core/specs/063-before-after-table/spec.md (tabella prima e dopo, nomi delle righe, CSV)
+- retriva-core/specs/064-change-review-page/spec.md (pagina di revisione)
