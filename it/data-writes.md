@@ -29,7 +29,9 @@ Alcuni valori li imposta Retriva: gli identificativi delle righe nuove, i nomi e
 
 Non si possono eliminare in questo modo gli identificativi, né modificare le esclusioni, le osservazioni, i punteggi finanziari, gli import, le campagne e gli ACP, né unire due aziende: per i duplicati vedi la pagina *Gestire le aziende duplicate*.
 
-Una correzione cambia al massimo 200 righe; le modifiche in attesa di una conversazione, al massimo 1000. Ogni correzione confermata resta registrata, con l'istruzione, chi l'ha proposta e chi l'ha confermata, e le righe prima e dopo.
+Una correzione cambia al massimo 200 righe; le modifiche in attesa di una conversazione, al massimo 1000. Quando chiedi delle proposte, Retriva ti dice solo quelle in attesa in quel momento: una proposta che hai confermato o scartato, o che è scaduta, non è più in attesa e Retriva può prepararla di nuovo.
+
+Ogni correzione confermata resta registrata, con l'istruzione, chi l'ha proposta e chi l'ha confermata, e le righe prima e dopo.
 
 ## Rivedere una modifica grande
 
@@ -56,3 +58,4 @@ Nella pagina di revisione:
 - retriva-crm-assistant/src/retriva_crm_assistant/data_views_full.py (viste di lettura completa)
 - retriva-core/specs/063-before-after-table/spec.md (tabella prima e dopo, nomi delle righe, CSV)
 - retriva-core/specs/064-change-review-page/spec.md (pagina di revisione)
+- retriva-core/specs/065-reliable-chat-references/spec.md (cosa è in attesa ora)

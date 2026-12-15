@@ -26,11 +26,17 @@ A button opens its list in a panel on the right; the Escape key closes it. A dot
 - CSV and Excel files show their first 100 rows;
 - text files show their first 64 KiB.
 
+When Retriva names a file in an answer, the name appears in a chip: click it to preview and download the file. If the file has expired or is not from this conversation, the name appears as text marked *file expired* or *file not available*.
+
+**How long files last.** The files of a conversation, both the ones you attach and the ones Retriva creates, expire after a period set by the administrator and are then deleted. Each panel shows when each file expires; when less than a day is left it says so in a highlighted colour, for example *expires in 3 hours*. Download before then the files you want to keep.
+
 Files Retriva used only while working (for example batches of an SQL statement) are under *Working files*, closed by default: you do not need them to read the result.
 
 **Note.** While a list is attached, every message in the chat uses the company database tools, including questions about documents. To ask a question about documents, first remove the list with the X on the panel.
 
 ## Sources
+
+- retriva-core/specs/065-reliable-chat-references/spec.md (files in answers, expiry)
 - retriva-webui/src/features/chat/components/ChatContainer.tsx (accept=".txt,.md,.csv,.xlsx,.pdf"; attachment panel; agent mode with session and attachment)
 - retriva-core/specs/062-chat-space-and-readable-files/spec.md (bar and drawer, working files, preview limits)
 - retriva-webui/src/features/chat/components/ChatPanels.tsx, DerivedFilesPanel.tsx, FilePreview.tsx

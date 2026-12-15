@@ -29,7 +29,9 @@ Retriva sets some values itself: the ids of new rows, the normalized names and d
 
 This way you cannot delete identifiers, nor change exclusions, observations, financial scores, imports, campaigns or ACPs, nor merge two companies: for duplicates see the page *Handling duplicate organizations*.
 
-One correction changes at most 200 rows; the pending changes of one conversation, at most 1000. Every committed correction is recorded with the statement, who proposed and who committed it, and the rows before and after.
+One correction changes at most 200 rows; the pending changes of one conversation, at most 1000. When you ask about proposals, Retriva tells you only those pending at that moment: a proposal you committed or discarded, or that expired, is no longer pending, and Retriva can prepare it again.
+
+Every committed correction is recorded with the statement, who proposed and who committed it, and the rows before and after.
 
 ## Reviewing a large change
 
@@ -56,3 +58,4 @@ On the review page:
 - retriva-crm-assistant/src/retriva_crm_assistant/data_views_full.py (full-read views)
 - retriva-core/specs/063-before-after-table/spec.md (the before-and-after table, row labels, CSV)
 - retriva-core/specs/064-change-review-page/spec.md (the review page)
+- retriva-core/specs/065-reliable-chat-references/spec.md (what is pending now)

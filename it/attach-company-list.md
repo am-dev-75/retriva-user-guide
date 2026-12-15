@@ -26,11 +26,17 @@ Un pulsante apre il suo elenco in un pannello a destra; il tasto Esc lo chiude. 
 - i file CSV ed Excel mostrano le prime 100 righe;
 - i file di testo mostrano i primi 64 KiB.
 
+Quando Retriva nomina un file in una risposta, il nome appare in un riquadro: fai clic per vederne l'anteprima e scaricarlo. Se il file è scaduto o non è di questa conversazione, il nome appare come testo con l'indicazione *file scaduto* o *file non disponibile*.
+
+**Quanto durano i file.** I file di una conversazione, sia quelli che alleghi sia quelli creati da Retriva, scadono dopo un periodo stabilito dall'amministratore e poi vengono cancellati. Ogni pannello mostra la scadenza di ciascun file; quando manca meno di un giorno lo dice in evidenza, per esempio *scade tra 3 ore*. Scarica prima della scadenza i file che vuoi tenere.
+
 I file che Retriva ha usato solo per lavorare (per esempio i blocchi di un'istruzione SQL) sono in *File di lavoro*, chiuso all'inizio: non ti servono per consultare il risultato.
 
 **Attenzione.** Finché un elenco è allegato, tutti i messaggi della chat usano gli strumenti del database aziendale, comprese le domande sui documenti. Per fare una domanda sui documenti, rimuovi prima l'elenco con la X del pannello.
 
 ## Fonti
+
+- retriva-core/specs/065-reliable-chat-references/spec.md (file nelle risposte, scadenza)
 - retriva-webui/src/features/chat/components/ChatContainer.tsx (accept=".txt,.md,.csv,.xlsx,.pdf"; pannello dell'allegato; modalità agente con sessione e allegato)
 - retriva-core/specs/062-chat-space-and-readable-files/spec.md (barra e pannello laterale, file di lavoro, limiti dell'anteprima)
 - retriva-webui/src/features/chat/components/ChatPanels.tsx, DerivedFilesPanel.tsx, FilePreview.tsx
