@@ -5,7 +5,7 @@ title: "Supported languages"
 applies_to: []
 since: "1.10.0"
 ---
-**Interface.** Retriva is available in Italian and English. Change the language in *Settings*, *Language* section. On the same page you choose the appearance: light, dark or the system's.
+**Interface.** Retriva is available in Italian and English. Change the language in *Settings*, *Language* section. On the same page you choose the appearance: light, dark or the system's, and the help on screen (see *Settings: help on screen and the end-of-answer sound*).
 
 **Questions.** You can write requests in Italian or English: Retriva recognizes the vocabulary of both languages.
 

@@ -39,6 +39,7 @@ that the page is meant to answer.
 | `data-writes` | `AGENT_TOOLS_ENABLED`, `CHANGE_SETS_ENABLED`, `DATA_QUERY_ENABLED`, `DATA_WRITE_ENABLED` | PROPOSED_AWAITING_OWNER_VALIDATION | none (Spec 056) |
 | `acp-enrichment` | `AGENT_TOOLS_ENABLED`, `AGENT_ACP_TOOLS_ENABLED` | PROPOSED_AWAITING_OWNER_VALIDATION | none (Spec 055) |
 | `duplicate-organizations` | `AGENT_TOOLS_ENABLED`, `CHANGE_SETS_ENABLED` | PROPOSED_AWAITING_OWNER_VALIDATION | none (Spec 057) |
+| `settings` | none | PROPOSED_AWAITING_OWNER_VALIDATION | none (Spec 070) |
 
 ## Statements that depend on work not yet released
 
