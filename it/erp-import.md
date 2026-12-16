@@ -22,7 +22,9 @@ La pagina mostra il file in un'unica tabella, una riga per ogni riga del file: l
 - **È un'azienda nuova** crea una nuova azienda; prima la pagina ti avvisa se una candidata ha lo stesso nome o dominio (non disponibile per uno storico campagne, che non crea mai aziende);
 - **Salta questa riga** esclude la riga.
 
-**Molte righe insieme.** *Seleziona le righe con una sola candidata chiara* spunta le righe con una sola candidata, con lo stesso nome e nessun indizio diverso. *Conferma le corrispondenze selezionate (n)* ti dice quante righe saranno abbinate e quante hanno un dominio non verificato, poi le registra insieme.
+**Nomi che differiscono solo per la forma societaria.** Un'azienda del DBH con lo stesso nome tranne la forma societaria (S.r.l., S.p.A., GmbH, Ltd…) è proposta come candidata, mai abbinata da sola: per esempio "Omega" per la riga "Omega S.r.l.". L'indizio del nome dice *uguale tranne la forma societaria* e mostra le due forme. Se entrambi i nomi hanno una forma e le forme sono diverse (Rossi S.r.l. e Rossi S.p.A.), l'indizio dice *uguale, forma societaria diversa*: possono essere due aziende distinte, quindi controlla prima di scegliere.
+
+**Molte righe insieme.** *Seleziona le righe con una sola candidata chiara* spunta le righe con una sola candidata, con lo stesso nome (anche tranne la forma societaria) e nessun indizio diverso. *Conferma le corrispondenze selezionate (n)* ti dice quante righe saranno abbinate, quante hanno un dominio non verificato e quante differiscono solo per la forma societaria, poi le registra insieme.
 
 Il nome in *Azienda nel DBH*, e quello di ogni candidata, apre la pagina dell'azienda (vedi *La pagina dell'organizzazione*).
 
@@ -40,5 +42,7 @@ La barra delle azioni mantiene le regole dell'import: *Approva* (anche con le pr
 - retriva-crm-assistant/src/retriva_crm_assistant/postgres/imports/review_page.py (commit atomico, riprovabile; la console tecnica)
 - retriva-core/specs/067-import-review-before-after/spec.md (la pagina di revisione, prima e dopo)
 - retriva-crm-assistant/src/retriva_crm_assistant/postgres/imports/review_model.py (esiti, indizi, cosa succede se la scegli)
+- retriva-core/specs/069-legal-form-name-candidates/spec.md (nomi che differiscono solo per la forma societaria)
+- retriva-crm-assistant/src/retriva_crm_assistant/postgres/imports/legal_form.py (le forme societarie riconosciute)
 - retriva-webui/src/features/imports/ImportReviewPage.tsx (la pagina)
 - retriva-crm-assistant/src/retriva_crm_assistant/postgres/imports/reports.py (NO_CHANGE, REJECTED_ROW)

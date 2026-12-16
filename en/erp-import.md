@@ -22,7 +22,9 @@ The page shows the file in one table, one line per row: the company in the file,
 - **It's a new company** creates a new company; the page warns you first when a candidate has the same name or domain (not available for a campaign history, which never creates companies);
 - **Skip this row** leaves the row out.
 
-**Many rows at once.** *Select the rows with one clear candidate* checks the rows with exactly one candidate with the same name and no different evidence. *Confirm the selected matches (n)* tells you how many rows will be matched and how many have a domain that is not verified, then records them together.
+**Names that differ only by the legal form.** A company in the DBH with the same name except the legal form (S.r.l., S.p.A., GmbH, Ltd…) is proposed as a candidate, never matched on its own: for example "Omega" for the row "Omega S.r.l.". The name evidence reads *same except the legal form* and shows both forms. When both names have a form and the forms differ (Rossi S.r.l. and Rossi S.p.A.), it reads *same, different legal form*: they may be two companies, so check before choosing.
+
+**Many rows at once.** *Select the rows with one clear candidate* checks the rows with exactly one candidate with the same name (also except the legal form) and no different evidence. *Confirm the selected matches (n)* tells you how many rows will be matched, how many have a domain that is not verified and how many differ only by the legal form, then records them together.
 
 The name in *Company in the DBH*, and each candidate's name, opens the company's page (see *The organization page*).
 
@@ -40,5 +42,7 @@ The actions bar keeps the rules of the import: *Approve* (also with the pending 
 - retriva-crm-assistant/src/retriva_crm_assistant/postgres/imports/review_page.py (atomic, retryable commit; the technical console)
 - retriva-core/specs/067-import-review-before-after/spec.md (the review page, before and after)
 - retriva-crm-assistant/src/retriva_crm_assistant/postgres/imports/review_model.py (outcomes, evidence, what happens if chosen)
+- retriva-core/specs/069-legal-form-name-candidates/spec.md (names that differ only by the legal form)
+- retriva-crm-assistant/src/retriva_crm_assistant/postgres/imports/legal_form.py (the legal forms recognized)
 - retriva-webui/src/features/imports/ImportReviewPage.tsx (the page)
 - retriva-crm-assistant/src/retriva_crm_assistant/postgres/imports/reports.py (NO_CHANGE, REJECTED_ROW)
