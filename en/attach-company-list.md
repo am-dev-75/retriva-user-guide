@@ -22,13 +22,15 @@ Limits for recognizing companies: files up to 10 MiB and, by default, up to 5000
 - *Conversation files (n)*: the files you attached to this conversation;
 - *Files created (n)*: the files Retriva made for you, for example a cleaned list or a query result.
 
-A button opens its list in a panel on the right; the Escape key closes it. A dot on a button marks something new. Click a file's name to read it without downloading it:
+A button opens its list in a panel on the right; the Escape key closes it. To make the panel wider or narrower, drag its left edge; the chat adapts. With the keyboard, select the edge and use the left and right arrows; the Home key, or a double click on the edge, brings back the starting width. The browser remembers the width. A dot on a button marks something new. Click a file's name to read it without downloading it:
 - CSV and Excel files show their first 100 rows;
 - text files show their first 64 KiB.
 
 When Retriva names a file in an answer, the name appears in a chip: click it to preview and download the file. If the file has expired or is not from this conversation, the name appears as text marked *file expired* or *file not available*.
 
 **How long files last.** The files of a conversation, both the ones you attach and the ones Retriva creates, expire after a period set by the administrator and are then deleted. Each panel shows when each file expires; when less than a day is left it says so in a highlighted colour, for example *expires in 3 hours*. Download before then the files you want to keep.
+
+**Removing a file.** Each file in the two panels has a *Remove* button (the bin). Retriva asks for confirmation, naming the file: the file is deleted and Retriva can no longer use it, while the data already written to the company database does not change. From the next message Retriva knows the file was removed. The files Retriva created from a removed file stay, and you can remove each of them in the same way. To work on a new file without confusion, you can also start a new conversation.
 
 Files Retriva used only while working (for example batches of an SQL statement) are under *Working files*, closed by default: you do not need them to read the result.
 
@@ -39,6 +41,6 @@ Files Retriva used only while working (for example batches of an SQL statement) 
 - retriva-core/specs/065-reliable-chat-references/spec.md (files in answers, expiry)
 - retriva-webui/src/features/chat/components/ChatContainer.tsx (accept=".txt,.md,.csv,.xlsx,.pdf"; attachment panel; agent mode with session and attachment)
 - retriva-core/specs/062-chat-space-and-readable-files/spec.md (bar and drawer, working files, preview limits)
-- retriva-webui/src/features/chat/components/ChatPanels.tsx, DerivedFilesPanel.tsx, FilePreview.tsx
+- retriva-webui/src/features/chat/components/ChatPanels.tsx, DerivedFilesPanel.tsx, FilePreview.tsx, RemoveFileControl.tsx (Spec 062 revision 1: removing a file, resizable panel)
 - retriva-crm-assistant/specs/044-company-list-attachment-resolution/spec.md §2, §3.1 (formats, deduplication, results, 10 MiB and 5000-row limits)
 - retriva-gateway/specs/050-capability-grounded-multi-plane-routing/spec.md §10.3 (every turn of a chat with an attachment uses the full tools)
