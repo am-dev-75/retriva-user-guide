@@ -15,7 +15,7 @@ Importing brings the companies of an ERP file into the company database. There i
 
 ## The review page
 
-The page shows the file in one table, one line per row: the company in the file, the company in the CRM, **what happens** in words (for example "Joins campaign 2026-SPRING as contacted on 3 March 2025") and, for each field that changes, the new value with the old one struck through. At the top, one chip per outcome counts the rows and filters the table: *to decide*, *new companies*, *updated companies*, *campaign only*, *no change*, *skipped*. A sentence sums up the import, for example "41 rows: 6 companies join campaign 2026-SPRING; 35 wait for your decision; no company data changes."
+The page shows the file in one table, one line per row: the company in the file, the company in the DBH, **what happens** in words (for example "Joins campaign 2026-SPRING as contacted on 3 March 2025") and, for each field that changes, the new value with the old one struck through. At the top, one chip per outcome counts the rows and filters the table: *to decide*, *new companies*, *updated companies*, *campaign only*, *no change*, *skipped*. A sentence sums up the import, for example "41 rows: 6 companies join campaign 2026-SPRING; 35 wait for your decision; no company data changes."
 
 **A row to decide** opens its candidates. For each one the page shows the evidence (name, web domain and whether it is verified, VAT, tax id, ERP code: same, similar, different or missing) and what happens if you choose it; nothing is written until you choose. A short note says why the row waits. Then:
 - **It's this company** records the match;

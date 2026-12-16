@@ -15,7 +15,7 @@ L'importazione porta nel database aziendale le aziende di un file ERP. Prima di 
 
 ## La pagina di revisione
 
-La pagina mostra il file in un'unica tabella, una riga per ogni riga del file: l'azienda nel file, l'azienda nel CRM, **cosa succede** a parole (per esempio "Entra nella campagna 2026-SPRING come contattata il 3 marzo 2025") e, per ogni campo che cambia, il valore nuovo con quello vecchio barrato. In alto, un chip per ogni esito conta le righe e filtra la tabella: *da decidere*, *aziende nuove*, *aziende aggiornate*, *solo campagna*, *nessuna modifica*, *saltate*. Una frase riassume l'import, per esempio "41 righe: 6 aziende entrano nella campagna 2026-SPRING; 35 attendono la tua decisione; nessun dato aziendale cambia."
+La pagina mostra il file in un'unica tabella, una riga per ogni riga del file: l'azienda nel file, l'azienda nel DBH, **cosa succede** a parole (per esempio "Entra nella campagna 2026-SPRING come contattata il 3 marzo 2025") e, per ogni campo che cambia, il valore nuovo con quello vecchio barrato. In alto, un chip per ogni esito conta le righe e filtra la tabella: *da decidere*, *aziende nuove*, *aziende aggiornate*, *solo campagna*, *nessuna modifica*, *saltate*. Una frase riassume l'import, per esempio "41 righe: 6 aziende entrano nella campagna 2026-SPRING; 35 attendono la tua decisione; nessun dato aziendale cambia."
 
 **Una riga da decidere** apre le sue candidate. Per ognuna la pagina mostra gli indizi (nome, dominio web e se è verificato, partita IVA, codice fiscale, codice ERP: uguale, simile, diverso o assente) e cosa succede se la scegli; nulla viene scritto finché non scegli. Una breve nota spiega perché la riga attende. Poi:
 - **È questa azienda** registra la corrispondenza;

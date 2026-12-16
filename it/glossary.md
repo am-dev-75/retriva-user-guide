@@ -5,6 +5,7 @@ title: "Glossario: termini e stati"
 applies_to: []
 since: "1.10.0"
 ---
+- **DBH** (Database Hemisphere): l'emisfero dei dati strutturati di Retriva (aziende, campagne, profili ACP, storico degli indirizzamenti). Il CRM Assistant è uno dei moduli che lo usano.
 - **ACP** (Average Customer Profile): profilo del cliente medio; descrive le caratteristiche ricorrenti delle organizzazioni di riferimento. Era chiamato ICP.
 - **Fit**: somiglianza di un'azienda con l'ACP attivo, non un giudizio su quanto sia ideale.
 - **CCO**: il documento globale, scritto a mano, che descrive l'offerta dell'azienda (famiglie di offerta, prodotti, servizi, mercati).
