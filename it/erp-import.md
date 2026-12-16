@@ -24,6 +24,8 @@ La pagina mostra il file in un'unica tabella, una riga per ogni riga del file: l
 
 **Molte righe insieme.** *Seleziona le righe con una sola candidata chiara* spunta le righe con una sola candidata, con lo stesso nome e nessun indizio diverso. *Conferma le corrispondenze selezionate (n)* ti dice quante righe saranno abbinate e quante hanno un dominio non verificato, poi le registra insieme.
 
+Il nome in *Azienda nel DBH*, e quello di ogni candidata, apre la pagina dell'azienda (vedi *La pagina dell'organizzazione*).
+
 La barra delle azioni mantiene le regole dell'import: *Approva* (anche con le proposte in attesa), *Conferma* su un import approvato, *Rifiuta l'import*. *Dettagli tecnici* mostra i codici delle righe; *Console tecnica* apre i controlli di dettaglio (data della campagna, data di contatto, singole proposte).
 
 **Esito di ogni riga:** *CREATE_ORGANIZATION* (nuova azienda), *UPDATE_EXISTING* (aggiorna un'azienda esistente), *NO_CHANGE* (nessuna modifica), *CONFLICT*, *AMBIGUOUS_MATCH*, *REJECTED_ROW* (riga scartata) e *INTERNAL_OR_TEST_ENTITY* (record interno o di prova, mai applicato).

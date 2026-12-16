@@ -24,6 +24,8 @@ The page shows the file in one table, one line per row: the company in the file,
 
 **Many rows at once.** *Select the rows with one clear candidate* checks the rows with exactly one candidate with the same name and no different evidence. *Confirm the selected matches (n)* tells you how many rows will be matched and how many have a domain that is not verified, then records them together.
 
+The name in *Company in the DBH*, and each candidate's name, opens the company's page (see *The organization page*).
+
 The actions bar keeps the rules of the import: *Approve* (also with the pending proposals), *Commit* on an approved import, *Reject import*. *Technical details* shows the row codes; *Technical console* opens the detailed controls (campaign date, addressed date, single proposals).
 
 **Outcome of each row:** *CREATE_ORGANIZATION* (new company), *UPDATE_EXISTING* (updates an existing company), *NO_CHANGE*, *CONFLICT*, *AMBIGUOUS_MATCH*, *REJECTED_ROW* and *INTERNAL_OR_TEST_ENTITY* (an internal or test record, never applied).
