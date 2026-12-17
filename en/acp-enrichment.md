@@ -1,15 +1,17 @@
 ---
 page_id: acp-enrichment
 language: en
-title: "Enriching the companies of an ACP cohort"
+title: "Enriching customers: chosen ones or an ACP cohort"
 applies_to: [AGENT_TOOLS_ENABLED, AGENT_ACP_TOOLS_ENABLED]
 since: "1.10.0"
 ---
-To generate an ACP, every company in the cohort needs some accepted data: industry, country, and employee count or revenue. When data is missing, you can ask Retriva to look for it.
+Enrichment looks up, for each customer, the Creditsafe financial score, the Apollo data and some data to accept: industry, country, and employee count or revenue. It is the only step that calls Creditsafe and Apollo. To generate an ACP, every company in the cohort needs this data accepted.
 
-1. **Propose the cohort, as a sample if you like.** You can ask for a cohort with a set number of customers, for example "propose a sample of 40 customers". The sample is deterministic: with the same data it holds the same companies.
+1. **Choose the customers to enrich.** There are two ways:
+   - **chosen customers, no cohort.** Name the customers, for example "enrich these 5 customers: …". No cohort is needed. Only companies with an active customer role can be enriched, at most 500 at a time. This way you can try a few customers, check them, then go on with the rest;
+   - **the members of a cohort.** The cohort is the reference list of customers the ACP is generated from; it is not the ACP. You can ask for a cohort with a set number of customers, for example "propose a sample of 40 customers": the sample is deterministic, with the same data it holds the same companies, but it does not pick companies you name. The cohort need not be approved before enriching it: approval comes later, once you have accepted the evidence.
 2. **Read the cost estimate.** Before enriching, Retriva shows the most paid calls it might make: Creditsafe searches and reports, Apollo credits. It also shows the daily limits, if your administrator has set them. No provider is called at this point.
-3. **Approve the paid calls.** Retriva uses them only when your message explicitly approves them, for example "I approve the paid calls". Without approval it runs the free searches only. If the cohort has changed in the meantime, the estimate no longer holds and Retriva shows you a new one.
+3. **Approve the paid calls.** Retriva uses them only when your message explicitly approves them, for example "I approve the paid calls". Without approval it runs the free searches only. If the list has changed in the meantime, the estimate no longer holds and Retriva shows you a new one.
 4. **Enrichment runs in the background.** For each company Retriva queries, in this order:
    - **Creditsafe**, with the VAT or registration number. The same report gives the official website, employees, revenue and activity;
    - **Apollo**, with the domain found. When there is no domain, Apollo looks the company up by name and country and uses the result only when it is unique;
@@ -17,9 +19,12 @@ To generate an ACP, every company in the cohort needs some accepted data: indust
 5. **Compare the values.** Every value stays *unverified* and carries its source. When sources disagree, you see all the values. Retriva proposes the Creditsafe value, then Apollo's, then the web's. An employee range (for example "10-19") or revenue in a currency other than the euro appears only as a note.
 6. **Accept the evidence.** This is a separate decision. For each field you accept one value: the proposed one or another of your choice. When you accept the official website, the domain is added to the company. If another company already holds it, Retriva does not add it and tells you.
 
+Accepted evidence and the score belong to the company: a cohort proposed later already finds them, with no second enrichment.
+
 Retriva accepts nothing on its own and does not invent values. The approved estimate is the most it spends on the job; the daily limits, when set, also apply. Both hold even if the service restarts.
 
 ## Sources
+- retriva-core/specs/074-enrich-chosen-companies/spec.md (chosen customers without a cohort, customers only, at most 500)
 - retriva-core/specs/055-provider-backed-acp-enrichment/spec.md (source order, precedence, estimate and approval, sample, domain on acceptance)
 - retriva-crm-assistant/src/retriva_crm_assistant/postgres/qualification/enrichment/service.py (compute_paid_estimate, _execute, accept_job_evidence)
 - retriva-crm-assistant/src/retriva_crm_assistant/creditsafe/firmographics.py (data read from the Creditsafe report, ranges and currencies as notes)
