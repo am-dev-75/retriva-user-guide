@@ -28,6 +28,8 @@ A button opens its list in a panel on the right; the Escape key closes it. To ma
 
 When Retriva names a file in an answer, the name appears in a chip: click it to preview and download the file. If the file has expired or is not from this conversation, the name appears as text marked *file expired* or *file not available*.
 
+**Reusing a file in later messages.** A file you attached stays usable for the whole conversation: to retry, answer a question from Retriva or ask something else about the same file ("try again", "use the file from before") you do not need to attach it again. If you attach a new file, the request is about that one; if the conversation has several files and it is not clear which one you mean, Retriva asks. An expired or removed file has to be attached again.
+
 **How long files last.** The files of a conversation, both the ones you attach and the ones Retriva creates, expire after a period set by the administrator and are then deleted. Each panel shows when each file expires; when less than a day is left it says so in a highlighted colour, for example *expires in 3 hours*. Download before then the files you want to keep.
 
 **Removing a file.** Each file in the two panels has a *Remove* button (the bin). Retriva asks for confirmation, naming the file: the file is deleted and Retriva can no longer use it, while the data already written to the company database does not change. From the next message Retriva knows the file was removed. The files Retriva created from a removed file stay, and you can remove each of them in the same way. To work on a new file without confusion, you can also start a new conversation.

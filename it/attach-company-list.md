@@ -28,6 +28,8 @@ Un pulsante apre il suo elenco in un pannello a destra; il tasto Esc lo chiude. 
 
 Quando Retriva nomina un file in una risposta, il nome appare in un riquadro: fai clic per vederne l'anteprima e scaricarlo. Se il file è scaduto o non è di questa conversazione, il nome appare come testo con l'indicazione *file scaduto* o *file non disponibile*.
 
+**Riusare un file nei messaggi successivi.** Un file che hai allegato resta usabile in tutta la conversazione: per riprovare, rispondere a una domanda di Retriva o chiedere altro sullo stesso file («riprova», «usa il file di prima») non serve allegarlo di nuovo. Se alleghi un file nuovo, la richiesta riguarda quello; se nella conversazione ci sono più file e non è chiaro quale intendi, Retriva te lo chiede. Un file scaduto o rimosso va allegato di nuovo.
+
 **Quanto durano i file.** I file di una conversazione, sia quelli che alleghi sia quelli creati da Retriva, scadono dopo un periodo stabilito dall'amministratore e poi vengono cancellati. Ogni pannello mostra la scadenza di ciascun file; quando manca meno di un giorno lo dice in evidenza, per esempio *scade tra 3 ore*. Scarica prima della scadenza i file che vuoi tenere.
 
 **Rimuovere un file.** Ogni file dei due pannelli ha il pulsante *Rimuovi* (il cestino). Retriva chiede conferma indicando il nome del file: il file viene eliminato e Retriva non potrà più usarlo, mentre i dati già scritti nel database aziendale non cambiano. Dal messaggio successivo Retriva sa che il file è stato rimosso. I file creati da Retriva a partire da un file rimosso restano, e puoi rimuoverli uno per uno allo stesso modo. Per lavorare su un file nuovo senza confusione puoi anche aprire una nuova conversazione.
