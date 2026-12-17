@@ -35,7 +35,7 @@ Every committed correction is recorded with the statement, who proposed and who 
 
 ## With full rights: the whole DBH
 
-With full rights on the data you can change every DBH table by hand: companies, campaigns, ACPs, cohorts, imports and settings. You can add, change and delete rows. Retriva uses the dedicated proposal when there is one, otherwise a direct correction; it never tells you that an operation is missing. Other users still see only the tables listed above.
+With full rights on the data you can change every DBH table by hand: companies, campaigns, ACPs, cohorts, imports and settings. You can add, change and delete rows. Retriva uses the dedicated proposal when there is one, otherwise a direct correction; it never tells you that an operation is missing. You can also create a company by hand ("Create the company Alfa Meccanica Srl, Pisa, VAT …"): Retriva prepares it with legal name, registered address and identifiers in one proposal, refuses an identifier another company already holds, and warns you if a company with the same name exists. On the tables listed above you can also delete an identifier or change its type and value, move a name, domain, role, address or contact point to another company, and change every column. Companies are deleted and merged only through their dedicated proposals. Other users still see only the tables and columns listed above.
 
 The integrity rules still hold: keys, links between tables, allowed values and the separation between customers. A change that breaks them is refused, and Retriva tells you why. The only tables you can read but not change are the audit log and the log of paid calls to providers.
 
