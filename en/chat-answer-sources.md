@@ -9,7 +9,7 @@ A question can be answered in two ways: by searching the **documents** of the se
 
 **Default.** Retriva decides by itself which source to use, based on the question. Answers taken from documents show their citations.
 
-**The Auto, KB, DB selector.** On the Chat page, in the top row next to *Active KBs*, choose where the answer comes from:
+**The Auto, KB, DBH selector.** On the Chat page, in the top row next to *Active KBs*, choose where the answer comes from:
 - *Auto*: Retriva decides, based on the question;
 - *KB*: it searches only the documents of the knowledge bases;
 - *DBH*: it answers from the company database.
