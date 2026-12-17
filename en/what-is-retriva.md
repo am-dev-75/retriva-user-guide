@@ -8,7 +8,7 @@ since: "1.10.0"
 Retriva is the assistant you talk to in chat about your organization's data. It answers from two sources:
 
 - **Documents**: the content of the knowledge bases (KBs) you uploaded or connected. Answers show citations of the passages used.
-- **Company database**: the structured CRM data (companies, campaigns, ACP profiles, address history), read in read-only mode.
+- **Company database**: the structured data of the DBH, the Database Hemisphere (companies, campaigns, ACP profiles, address history), read in read-only mode.
 
 Where the CRM Assistant is enabled, Retriva can also:
 

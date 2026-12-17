@@ -5,7 +5,7 @@ title: "Where the answer comes from: documents or the company database"
 applies_to: []
 since: "1.10.0"
 ---
-A question can be answered in two ways: by searching the **documents** of the selected knowledge bases, or by reading the **company database** (CRM).
+A question can be answered in two ways: by searching the **documents** of the selected knowledge bases, or by reading the **company database** (DBH).
 
 **Default.** Retriva decides by itself which source to use, based on the question. Answers taken from documents show their citations.
 
@@ -16,7 +16,7 @@ A question can be answered in two ways: by searching the **documents** of the se
 
 If your installation has no selector, the *Company database* switch is there instead, and it works like *DB*.
 
-- Choose *DB* when you want CRM data (counts, lists, statuses) and the answer seems to come from documents.
+- Choose *DB* when you want DBH data (counts, lists, statuses) and the answer seems to come from documents.
 - A data change is only ever a proposal: the usual confirmation rules apply, and the selector does not bypass them.
 - An ambiguous request still gets a clarifying question.
 

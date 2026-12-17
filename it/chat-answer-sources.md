@@ -5,7 +5,7 @@ title: "Da dove arriva la risposta: documenti o database aziendale"
 applies_to: []
 since: "1.10.0"
 ---
-Una domanda può essere risolta in due modi: cercando nei **documenti** delle knowledge base selezionate, oppure leggendo il **database aziendale** (CRM).
+Una domanda può essere risolta in due modi: cercando nei **documenti** delle knowledge base selezionate, oppure leggendo il **database aziendale** (DBH).
 
 **Scelta predefinita.** Retriva decide da solo quale fonte usare, in base alla domanda. Le risposte tratte dai documenti riportano le citazioni.
 
@@ -16,7 +16,7 @@ Una domanda può essere risolta in due modi: cercando nei **documenti** delle kn
 
 Se nella tua installazione il selettore non c'è, al suo posto c'è l'interruttore *Database aziendale*, che equivale a *DB*.
 
-- Scegli *DB* quando vuoi dati del CRM (conteggi, elenchi, stati) e la risposta sembra arrivare dai documenti.
+- Scegli *DB* quando vuoi dati del DBH (conteggi, elenchi, stati) e la risposta sembra arrivare dai documenti.
 - Una modifica ai dati è sempre e solo una proposta: valgono le consuete regole di conferma, e il selettore non le aggira.
 - Una richiesta ambigua riceve comunque la richiesta di chiarimento.
 

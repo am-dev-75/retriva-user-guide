@@ -8,7 +8,7 @@ since: "1.10.0"
 Retriva è l'assistente con cui dialoghi in chat sui dati della tua organizzazione. Risponde da due fonti:
 
 - **Documenti**: il contenuto delle knowledge base (KB) che hai caricato o collegato. Le risposte riportano le citazioni dei passaggi usati.
-- **Database aziendale**: i dati strutturati del CRM (aziende, campagne, profili ACP, storico degli indirizzamenti), letti in sola lettura.
+- **Database aziendale**: i dati strutturati del DBH, il Database Hemisphere (aziende, campagne, profili ACP, storico degli indirizzamenti), letti in sola lettura.
 
 Dove il CRM Assistant è attivo, Retriva può anche:
 
