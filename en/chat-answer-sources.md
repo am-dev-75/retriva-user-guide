@@ -12,15 +12,15 @@ A question can be answered in two ways: by searching the **documents** of the se
 **The Auto, KB, DB selector.** On the Chat page, in the top row next to *Active KBs*, choose where the answer comes from:
 - *Auto*: Retriva decides, based on the question;
 - *KB*: it searches only the documents of the knowledge bases;
-- *DB*: it answers from the company database.
+- *DBH*: it answers from the company database.
 
-If your installation has no selector, the *Company database* switch is there instead, and it works like *DB*.
+If your installation has no selector, the *Company database* switch is there instead, and it works like *DBH*.
 
-- Choose *DB* when you want DBH data (counts, lists, statuses) and the answer seems to come from documents.
+- Choose *DBH* when you want DBH data (counts, lists, statuses) and the answer seems to come from documents.
 - A data change is only ever a proposal: the usual confirmation rules apply, and the selector does not bypass them.
 - An ambiguous request still gets a clarifying question.
 
-**Which documents.** The *Active KBs* selector at the top chooses the knowledge bases to search; with *DB* it is dimmed, because the knowledge bases are not used. See *Knowledge bases and the Retriva guide*.
+**Which documents.** The *Active KBs* selector at the top chooses the knowledge bases to search; with *DBH* it is dimmed, because the knowledge bases are not used. See *Knowledge bases and the Retriva guide*.
 
 ## Sources
 - retriva-webui/src/features/chat/components/ChatContainer.tsx (forced-routing switch)
