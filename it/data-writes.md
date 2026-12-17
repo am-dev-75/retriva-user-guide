@@ -27,11 +27,41 @@ Per completare solo i valori mancanti, chiedilo: Retriva mette la condizione nel
 
 Alcuni valori li imposta Retriva: gli identificativi delle righe nuove, i nomi e i domini normalizzati, l'impronta dell'indirizzo, la fonte (RETRIVA_CHAT) e chi ha confermato. Se aggiungi un dominio che appartiene già a un'altra azienda, la modifica viene rifiutata.
 
-Non si possono eliminare in questo modo gli identificativi, né modificare le esclusioni, le osservazioni, i punteggi finanziari, gli import, le campagne e gli ACP, né unire due aziende: per i duplicati vedi la pagina *Gestire le aziende duplicate*.
+Senza i pieni diritti non si possono eliminare in questo modo gli identificativi, né modificare le altre tabelle. Le aziende non si uniscono mai con una correzione diretta: per i duplicati vedi la pagina *Gestire le aziende duplicate*.
 
 Una correzione cambia al massimo 200 righe; le modifiche in attesa di una conversazione, al massimo 1000. Quando chiedi delle proposte, Retriva ti dice solo quelle in attesa in quel momento: una proposta che hai confermato o scartato, o che è scaduta, non è più in attesa e Retriva può prepararla di nuovo.
 
 Ogni correzione confermata resta registrata, con l'istruzione, chi l'ha proposta e chi l'ha confermata, e le righe prima e dopo.
+
+## Con i pieni diritti: tutto il DBH
+
+Con i pieni diritti sui dati puoi modificare a mano ogni tabella del DBH: aziende, campagne, ACP, coorti, import e impostazioni. Puoi aggiungere, cambiare ed eliminare righe. Retriva usa la proposta dedicata quando esiste, altrimenti una correzione diretta; non ti risponde che manca un'operazione. Gli altri utenti continuano a vedere solo le tabelle elencate sopra.
+
+Restano comunque valide le regole di integrità: chiavi, collegamenti tra tabelle, valori ammessi e separazione tra clienti. Una modifica che le viola viene rifiutata e Retriva te ne dice il motivo. Le sole tabelle che si leggono ma non si modificano sono il registro di audit e il registro delle chiamate a pagamento ai fornitori.
+
+## Score finanziari manuali
+
+Puoi inserire a mano lo score finanziario di una o più aziende, per esempio: «Inserisci questi score finanziari: Alfa Meccanica 0.5, Beta Robotica 0.72». Retriva cerca ogni nome nel DBH e prepara una sola proposta con una riga per azienda, con lo score attuale e quello nuovo. Se un nome corrisponde a più aziende, o a nessuna, te lo chiede invece di indovinare.
+
+- **Scala:** lo score va da 0 a 1. Retriva non converte mai una scala: per un valore come 72 ti chiede se intendi 0.72.
+- **Quale score conta:** lo score manuale vale più di quello di Creditsafe e non scade, finché non lo sostituisci o lo chiudi. Gli aggiornamenti di Creditsafe restano registrati, ma non lo sostituiscono.
+- **Chiudere uno score manuale:** chiedi di toglierlo («togli lo score manuale di Alfa Meccanica»). L'azienda torna allo score di Creditsafe, se c'è.
+- **Storico:** ogni score inserito resta nello storico, anche quando lo sostituisci.
+- **Fonte:** ogni qualificazione indica se ha usato uno score manuale o di Creditsafe.
+
+Fino a 50 aziende basta una conferma; oltre, la modifica è delicata. Una proposta contiene al massimo 200 aziende.
+
+## Correzioni dei record protetti
+
+Alcuni record sono protetti: gli storici che si possono solo allungare (eventi delle campagne, transizioni, approvazioni e attivazioni degli ACP, osservazioni degli score), i record approvati o congelati (versioni degli ACP inviate, coorti approvate, policy di grazia dopo la bozza, esecuzioni avviate) e l'identità di una campagna. Le procedure normali non li cambiano.
+
+Con i pieni diritti puoi comunque correggerli. Retriva prepara la stessa modifica come **correzione**, con un motivo:
+
+1. La pagina di revisione mostra un avviso con la protezione che viene superata e il motivo.
+2. Una correzione è sempre delicata: ti chiede una seconda conferma.
+3. Ogni riga corretta resta registrata nel registro di audit, con chi ha confermato, il motivo e i valori prima e dopo.
+
+Senza correzione, i record protetti si comportano come sempre.
 
 ## Rivedere una modifica grande
 
@@ -59,3 +89,9 @@ Nella pagina di revisione:
 - retriva-core/specs/063-before-after-table/spec.md (tabella prima e dopo, nomi delle righe, CSV)
 - retriva-core/specs/064-change-review-page/spec.md (pagina di revisione)
 - retriva-core/specs/065-reliable-chat-references/spec.md (cosa è in attesa ora)
+- retriva-core/specs/071-manual-financial-scores-and-write-paths/spec.md (tutto il DBH modificabile, score manuali, correzioni)
+- retriva-crm-assistant/src/retriva_crm_assistant/data_writes_full.py (le tabelle con i pieni diritti, le protezioni)
+- retriva-crm-assistant/src/retriva_crm_assistant/data_registry.py (come si modifica ogni tabella del DBH)
+- retriva-crm-assistant/src/retriva_crm_assistant/change_set_operations.py (crm.record_financial_scores)
+- retriva-crm-assistant/src/retriva_crm_assistant/financial_gate.py (lo score manuale vale più di Creditsafe e non scade)
+- retriva-crm-assistant/src/retriva_crm_assistant/postgres/sql/V025__full_manual_control.up.sql (modalità correzione, audit)

@@ -27,11 +27,41 @@ To fill only the missing values, ask so: Retriva adds the condition to the state
 
 Retriva sets some values itself: the ids of new rows, the normalized names and domains, the address fingerprint, the source (RETRIVA_CHAT) and who committed. Adding a domain that already belongs to another company is refused.
 
-This way you cannot delete identifiers, nor change exclusions, observations, financial scores, imports, campaigns or ACPs, nor merge two companies: for duplicates see the page *Handling duplicate organizations*.
+Without full rights you cannot delete identifiers this way, nor change the other tables. Companies are never merged by a direct correction: for duplicates see the page *Handling duplicate organizations*.
 
 One correction changes at most 200 rows; the pending changes of one conversation, at most 1000. When you ask about proposals, Retriva tells you only those pending at that moment: a proposal you committed or discarded, or that expired, is no longer pending, and Retriva can prepare it again.
 
 Every committed correction is recorded with the statement, who proposed and who committed it, and the rows before and after.
+
+## With full rights: the whole DBH
+
+With full rights on the data you can change every DBH table by hand: companies, campaigns, ACPs, cohorts, imports and settings. You can add, change and delete rows. Retriva uses the dedicated proposal when there is one, otherwise a direct correction; it never tells you that an operation is missing. Other users still see only the tables listed above.
+
+The integrity rules still hold: keys, links between tables, allowed values and the separation between customers. A change that breaks them is refused, and Retriva tells you why. The only tables you can read but not change are the audit log and the log of paid calls to providers.
+
+## Manual financial scores
+
+You can enter the financial score of one or more companies by hand, for example: "Enter these financial scores: Alfa Meccanica 0.5, Beta Robotica 0.72". Retriva looks up each name in the DBH and prepares one proposal with a row per company, showing the current score and the new one. If a name matches several companies, or none, it asks you instead of guessing.
+
+- **Scale:** a score goes from 0 to 1. Retriva never converts a scale: for a value like 72 it asks whether you mean 0.72.
+- **Which score counts:** a manual score counts over the Creditsafe one and never goes stale, until you replace it or end it. Creditsafe updates are still recorded, but they do not replace it.
+- **Ending a manual score:** ask to remove it ("remove the manual score of Alfa Meccanica"). The company goes back to its Creditsafe score, if it has one.
+- **History:** every score you enter stays in the history, even when you replace it.
+- **Source:** every qualification shows whether it used a manual or a Creditsafe score.
+
+Up to 50 companies need one confirmation; above that the change is delicate. A proposal holds at most 200 companies.
+
+## Correcting protected records
+
+Some records are protected: histories that can only grow (campaign events, transitions, ACP approvals and activations, score observations), approved or frozen records (submitted ACP versions, approved cohorts, grace policies after the draft, started runs) and the identity of a campaign. The normal workflows do not change them.
+
+With full rights you can still correct them. Retriva prepares the same change as a **correction**, with a reason:
+
+1. The review page shows a warning naming the protection being overridden and the reason.
+2. A correction is always delicate: it asks you to confirm a second time.
+3. Every corrected row is recorded in the audit log, with who confirmed it, the reason, and the values before and after.
+
+Without a correction, protected records behave as always.
 
 ## Reviewing a large change
 
@@ -59,3 +89,9 @@ On the review page:
 - retriva-core/specs/063-before-after-table/spec.md (the before-and-after table, row labels, CSV)
 - retriva-core/specs/064-change-review-page/spec.md (the review page)
 - retriva-core/specs/065-reliable-chat-references/spec.md (what is pending now)
+- retriva-core/specs/071-manual-financial-scores-and-write-paths/spec.md (the whole DBH writable, manual scores, corrections)
+- retriva-crm-assistant/src/retriva_crm_assistant/data_writes_full.py (the full-rights tables, their protections)
+- retriva-crm-assistant/src/retriva_crm_assistant/data_registry.py (how each DBH table is changed)
+- retriva-crm-assistant/src/retriva_crm_assistant/change_set_operations.py (crm.record_financial_scores)
+- retriva-crm-assistant/src/retriva_crm_assistant/financial_gate.py (a manual score counts over Creditsafe and never goes stale)
+- retriva-crm-assistant/src/retriva_crm_assistant/postgres/sql/V025__full_manual_control.up.sql (correction mode, audit)
