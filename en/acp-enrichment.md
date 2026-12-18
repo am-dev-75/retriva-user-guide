@@ -13,15 +13,26 @@ Enrichment looks up, for each customer, the Creditsafe financial score, the Apol
 2. **Read the cost estimate.** Before enriching, Retriva shows the most paid calls it might make: Creditsafe searches and reports, Apollo credits. It also shows the daily limits, if your administrator has set them. No provider is called at this point.
 3. **Approve the paid calls.** Retriva uses them only when your message explicitly approves them, for example "I approve the paid calls". Without approval it runs the free searches only. If the list has changed in the meantime, the estimate no longer holds and Retriva shows you a new one.
 4. **Enrichment runs in the background.** For each company Retriva queries, in this order:
+   - **identification**, free, only when the company has neither a VAT nor a registration number: see *Identifying customers without an identifier*;
    - **Creditsafe**, with the VAT or registration number. The same report gives the official website, employees, revenue and activity;
    - **Apollo**, with the domain found. When there is no domain, Apollo looks the company up by name and country and uses the result only when it is unique;
    - **web research**, for whatever is still missing.
 5. **Compare the values.** Every value stays *unverified* and carries its source. When sources disagree, you see all the values. Retriva proposes the Creditsafe value, then Apollo's, then the web's. An employee range (for example "10-19") or revenue in a currency other than the euro appears only as a note.
-6. **Accept the evidence.** This is a separate decision. For each field you accept one value: the proposed one or another of your choice. When you accept the official website, the domain is added to the company. If another company already holds it, Retriva does not add it and tells you.
+6. **Accept the evidence.** This is a separate decision. For each field you accept one value: the proposed one or another of your choice. When you accept the official website, the domain is added to the company. Likewise, when you accept the registration number, VAT number or registered address found by identification, they are added to the company. If another company already holds it, Retriva does not add it and tells you.
 
 Accepted evidence and the score belong to the company: a cohort proposed later already finds them, with no second enrichment.
 
 Retriva accepts nothing on its own and does not invent values. The approved estimate is the most it spends on the job; the daily limits, when set, also apply. Both hold even if the service restarts.
+
+## Identifying customers without an identifier
+A customer imported with neither a VAT nor a registration number cannot be looked up in Creditsafe. Before any paid call, Retriva searches for it on the web for free: public registers, company directories and the company's own site. It reads at most 8 pages and proposes at most 5 companies. The outcomes are:
+- **identified**: a single company with the same name and a valid identifier. Retriva uses that identifier for Creditsafe and the website found for Apollo;
+- **to choose**: several possible companies, or a different name. Retriva makes no paid call for that customer and shows you the companies numbered, with name, city, identifier, website and a link to the page where it found them. Answer in the chat with the right number, for example "for Synth AG it is number 2", or "none";
+- **not found**: no company found.
+
+You can also ask for identification only, without enriching: for example "identify the imported customers without an identifier". It is free, at most 200 customers at a time.
+
+When you choose a company, Retriva adds the identifier, registered address and website found to the customer. It does not add an identifier another company already holds, and tells you. If you answer "none", Retriva remembers it and does not propose that customer again. You can then repeat the enrichment: the estimate counts up to 2 Creditsafe searches and 1 report for each customer to identify.
 
 ## Following an enrichment
 You can follow it in three ways:
@@ -31,13 +42,16 @@ You can follow it in three ways:
   - the paid calls used, next to the approved estimate;
   - its start, end and duration.
 
-  Open the job to see, company by company, the Creditsafe and Apollo outcome and which data were found or are missing. For example: Creditsafe "not found" or "no VAT or registration number". The page shows the names of the data, not the values: you compare values in the chat. The job stays visible for 90 days, even after a restart. The page shows the latest 50 jobs;
+  Open the job to see, company by company, the identification, Creditsafe and Apollo outcome, the companies to choose, and which data were found or are missing. For example: Creditsafe "not found" or "no VAT or registration number". The page shows the names of the data, not the values: you compare values in the chat. The job stays visible for 90 days, even after a restart. The page shows the latest 50 jobs;
 - **on the proposal page**: after the commit, the enrichment item shows the job id and a link to the status page;
 - **in the chat and with a notice**: when the job ends, Retriva tells you how it went at your next message in the same conversation, once. The WebUI also shows a notice on any page, once per job.
 
 If a job stops making progress for 30 minutes, for example because the service restarted, it shows as *interrupted*. The calls already made stay counted. You can ask for a new enrichment.
 
 ## Sources
+- retriva-core/specs/076-identify-before-scoring/spec.md (free identification, at most 5 companies and 8 pages, outcomes, choice in the chat, "none", identification only up to 200 customers, estimate)
+- retriva-crm-assistant/src/retriva_crm_assistant/postgres/qualification/enrichment/identity_stage.py (outcomes, choice, writing the identifier, registered address and website)
+- retriva-web-research/src/retriva_web_research/identity_research.py (web research, identifier formats)
 - retriva-core/specs/075-enrichment-progress/spec.md (durable job, progress, status page, chat and WebUI notice, 90 days, interrupted after 30 minutes)
 - retriva-core/specs/074-enrich-chosen-companies/spec.md (chosen customers without a cohort, customers only, at most 500)
 - retriva-core/specs/055-provider-backed-acp-enrichment/spec.md (source order, precedence, estimate and approval, sample, domain on acceptance)
