@@ -23,7 +23,22 @@ Accepted evidence and the score belong to the company: a cohort proposed later a
 
 Retriva accepts nothing on its own and does not invent values. The approved estimate is the most it spends on the job; the daily limits, when set, also apply. Both hold even if the service restarts.
 
+## Following an enrichment
+You can follow it in three ways:
+- **on the status page**, in the *Enrichments* section. For each job you see:
+  - its state and how many companies are done, for example "3 of 5";
+  - the company and the source being worked on;
+  - the paid calls used, next to the approved estimate;
+  - its start, end and duration.
+
+  Open the job to see, company by company, the Creditsafe and Apollo outcome and which data were found or are missing. For example: Creditsafe "not found" or "no VAT or registration number". The page shows the names of the data, not the values: you compare values in the chat. The job stays visible for 90 days, even after a restart. The page shows the latest 50 jobs;
+- **on the proposal page**: after the commit, the enrichment item shows the job id and a link to the status page;
+- **in the chat and with a notice**: when the job ends, Retriva tells you how it went at your next message in the same conversation, once. The WebUI also shows a notice on any page, once per job.
+
+If a job stops making progress for 30 minutes, for example because the service restarted, it shows as *interrupted*. The calls already made stay counted. You can ask for a new enrichment.
+
 ## Sources
+- retriva-core/specs/075-enrichment-progress/spec.md (durable job, progress, status page, chat and WebUI notice, 90 days, interrupted after 30 minutes)
 - retriva-core/specs/074-enrich-chosen-companies/spec.md (chosen customers without a cohort, customers only, at most 500)
 - retriva-core/specs/055-provider-backed-acp-enrichment/spec.md (source order, precedence, estimate and approval, sample, domain on acceptance)
 - retriva-crm-assistant/src/retriva_crm_assistant/postgres/qualification/enrichment/service.py (compute_paid_estimate, _execute, accept_job_evidence)

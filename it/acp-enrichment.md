@@ -23,7 +23,22 @@ Le evidenze accettate e lo score appartengono all'azienda: una coorte proposta p
 
 Retriva non accetta nulla da solo e non inventa valori. La stima approvata è il massimo che spende per il lavoro; i limiti giornalieri, se impostati, si applicano anch'essi. Entrambi valgono anche se il servizio si riavvia.
 
+## Seguire un arricchimento
+Puoi seguirlo in tre modi:
+- **nella pagina di stato**, sezione *Arricchimenti*. Per ogni lavoro vedi:
+  - lo stato e quante aziende sono fatte, per esempio "3 di 5";
+  - l'azienda e la fonte in lavorazione;
+  - le chiamate a pagamento usate, accanto alla stima approvata;
+  - l'inizio, la fine e la durata.
+
+  Apri il lavoro per vedere, azienda per azienda, l'esito di Creditsafe e di Apollo e quali dati sono stati trovati o mancano. Per esempio: Creditsafe "non trovata" o "mancano partita IVA o numero di registrazione". La pagina mostra i nomi dei dati, non i valori: i valori li confronti in chat. Il lavoro resta visibile per 90 giorni, anche dopo un riavvio. La pagina mostra gli ultimi 50 lavori;
+- **nella pagina della proposta**: dopo il commit, la voce dell'arricchimento mostra l'identificativo del lavoro e il link alla pagina di stato;
+- **in chat e con un avviso**: quando il lavoro finisce, al tuo messaggio successivo nella stessa conversazione Retriva ti dice com'è andato, una volta sola. La WebUI mostra anche un avviso su qualsiasi pagina, una volta per lavoro.
+
+Se un lavoro smette di avanzare per 30 minuti, per esempio per un riavvio del servizio, risulta *interrotto*. Le chiamate già fatte restano contate. Puoi chiedere un nuovo arricchimento.
+
 ## Fonti
+- retriva-core/specs/075-enrichment-progress/spec.md (lavoro durevole, avanzamento, pagina di stato, avviso in chat e nella WebUI, 90 giorni, interrotto dopo 30 minuti)
 - retriva-core/specs/074-enrich-chosen-companies/spec.md (clienti scelti senza coorte, solo clienti, al massimo 500)
 - retriva-core/specs/055-provider-backed-acp-enrichment/spec.md (ordine delle fonti, precedenza, stima e approvazione, campione, dominio all'accettazione)
 - retriva-crm-assistant/src/retriva_crm_assistant/postgres/qualification/enrichment/service.py (compute_paid_estimate, _execute, accept_job_evidence)
