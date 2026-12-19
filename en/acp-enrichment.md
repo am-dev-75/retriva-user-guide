@@ -49,7 +49,7 @@ You can show one company only, or errors only.
 
 ## Following an enrichment
 You can follow it in three ways:
-- **on the status page**, in the *Enrichments* section. For each job you see:
+- **on the status page**, in the *Enrichments* tab. The tabs at the top show all jobs or one kind: documents, artifacts, enrichments. For each enrichment you see:
   - its state and how many companies are done, for example "3 of 5";
   - the company and the source being worked on;
   - the paid calls used, next to the approved estimate;
