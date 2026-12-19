@@ -27,7 +27,7 @@ Retriva accepts nothing on its own and does not invent values. The approved esti
 ## Identifying customers without an identifier
 A customer imported with neither a VAT nor a registration number cannot be looked up in Creditsafe. Before calling Creditsafe and Apollo, Retriva searches for it on the web. An agent decides which tools to use and in what order, among the configured search services, the GLEIF public register and reading pages. Search services with a key (Tavily, RouterGrowth) use their own credit: no approval is needed, and the use is recorded. Retriva proposes at most 5 companies and explains why in one or two sentences. The outcomes are:
 - **identified**: the agent is confident which company it is. Retriva uses that identifier for Creditsafe and the website found for Apollo;
-- **to choose**: several possible companies, or the agent has doubts. Retriva makes no paid call for that customer and shows you the companies numbered, with name, city, identifier, website and a link to the page where it found them. Answer in the chat with the right number, for example "for Synth AG it is number 2", or "none";
+- **to choose**: several possible companies, or the agent has doubts. Retriva makes no paid call for that customer and lists the companies on the review page, with name, identifier, address, website and source. Choose the right one there, or *None of these*;
 - **not found**: no company found;
 - **not available**: the search tools did not work well enough to answer.
 
@@ -35,7 +35,7 @@ A warning may appear next to an identifier: wrong check digit, not found in the 
 
 You can also ask for identification only, without enriching: for example "identify the imported customers without an identifier". It does not call Creditsafe or Apollo and covers at most 200 customers at a time.
 
-When you choose a company, Retriva adds the identifier, registered address and website found to the customer. It does not add an identifier another company already holds, and tells you. If you answer "none", Retriva remembers it and does not propose that customer again. You can then repeat the enrichment: the estimate counts up to 2 Creditsafe searches and 1 report for each customer to identify.
+When you choose a company, Retriva adds the identifier, registered address and website found to the customer. It does not add an identifier another company already holds, and the page says so before you confirm. If you choose *None of these*, Retriva remembers it and does not propose that customer again. You can then repeat the enrichment: the estimate counts up to 2 Creditsafe searches and 1 report for each customer to identify.
 
 ## Seeing how the research works
 On the status page, open an enrichment and choose *Open the research console*. The console updates by itself while the job runs and stays available afterwards. For each company it shows:
@@ -47,6 +47,23 @@ On the status page, open an enrichment and choose *Open the research console*. T
 
 You can show one company only, or errors only.
 
+## Checking and accepting the data found
+The Creditsafe financial score is saved during the enrichment. Every other value found changes the DBH only after you accept it on the review page. Open it in one of these ways:
+- on the status page, in the *Enrichments* tab, choose *companies to review* next to the job;
+- follow the link in the notice when the job ends, or in the chat.
+
+For each company the page shows, for every value found:
+- the value in the DBH now;
+- the value found, and the page it comes from. *Not recorded* means that the source of that value is not known;
+- what approving does: the value is added, it is already there, it is different, or it cannot be written because another company has it. Some values only serve the scores and do not change the company's page;
+- any warning, for example a legal name that differs or the same number found for two customers.
+
+For each value choose *Accept*, *Replace*, *Reject* or *Decide later*. When the page opens, only values that fill an empty field and have no warning are set to *Accept*. *Replace* closes the old value, which stays in the history. You can accept a rejected value later.
+
+Choose *Apply* for one company, or *Apply the choices* for all the selected companies on the screen. A summary asks you to confirm. If the data of a company changed after you opened the page, nothing is written for that company and the page shows it again.
+
+You cannot accept data from the chat: the assistant gives you the link to the page.
+
 ## Following an enrichment
 You can follow it in three ways:
 - **on the status page**, in the *Enrichments* tab. The tabs at the top show all jobs or one kind: documents, artifacts, enrichments. For each enrichment you see:
@@ -55,15 +72,16 @@ You can follow it in three ways:
   - the paid calls used, next to the approved estimate;
   - its start, end and duration.
 
-  Open the job to see, company by company, the identification, Creditsafe and Apollo outcome, the companies to choose, and which data were found or are missing. For example: Creditsafe "not found" or "no VAT or registration number". The page shows the names of the data, not the values: you compare values in the chat. The job stays visible for 90 days, even after a restart. The page shows the latest 50 jobs;
+  Open the job to see, company by company, the identification, Creditsafe and Apollo outcome, the companies to choose, and which data were found or are missing. For example: Creditsafe "not found" or "no VAT or registration number". This page shows the names of the data, not the values: you compare the values on the review page. The job stays visible for 90 days, even after a restart. The page shows the latest 50 jobs;
 - **on the proposal page**: after the commit, the enrichment item shows the job id and a link to the status page;
 - **in the chat and with a notice**: when the job ends, Retriva tells you how it went at your next message in the same conversation, once. The WebUI also shows a notice on any page, once per job.
 
 If a job stops making progress for 30 minutes, for example because the service restarted, it shows as *interrupted*. The calls already made stay counted. You can ask for a new enrichment.
 
 ## Sources
+- retriva-core/specs/078-enrichment-review-page/spec.md (review page, effects, replace, reject, choice among companies)
 - retriva-core/specs/077-model-directed-research/spec.md (research agent, tools, warnings, console)
-- retriva-core/specs/076-identify-before-scoring/spec.md (at most 5 companies, outcomes, choice in the chat, "none", identification only up to 200 customers, estimate)
+- retriva-core/specs/076-identify-before-scoring/spec.md (at most 5 companies, outcomes, "none", identification only up to 200 customers, estimate)
 - retriva-crm-assistant/src/retriva_crm_assistant/postgres/qualification/enrichment/identity_stage.py (outcomes, choice, writing the identifier, registered address and website)
 - retriva-web-research/src/retriva_web_research/identity_research.py (web research, identifier formats)
 - retriva-core/specs/075-enrichment-progress/spec.md (durable job, progress, status page, chat and WebUI notice, 90 days, interrupted after 30 minutes)
