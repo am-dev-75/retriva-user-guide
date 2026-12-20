@@ -12,6 +12,7 @@ Enrichment looks up, for each customer, the Creditsafe financial score, the Apol
    - **the members of a cohort.** The cohort is the reference list of customers the ACP is generated from; it is not the ACP. You can ask for a cohort with a set number of customers, for example "propose a sample of 40 customers": the sample is deterministic, with the same data it holds the same companies, but it does not pick companies you name. The cohort need not be approved before enriching it: approval comes later, once you have accepted the evidence.
 2. **Read the cost estimate.** Before enriching, Retriva shows the most paid calls it might make: Creditsafe searches and reports, Apollo credits. It also shows the daily limits, if your administrator has set them. No provider is called at this point.
 3. **Approve the paid calls.** Retriva uses them only when your message explicitly approves them, for example "I approve the paid calls". Without approval it runs the free searches only. If the list has changed in the meantime, the estimate no longer holds and Retriva shows you a new one.
+   You can leave out Creditsafe, Apollo or both for some companies, in the same request. For example: "enrich these 5 customers, but without Creditsafe for Synth AG". See *Choosing Creditsafe and Apollo*.
 4. **Enrichment runs in the background.** For each company Retriva queries, in this order:
    - **identification**, with no Creditsafe or Apollo call, only when the company has neither a VAT nor a registration number: see *Identifying customers without an identifier*;
    - **Creditsafe**, with the VAT or registration number. The same report gives the official website, employees, revenue and activity;
@@ -23,6 +24,14 @@ Enrichment looks up, for each customer, the Creditsafe financial score, the Apol
 Accepted evidence and the score belong to the company: a cohort proposed later already finds them, with no second enrichment.
 
 Retriva accepts nothing on its own and does not invent values. The approved estimate is the most it spends on the job; the daily limits, when set, also apply. Both hold even if the service restarts.
+
+## Choosing Creditsafe and Apollo
+Each company can use Creditsafe, Apollo, both or neither. If you approve the paid calls and name no service, every company uses both.
+- **Creditsafe only:** the financial score and the data in the report.
+- **Apollo only:** employees, industry and other company data, but no financial score. When the company has no website in the DBH, the research agent looks for one first, and Apollo uses it. If it finds none, Apollo searches by name and country.
+- **Neither:** free research only.
+
+The estimate counts only the services you chose. The proposal page shows, for each company, the services and the most calls each may make. Retriva cannot call a service you left out: the status page shows it as *not requested*. To change the choice, ask again in the chat: Retriva prepares a new estimate.
 
 ## Identifying customers without an identifier
 A customer imported with neither a VAT nor a registration number cannot be looked up in Creditsafe. Before calling Creditsafe and Apollo, Retriva searches for it on the web. An agent decides which tools to use and in what order, among the configured search services, the GLEIF public register and reading pages. Search services with a key (Tavily, RouterGrowth) use their own credit: no approval is needed, and the use is recorded. Retriva proposes at most 5 companies and explains why in one or two sentences. The outcomes are:
@@ -79,6 +88,7 @@ You can follow it in three ways:
 If a job stops making progress for 30 minutes, for example because the service restarted, it shows as *interrupted*. The calls already made stay counted. You can ask for a new enrichment.
 
 ## Sources
+- retriva-core/specs/079-choose-paid-services/spec.md (Creditsafe and Apollo chosen per company, website before Apollo, estimate by company)
 - retriva-core/specs/078-enrichment-review-page/spec.md (review page, effects, replace, reject, choice among companies)
 - retriva-core/specs/077-model-directed-research/spec.md (research agent, tools, warnings, console)
 - retriva-core/specs/076-identify-before-scoring/spec.md (at most 5 companies, outcomes, "none", identification only up to 200 customers, estimate)
