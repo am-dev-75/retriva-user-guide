@@ -17,7 +17,7 @@ Enrichment looks up, for each customer, the Creditsafe financial score, the Apol
    - **identification**, with no Creditsafe or Apollo call, only when the company has neither a VAT nor a registration number: see *Identifying customers without an identifier*;
    - **Creditsafe**, with the VAT or registration number. The same report gives the official website, employees, revenue and activity;
    - **Apollo**, with the domain found. When there is no domain, Apollo looks the company up by name and country and uses the result only when it is unique;
-   - **web research**, for whatever is still missing.
+   - **web research**, for whatever is still missing. The sector and a short description of what the company does come from here: see *Finding sector and description*.
 5. **Compare the values.** Every value stays *unverified* and carries its source. When sources disagree, you see all the values. Retriva proposes the Creditsafe value, then Apollo's, then the web's. An employee range (for example "10-19") or revenue in a currency other than the euro appears only as a note.
 6. **Accept the evidence.** This is a separate decision. For each field you accept one value: the proposed one or another of your choice. When you accept the official website, the domain is added to the company. Likewise, when you accept the registration number, VAT number or registered address found by identification, they are added to the company. If another company already holds it, Retriva does not add it and tells you.
 
@@ -46,6 +46,13 @@ You can also ask for identification only, without enriching: for example "identi
 
 When you choose a company, Retriva adds the identifier, registered address and website found to the customer. It does not add an identifier another company already holds, and the page says so before you confirm. If you choose *None of these*, Retriva remembers it and does not propose that customer again. You can then repeat the enrichment: the estimate counts up to 2 Creditsafe searches and 1 report for each customer to identify.
 
+## Finding sector and description
+Retriva can find out what a company does: its sector, a description of two or three sentences in Italian and in English and, when a source states them, employees and revenue. An agent reads the company's website and public directories. It uses the free tools first: the website, GLEIF and the free web search. It turns to the search services that need a key only when the free tools are not enough.
+
+This happens during every enrichment. You can also ask for this alone, without Creditsafe or Apollo: for example "find sector and description of the customers that lack them". Retriva handles at most 200 customers at a time, among those that have an identifier or a website.
+
+Every value carries the words of the source it comes from. If those words are not on a page the agent read, Retriva discards the value. If no source says what the company does, the value stays missing and the status page shows the reason. You accept the values on the review page, like the others.
+
 ## Seeing how the research works
 On the status page, open an enrichment and choose *Open the research console*. The console updates by itself while the job runs and stays available afterwards. For each company it shows:
 - the tools available and those that are not, with the reason;
@@ -63,7 +70,7 @@ The Creditsafe financial score is saved during the enrichment. Every other value
 
 For each company the page shows, for every value found:
 - the value in the DBH now;
-- the value found, and the page it comes from. *Not recorded* means that the source of that value is not known;
+- the value found, and the page it comes from. Sector and description also show the words of the source. *Not recorded* means that the source of that value is not known;
 - what approving does: the value is added, it is already there, it is different, or it cannot be written because another company has it. Some values only serve the scores and do not change the company's page;
 - any warning, for example a legal name that differs or the same number found for two customers.
 
@@ -88,6 +95,7 @@ You can follow it in three ways:
 If a job stops making progress for 30 minutes, for example because the service restarted, it shows as *interrupted*. The calls already made stay counted. You can ask for a new enrichment.
 
 ## Sources
+- retriva-core/specs/083-company-sector-and-description/spec.md (sector, description, free tools first, words of the source, up to 200 customers)
 - retriva-core/specs/079-choose-paid-services/spec.md (Creditsafe and Apollo chosen per company, website before Apollo, estimate by company)
 - retriva-core/specs/078-enrichment-review-page/spec.md (review page, effects, replace, reject, choice among companies)
 - retriva-core/specs/077-model-directed-research/spec.md (research agent, tools, warnings, console)

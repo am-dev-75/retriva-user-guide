@@ -12,11 +12,12 @@ L'arricchimento cerca, per ogni cliente, lo score finanziario Creditsafe, i dati
    - **i membri di una coorte.** La coorte è l'elenco dei clienti di riferimento da cui si genera l'ACP; non è l'ACP. Puoi chiedere una coorte con un numero preciso di clienti, per esempio "proponi un campione di 40 clienti": il campione è deterministico, con gli stessi dati contiene le stesse aziende, ma non sceglie aziende che nomini tu. Per quelle, nominale: la coorte conterrà solo loro. Non serve approvare la coorte prima di arricchirla: l'approvazione viene dopo, quando hai accettato le evidenze.
 2. **Leggi la stima dei costi.** Prima di arricchire, Retriva mostra quante chiamate a pagamento potrebbe fare al massimo: ricerche e report Creditsafe, crediti Apollo. Mostra anche i limiti giornalieri, se l'amministratore li ha impostati. In questa fase non chiama nessun fornitore.
 3. **Approva le chiamate a pagamento.** Retriva le usa solo se il tuo messaggio le approva esplicitamente, per esempio "approvo le chiamate a pagamento". Senza approvazione esegue solo le ricerche gratuite. Se nel frattempo l'elenco è cambiato, la stima non vale più e Retriva te ne mostra una nuova.
+   Nella stessa richiesta puoi escludere Creditsafe, Apollo o entrambi per alcune aziende. Per esempio: "arricchisci questi 5 clienti, ma senza Creditsafe per Synth AG". Vedi *Scegliere Creditsafe e Apollo*.
 4. **L'arricchimento gira in background.** Per ogni azienda Retriva interroga, in quest'ordine:
    - **l'identificazione**, senza chiamate a Creditsafe e Apollo, solo se l'azienda non ha né partita IVA né numero di registrazione: vedi *Identificare i clienti senza identificativo*;
    - **Creditsafe**, con la partita IVA o il numero di registrazione. Dallo stesso report ricava il sito ufficiale, i dipendenti, il fatturato e l'attività;
    - **Apollo**, con il dominio trovato. Se il dominio manca, Apollo cerca l'azienda per nome e paese e la usa solo se il risultato è unico;
-   - **la ricerca web**, per i dati ancora mancanti.
+   - **la ricerca web**, per i dati ancora mancanti. Da qui arrivano il settore e una breve descrizione di ciò che fa l'azienda: vedi *Trovare settore e descrizione*.
 5. **Confronta i valori.** Ogni valore resta *non verificato* e porta con sé la fonte. Se le fonti danno valori diversi, li vedi tutti. Retriva propone quello di Creditsafe, poi quello di Apollo, poi quello del web. Una fascia di dipendenti (per esempio "10-19") o un fatturato in una valuta diversa dall'euro compaiono solo come nota.
 6. **Accetta le evidenze.** È una decisione separata. Per ogni campo accetti un solo valore: quello proposto oppure un altro a tua scelta. Se accetti il sito ufficiale, il dominio viene aggiunto all'azienda. Allo stesso modo, se accetti il numero di registrazione, la partita IVA o la sede legale trovati dall'identificazione, vengono aggiunti all'azienda. Se appartiene già a un'altra azienda, Retriva non lo aggiunge e te lo segnala.
 
@@ -24,10 +25,18 @@ Le evidenze accettate e lo score appartengono all'azienda: una coorte proposta p
 
 Retriva non accetta nulla da solo e non inventa valori. La stima approvata è il massimo che spende per il lavoro; i limiti giornalieri, se impostati, si applicano anch'essi. Entrambi valgono anche se il servizio si riavvia.
 
+## Scegliere Creditsafe e Apollo
+Ogni azienda può usare Creditsafe, Apollo, entrambi o nessuno dei due. Se approvi le chiamate a pagamento e non nomini un servizio, ogni azienda li usa entrambi.
+- **Solo Creditsafe:** lo score finanziario e i dati del report.
+- **Solo Apollo:** dipendenti, settore e altri dati dell'azienda, ma nessuno score finanziario. Se l'azienda non ha un sito nel DBH, l'agente di ricerca lo cerca prima e Apollo usa quello. Se non lo trova, Apollo cerca per nome e paese.
+- **Nessuno dei due:** solo ricerche gratuite.
+
+La stima conta solo i servizi che hai scelto. La pagina della proposta mostra, per ogni azienda, i servizi e il numero massimo di chiamate. Retriva non può chiamare un servizio che hai escluso: la pagina di stato lo mostra come *non richiesta*. Per cambiare la scelta, chiedi di nuovo in chat: Retriva prepara una nuova stima.
+
 ## Identificare i clienti senza identificativo
 Un cliente importato senza partita IVA né numero di registrazione non si può cercare su Creditsafe. Prima di chiamare Creditsafe e Apollo, Retriva lo cerca sul web. Un agente decide quali strumenti usare e in che ordine, tra i servizi di ricerca configurati, il registro pubblico GLEIF e la lettura delle pagine. I servizi di ricerca con una chiave (Tavily, RouterGrowth) usano il loro credito: non serve un'approvazione, e l'uso viene registrato. Retriva propone al massimo 5 aziende e spiega in una o due frasi perché. Gli esiti sono:
 - **identificata**: l'agente è sicuro di quale azienda sia. Retriva usa quell'identificativo per Creditsafe e il sito trovato per Apollo;
-- **da scegliere**: più aziende possibili, oppure l'agente ha dubbi. Retriva non fa chiamate a pagamento per quel cliente e ti mostra le aziende numerate, con nome, città, identificativo, sito e il link alla pagina in cui le ha trovate. Rispondi in chat con il numero giusto, per esempio "per Synth AG è la 2", oppure "nessuna";
+- **da scegliere**: più aziende possibili, oppure l'agente ha dubbi. Retriva non fa chiamate a pagamento per quel cliente ed elenca le aziende nella pagina di revisione, con nome, identificativo, indirizzo, sito e fonte. Scegli lì quella giusta, oppure *Nessuna di queste*;
 - **non trovata**: nessuna azienda trovata;
 - **non disponibile**: gli strumenti di ricerca non hanno funzionato abbastanza per rispondere.
 
@@ -35,7 +44,14 @@ Accanto a un identificativo può comparire un avviso: cifra di controllo errata,
 
 Puoi anche chiedere solo l'identificazione, senza arricchire: per esempio "identifica i clienti importati senza identificativo". Non chiama Creditsafe né Apollo e tratta al massimo 200 clienti per volta.
 
-Quando scegli un'azienda, Retriva aggiunge al cliente l'identificativo, la sede legale e il sito trovati. Non aggiunge un identificativo che appartiene già a un'altra azienda e te lo segnala. Se rispondi "nessuna", Retriva lo ricorda e non ti ripropone quel cliente. Poi puoi ripetere l'arricchimento: la stima conta per ogni cliente da identificare fino a 2 ricerche e 1 report Creditsafe.
+Quando scegli un'azienda, Retriva aggiunge al cliente l'identificativo, la sede legale e il sito trovati. Non aggiunge un identificativo che appartiene già a un'altra azienda, e la pagina lo dice prima che confermi. Se scegli *Nessuna di queste*, Retriva lo ricorda e non ti ripropone quel cliente. Poi puoi ripetere l'arricchimento: la stima conta per ogni cliente da identificare fino a 2 ricerche e 1 report Creditsafe.
+
+## Trovare settore e descrizione
+Retriva può cercare che cosa fa un'azienda: il settore, una descrizione di due o tre frasi in italiano e in inglese e, se una fonte li dichiara, i dipendenti e il fatturato. Un agente legge il sito dell'azienda e gli elenchi pubblici. Usa prima gli strumenti gratuiti: il sito, GLEIF e la ricerca web libera. Ricorre ai servizi di ricerca con una chiave solo se quelli gratuiti non bastano.
+
+Succede durante ogni arricchimento. Puoi anche chiedere solo questo, senza Creditsafe né Apollo: per esempio "trova settore e descrizione dei clienti che non li hanno". Retriva tratta al massimo 200 clienti per volta, tra quelli che hanno un identificativo o un sito.
+
+Ogni valore porta la frase della fonte da cui viene. Se la frase non è in una pagina letta, Retriva scarta il valore. Se nessuna fonte dice che cosa fa l'azienda, il dato resta mancante e la pagina di stato mostra il motivo. I valori li accetti nella pagina di revisione, come gli altri.
 
 ## Vedere come lavora la ricerca
 Nella pagina di stato apri un arricchimento e scegli *Apri la console della ricerca*. La console si aggiorna da sola mentre il lavoro è in corso e resta consultabile dopo. Per ogni azienda mostra:
@@ -47,23 +63,43 @@ Nella pagina di stato apri un arricchimento e scegli *Apri la console della rice
 
 Puoi vedere una sola azienda o solo gli errori.
 
+## Controllare e accettare i dati trovati
+Lo score finanziario Creditsafe viene salvato durante l'arricchimento. Ogni altro valore trovato modifica il DBH solo dopo che lo accetti nella pagina di revisione. Aprila in uno di questi modi:
+- nella pagina di stato, scheda *Arricchimenti*, scegli *aziende da rivedere* accanto al lavoro;
+- segui il link nell'avviso di fine lavoro, oppure in chat.
+
+Per ogni azienda la pagina mostra, per ogni valore trovato:
+- il valore che c'è ora nel DBH;
+- il valore trovato e la pagina da cui viene. Per settore e descrizione mostra anche la frase della fonte;
+- che cosa comporta l'approvazione: il valore viene aggiunto, c'è già, è diverso, oppure non si può scrivere perché è di un'altra azienda. Alcuni valori servono solo alle valutazioni e non cambiano la scheda dell'azienda;
+- gli eventuali avvisi, per esempio una ragione sociale diversa o lo stesso numero trovato per due clienti.
+
+Per ogni valore scegli se accettarlo, sostituire quello attuale, rifiutarlo o decidere dopo. All'apertura sono già impostati su *accetta* solo i valori che riempiono un campo vuoto e non hanno avvisi. Se sostituisci un valore, quello vecchio resta nello storico. Un valore rifiutato si può accettare in seguito.
+
+Applica le scelte a una sola azienda o a tutte quelle selezionate sullo schermo. Un riepilogo ti chiede conferma. Se i dati di un'azienda sono cambiati dopo che hai aperto la pagina, per quell'azienda non viene scritto nulla e la pagina te la mostra di nuovo.
+
+In chat non puoi accettare dati: l'assistente ti dà il link alla pagina.
+
 ## Seguire un arricchimento
 Puoi seguirlo in tre modi:
-- **nella pagina di stato**, sezione *Arricchimenti*. Per ogni lavoro vedi:
+- **nella pagina di stato**, scheda *Arricchimenti*. Le schede in alto mostrano tutti i lavori o un solo tipo: documenti, artefatti, arricchimenti. Per ogni arricchimento vedi:
   - lo stato e quante aziende sono fatte, per esempio "3 di 5";
   - l'azienda e la fonte in lavorazione;
   - le chiamate a pagamento usate, accanto alla stima approvata;
   - l'inizio, la fine e la durata.
 
-  Apri il lavoro per vedere, azienda per azienda, l'esito dell'identificazione, di Creditsafe e di Apollo, con le aziende da scegliere e quali dati sono stati trovati o mancano. Per esempio: Creditsafe "non trovata" o "mancano partita IVA o numero di registrazione". La pagina mostra i nomi dei dati, non i valori: i valori li confronti in chat. Il lavoro resta visibile per 90 giorni, anche dopo un riavvio. La pagina mostra gli ultimi 50 lavori;
+  Apri il lavoro per vedere, azienda per azienda, l'esito dell'identificazione, di Creditsafe e di Apollo, con le aziende da scegliere e quali dati sono stati trovati o mancano. Per esempio: Creditsafe "non trovata" o "mancano partita IVA o numero di registrazione". Questa pagina mostra i nomi dei dati, non i valori: i valori li confronti nella pagina di revisione. Il lavoro resta visibile per 90 giorni, anche dopo un riavvio. La pagina mostra gli ultimi 50 lavori;
 - **nella pagina della proposta**: dopo il commit, la voce dell'arricchimento mostra l'identificativo del lavoro e il link alla pagina di stato;
 - **in chat e con un avviso**: quando il lavoro finisce, al tuo messaggio successivo nella stessa conversazione Retriva ti dice com'è andato, una volta sola. La WebUI mostra anche un avviso su qualsiasi pagina, una volta per lavoro.
 
 Se un lavoro smette di avanzare per 30 minuti, per esempio per un riavvio del servizio, risulta *interrotto*. Le chiamate già fatte restano contate. Puoi chiedere un nuovo arricchimento.
 
 ## Fonti
+- retriva-core/specs/083-company-sector-and-description/spec.md (settore, descrizione, strumenti gratuiti per primi, frase della fonte, fino a 200 clienti)
+- retriva-core/specs/079-choose-paid-services/spec.md (Creditsafe e Apollo scelti per azienda, sito prima di Apollo, stima per azienda)
+- retriva-core/specs/078-enrichment-review-page/spec.md (pagina di revisione, effetti, sostituzione, rifiuto, scelta tra più aziende)
 - retriva-core/specs/077-model-directed-research/spec.md (agente di ricerca, strumenti, avvisi, console)
-- retriva-core/specs/076-identify-before-scoring/spec.md (al massimo 5 aziende, esiti, scelta in chat, "nessuna", solo identificazione fino a 200 clienti, stima)
+- retriva-core/specs/076-identify-before-scoring/spec.md (al massimo 5 aziende, esiti, "nessuna", solo identificazione fino a 200 clienti, stima)
 - retriva-crm-assistant/src/retriva_crm_assistant/postgres/qualification/enrichment/identity_stage.py (esiti, scelta, scrittura di identificativo, sede legale e sito)
 - retriva-web-research/src/retriva_web_research/identity_research.py (ricerca sul web, formati degli identificativi)
 - retriva-core/specs/075-enrichment-progress/spec.md (lavoro durevole, avanzamento, pagina di stato, avviso in chat e nella WebUI, 90 giorni, interrotto dopo 30 minuti)
