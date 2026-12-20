@@ -23,6 +23,15 @@ Se non nomini aziende, Retriva propone tutti i clienti ammissibili come coorte i
 
 Per ogni organizzazione c'è un solo ACP attivo; ogni attivazione è registrata. Un'attivazione può essere annullata con il ripristino della versione precedente, che aggiunge una nuova voce al registro senza riscrivere la storia.
 
+## Eliminare una coorte
+
+Chiedi in chat, per esempio: «Elimina le coorti Clienti 2025 e Prova». Retriva prepara una sola proposta per tutte, anche se hanno centinaia di membri. La pagina di revisione mostra per ciascuna la data di creazione, le versioni, i membri e gli ACP che ne derivano.
+
+- Una coorte **mai approvata** viene eliminata con le sue versioni e i suoi membri. Non si può recuperare, quindi la pagina chiede una seconda conferma.
+- Una coorte **approvata**, o da cui deriva un ACP, viene archiviata: resta nella storia, ma non genera più ACP e non compare negli elenchi. Gli ACP esistenti non cambiano.
+
+Le aziende non vengono mai toccate. Se nel frattempo una delle coorti cambia, non viene applicato nulla e devi ripetere la richiesta.
+
 ## Fonti
 - retriva-crm-assistant/README.md ("How it works": coorte, generazione, approvazione, attivazione)
 - retriva-gateway/src/retriva_gateway/agent/tools.py (propose_acp_cohort, update_acp_cohort_member, approve_acp_cohort, generate_acp, submit_acp_for_review, approve_acp, activate_acp, rollback_acp_activation)

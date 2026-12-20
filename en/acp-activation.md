@@ -23,6 +23,15 @@ If you name no company, Retriva proposes every eligible customer as a draft coho
 
 There is one active ACP per organization, and every activation is recorded. An activation can be rolled back by restoring the previous version, which adds a new ledger entry without rewriting history.
 
+## Delete a cohort
+
+Ask in the chat, for example: "Delete the cohorts Customers 2025 and Trial". Retriva prepares one proposal for all of them, even with hundreds of members. The review page shows the creation date, the versions, the members and the ACPs that come from each.
+
+- A cohort **never approved** is deleted with its versions and members. It cannot be restored, so the page asks for a second confirmation.
+- A cohort that was **approved**, or that an ACP comes from, is archived: it stays in the history, but it generates no more ACPs and is not listed. Existing ACPs do not change.
+
+Companies are never touched. If one of the cohorts changes in the meantime, nothing is applied and you need to ask again.
+
 ## Sources
 - retriva-crm-assistant/README.md ("How it works": cohort, generation, approval, activation)
 - retriva-gateway/src/retriva_gateway/agent/tools.py (propose_acp_cohort, update_acp_cohort_member, approve_acp_cohort, generate_acp, submit_acp_for_review, approve_acp, activate_acp, rollback_acp_activation)
