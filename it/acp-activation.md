@@ -9,7 +9,11 @@ Un ACP nasce da due tue decisioni: da quali clienti ricavarlo e se il profilo va
 
 ## Da clienti che nomini tu
 1. **Nomina i clienti**, per esempio "crea l'ACP da questi cinque clienti: …". Retriva prepara una sola proposta.
-2. **Controlla la proposta.** Mostra ogni azienda con settore, paese, dipendenti e fatturato. Un'azienda senza settore, paese e almeno uno tra dipendenti e fatturato viene *lasciata fuori*, con i dati che mancano. Puoi arricchirla o inserire i valori nella sua scheda, poi rifare la richiesta.
+2. **Controlla la proposta.** Mostra ogni azienda con settore, paese, dipendenti e fatturato. Un'azienda senza settore, paese e almeno uno tra dipendenti e fatturato non ha i dati che servono al profilo: la pagina la nomina, dice che cosa manca e ti chiede che cosa fare.
+   - **Procedi senza** è la scelta già impostata: l'azienda resta fuori, con il motivo registrato.
+   - **Includile comunque**: l'azienda partecipa con i dati che ha. Quelli mancanti non vengono contati né inventati, e la bozza dell'ACP indica quali aziende sono state incluse così.
+
+   In alternativa puoi arricchirla, cercarne settore e descrizione o inserire i valori nella sua scheda, poi rifare la richiesta. Non puoi includere un'azienda che non è un cliente attivo, o che è archiviata o unita a un'altra.
 3. **Conferma.** Retriva crea la coorte con quelle aziende e nessun'altra, la approva e genera la bozza dell'ACP. L'ACP in uso non cambia. Se i dati di un'azienda sono cambiati dopo la proposta, non viene applicato nulla: rifai la richiesta.
 4. **Decidi sulla bozza** nella sua pagina di revisione, che mostra il profilo, le aziende da cui deriva e l'ACP che sostituisce:
    - **Approva e attiva**: la qualifica dei candidati lo usa da subito;
@@ -18,8 +22,18 @@ Un ACP nasce da due tue decisioni: da quali clienti ricavarlo e se il profilo va
 
 Con meno di dieci aziende il profilo si basa su pochi esempi, e la pagina lo segnala. Chiedi un riassunto dettagliato se vuoi un testo più ricco; le dimensioni di punteggio restano deterministiche.
 
+## Da una coorte che esiste già
+Chiedi, per esempio, "genera l'ACP dalla coorte Clienti 2026". Puoi usare il nome o l'identificativo. Se il nome corrisponde a più coorti, Retriva chiede quale. La proposta è una sola e usa l'ultima versione della coorte:
+- se è una **bozza** con tutti i membri decisi, la conferma la approva e genera la bozza dell'ACP. L'approvazione è definitiva;
+- se è **approvata**, genera la bozza dell'ACP e la coorte non cambia;
+- se è approvata ma alcune aziende sono prive di dati, scegli nella pagina come sopra. Se procedi senza, Retriva approva una nuova versione della coorte, con le stesse aziende e i dati di oggi. La versione precedente resta nello storico.
+
+Se ci sono membri ancora da decidere, Retriva non prepara la proposta e ti dice quanti sono e i primi nomi.
+
+"Approva la coorte", senza nominare l'ACP, la approva soltanto. Anche quella pagina offre la scelta sulle aziende prive di dati.
+
 ## Da tutti i clienti
-Se non nomini aziende, Retriva propone tutti i clienti ammissibili come coorte in bozza. Per ogni membro decidi se includerlo, escluderlo, pesarlo o segnalarlo come anomalo o con dati insufficienti. Poi chiedi di approvare la coorte e di generare la bozza. L'ultimo passo è la stessa pagina di revisione.
+Se non nomini aziende, Retriva propone tutti i clienti ammissibili come coorte in bozza. Per ogni membro decidi se includerlo, escluderlo, pesarlo o segnalarlo come anomalo o con dati insufficienti. Poi chiedi di generare l'ACP da quella coorte. L'ultimo passo è la stessa pagina di revisione.
 
 Per ogni organizzazione c'è un solo ACP attivo; ogni attivazione è registrata. Un'attivazione può essere annullata con il ripristino della versione precedente, che aggiunge una nuova voce al registro senza riscrivere la storia.
 
@@ -33,6 +47,7 @@ Chiedi in chat, per esempio: «Elimina le coorti Clienti 2025 e Prova». Retriva
 Le aziende non vengono mai toccate. Se nel frattempo una delle coorti cambia, non viene applicato nulla e devi ripetere la richiesta.
 
 ## Fonti
+- retriva-core/specs/082-acp-from-existing-cohort/spec.md (una proposta da una coorte, scelta sulle aziende prive di dati, nuova versione)
 - retriva-crm-assistant/README.md ("How it works": coorte, generazione, approvazione, attivazione)
 - retriva-gateway/src/retriva_gateway/agent/tools.py (propose_acp_cohort, update_acp_cohort_member, approve_acp_cohort, generate_acp, submit_acp_for_review, approve_acp, activate_acp, rollback_acp_activation)
 - retriva-crm-assistant/docs/acp-replacement-activation-slice-c2.md (la sostituzione di un ACP attivo è un'operazione governata separata)
