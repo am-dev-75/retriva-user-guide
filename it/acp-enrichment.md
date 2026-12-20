@@ -71,7 +71,7 @@ Lo score finanziario Creditsafe viene salvato durante l'arricchimento. Ogni altr
 Per ogni azienda la pagina mostra, per ogni valore trovato:
 - il valore che c'è ora nel DBH;
 - il valore trovato e la pagina da cui viene. Per settore e descrizione mostra anche la frase della fonte;
-- che cosa comporta l'approvazione: il valore viene aggiunto, c'è già, è diverso, oppure non si può scrivere perché è di un'altra azienda. Alcuni valori servono solo alle valutazioni e non cambiano la scheda dell'azienda;
+- che cosa comporta l'approvazione: il valore viene aggiunto, c'è già, è diverso, oppure non si può scrivere perché è di un'altra azienda. Settore, descrizione, dipendenti e fatturato valgono per l'ACP e i punteggi e compaiono nella scheda dell'azienda tra le osservazioni;
 - gli eventuali avvisi, per esempio una ragione sociale diversa o lo stesso numero trovato per due clienti.
 
 Per ogni valore scegli se accettarlo, sostituire quello attuale, rifiutarlo o decidere dopo. All'apertura sono già impostati su *accetta* solo i valori che riempiono un campo vuoto e non hanno avvisi. Se sostituisci un valore, quello vecchio resta nello storico. Un valore rifiutato si può accettare in seguito.
