@@ -14,11 +14,14 @@ Qualification evaluates a list of companies against the active ACP.
 
 The possible verdicts are: *strong fit*, *possible fit*, *weak fit*, *not a fit*, *insufficient evidence*, *identity unresolved* and *extraction review required*.
 
-Fit shows resemblance to the ACP, not how ideal a company is.
+Fit shows resemblance to the ACP, not how ideal a company is. The comparison with your offering (CCO) is a separate step, with its own score.
+
+If the administrator has turned on assessment by the model, the ACP score of each company is the judgement of a model that compares its evidence with the whole ACP summary. The report gives the reason and the passages of evidence it rests on. If there is no evidence or the model does not answer, the company gets no ACP score (not a zero) and the report says so.
 
 When the job finishes you find a Markdown report and an Excel report on the *Artifacts* page (see *Exporting to Excel*).
 
 ## Sources
+- retriva-core/specs/084-acp-narrative-is-the-profile/spec.md (ACP score given by the model, with reason and passages)
 - retriva-gateway/src/retriva_gateway/agent/tools.py (qualify_candidates, get_qualification_readiness, get_qualification_job, get_qualification_results, list_qualification_jobs, cancel_qualification_job)
 - retriva-crm-assistant/src/retriva_crm_assistant/models.py (QualificationTier)
 - retriva-crm-assistant/docs/adr/adr-017-icp-to-acp-migration.md (fit semantics)

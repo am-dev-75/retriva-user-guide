@@ -6,7 +6,7 @@ applies_to: []
 since: "1.10.0"
 ---
 - **DBH** (Database Hemisphere): Retriva's hemisphere of structured data (companies, campaigns, ACP profiles, address history). The CRM Assistant is one of the modules that use it.
-- **ACP** (Average Customer Profile): describes the recurring characteristics of the reference organizations. It used to be called ICP.
+- **ACP** (Average Customer Profile): a detailed summary, written by a model, of the recurring characteristics of the reference customers. It ignores the offering (CCO) and holds no scores. It used to be called ICP.
 - **Fit**: how much a company resembles the active ACP, not a judgment of how ideal it is.
 - **CCO**: the global, manually written document that describes the company's offering (offering families, products, services, markets).
 - **Reference cohort**: the set of customer companies an ACP is derived from; once approved it is an immutable snapshot.

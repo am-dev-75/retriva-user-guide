@@ -20,7 +20,9 @@ Un ACP nasce da due tue decisioni: da quali clienti ricavarlo e se il profilo va
    - **Solo approva**: puoi attivarlo più tardi dalla stessa pagina;
    - **Rifiuta**: l'ACP in uso non cambia.
 
-Con meno di dieci aziende il profilo si basa su pochi esempi, e la pagina lo segnala. Chiedi un riassunto dettagliato se vuoi un testo più ricco; le dimensioni di punteggio restano deterministiche.
+L'ACP è un riassunto dettagliato delle aziende da cui deriva, in italiano e in inglese, scritto da un modello con i loro dati accettati, comprese le descrizioni. Descrive i tuoi clienti e basta: non tiene conto della tua offerta (CCO) e non contiene punteggi né pesi. Se il modello non risponde, la bozza non viene creata, la coorte approvata resta e puoi ripetere la richiesta.
+
+Nella pagina della bozza leggi prima il riassunto. Con *Correggi il testo* puoi modificarlo prima di approvarlo: correggi entrambe le lingue, perché se differiscono vale quella in italiano. Con meno di dieci aziende il profilo si basa su pochi esempi, e la pagina lo segnala.
 
 ## Da una coorte che esiste già
 Chiedi, per esempio, "genera l'ACP dalla coorte Clienti 2026". Puoi usare il nome o l'identificativo. Se il nome corrisponde a più coorti, Retriva chiede quale. La proposta è una sola e usa l'ultima versione della coorte:
@@ -47,6 +49,7 @@ Chiedi in chat, per esempio: «Elimina le coorti Clienti 2025 e Prova». Retriva
 Le aziende non vengono mai toccate. Se nel frattempo una delle coorti cambia, non viene applicato nulla e devi ripetere la richiesta.
 
 ## Fonti
+- retriva-core/specs/084-acp-narrative-is-the-profile/spec.md (l'ACP è il riassunto dettagliato, senza CCO né punteggi; testo correggibile nella bozza)
 - retriva-core/specs/082-acp-from-existing-cohort/spec.md (una proposta da una coorte, scelta sulle aziende prive di dati, nuova versione)
 - retriva-crm-assistant/README.md ("How it works": coorte, generazione, approvazione, attivazione)
 - retriva-gateway/src/retriva_gateway/agent/tools.py (propose_acp_cohort, update_acp_cohort_member, approve_acp_cohort, generate_acp, submit_acp_for_review, approve_acp, activate_acp, rollback_acp_activation)
