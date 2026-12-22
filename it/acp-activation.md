@@ -15,6 +15,7 @@ Un ACP nasce da due tue decisioni: da quali clienti ricavarlo e se il profilo va
 
    In alternativa puoi arricchirla, cercarne settore e descrizione o inserire i valori nella sua scheda, poi rifare la richiesta. Non puoi includere un'azienda che non è un cliente attivo, o che è archiviata o unita a un'altra.
 3. **Conferma.** Retriva crea la coorte con quelle aziende e nessun'altra, la approva e genera la bozza dell'ACP. L'ACP in uso non cambia. Se i dati di un'azienda sono cambiati dopo la proposta, non viene applicato nulla: rifai la richiesta.
+   La generazione richiede di solito meno di un minuto e la pagina dice che è in corso. Alla fine, in cima alla pagina e nel pannello delle modifiche, leggi se l'ACP è stato generato, con nome, versione, ora e link alla sua revisione, oppure perché non lo è stato. Se intanto sei passato a un'altra pagina di Retriva, l'esito compare lì in un avviso che resta finché non lo chiudi. Anche la risposta successiva in chat te lo dice.
 4. **Decidi sulla bozza** nella sua pagina di revisione, che mostra il profilo, le aziende da cui deriva e l'ACP che sostituisce:
    - **Approva e attiva**: la qualifica dei candidati lo usa da subito;
    - **Solo approva**: puoi attivarlo più tardi dalla stessa pagina;
@@ -49,6 +50,7 @@ Chiedi in chat, per esempio: «Elimina le coorti Clienti 2025 e Prova». Retriva
 Le aziende non vengono mai toccate. Se nel frattempo una delle coorti cambia, non viene applicato nulla e devi ripetere la richiesta.
 
 ## Fonti
+- retriva-core/specs/086-acp-generation-outcome/spec.md (esito della generazione: pagina, pannello, avviso, chat)
 - retriva-core/specs/084-acp-narrative-is-the-profile/spec.md (l'ACP è il riassunto dettagliato, senza CCO né punteggi; testo correggibile nella bozza)
 - retriva-core/specs/082-acp-from-existing-cohort/spec.md (una proposta da una coorte, scelta sulle aziende prive di dati, nuova versione)
 - retriva-crm-assistant/README.md ("How it works": coorte, generazione, approvazione, attivazione)

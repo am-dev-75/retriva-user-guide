@@ -15,6 +15,7 @@ An ACP comes from two decisions of yours: which customers it is made of, and whe
 
    Otherwise you can enrich it, look for its sector and description or enter the values on its page, then ask again. You cannot include a company that is not an active customer, or that is archived or merged into another.
 3. **Confirm.** Retriva creates the cohort with exactly those companies, approves it and generates the ACP draft. The ACP in use does not change. If the data of a company changed after the proposal, nothing is applied: ask again.
+   The generation usually takes less than a minute, and the page says it is running. At the end, the top of the page and the changes panel say whether the ACP was generated, with its name, version, time and the link to its review, or why it was not. If you moved to another page of Retriva meanwhile, the outcome appears there in a notice that stays until you close it. The next reply in the chat tells you too.
 4. **Decide on the draft** on its review page, which shows the profile, the companies it comes from and the ACP it replaces:
    - **Approve and activate**: the qualification of candidates uses it from now on;
    - **Approve only**: you can activate it later from the same page;
@@ -49,6 +50,7 @@ Ask in the chat, for example: "Delete the cohorts Customers 2025 and Trial". Ret
 Companies are never touched. If one of the cohorts changes in the meantime, nothing is applied and you need to ask again.
 
 ## Sources
+- retriva-core/specs/086-acp-generation-outcome/spec.md (outcome of the generation: page, panel, notice, chat)
 - retriva-core/specs/084-acp-narrative-is-the-profile/spec.md (the ACP is the detailed summary, without CCO or scores; text correctable in the draft)
 - retriva-core/specs/082-acp-from-existing-cohort/spec.md (one proposal from a cohort, choice about the companies that lack data, new version)
 - retriva-crm-assistant/README.md ("How it works": cohort, generation, approval, activation)

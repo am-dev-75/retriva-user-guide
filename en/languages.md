@@ -9,9 +9,12 @@ since: "1.10.0"
 
 **Questions.** You can write requests in Italian or English: Retriva recognizes the vocabulary of both languages.
 
+**Dates.** In every language dates are written as `2026-03-31`, and with a time as `2026-03-31 14:05`: on the pages, in the chat answers and in the files Retriva produces.
+
 **Voice dictation.** It is turned off in this version.
 
 ## Sources
+- retriva-core/specs/087-iso-dates/spec.md (date format)
 - retriva-webui/src/locales/it.json and en.json (settings.language, settings.appearance, settings.speech)
 - retriva-gateway/src/retriva_gateway/core/routing/deterministic.py (Italian and English vocabulary)
 - retriva-gateway/eval/hybrid_intent_routing/CHANGELOG.md §8 (Italian parity)
