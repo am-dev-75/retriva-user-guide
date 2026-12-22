@@ -5,7 +5,7 @@ title: "Enriching customers: chosen ones or an ACP cohort"
 applies_to: [AGENT_TOOLS_ENABLED, AGENT_ACP_TOOLS_ENABLED]
 since: "1.10.0"
 ---
-Enrichment looks up, for each customer, the Creditsafe financial score, the Apollo data and some data to accept: industry, country, and employee count or revenue. It is the only step that calls Creditsafe and Apollo. To generate an ACP, every company in the cohort needs this data accepted.
+Enrichment looks up, for each customer, the Creditsafe financial score, the Apollo data and some data to accept: industry, country, and employee count or revenue. For leads, the same data are looked for during the qualification: see *How ACP qualification works*. To generate an ACP, every company in the cohort needs this data accepted.
 
 1. **Choose the customers to enrich.** There are two ways:
    - **chosen customers, no cohort.** Name the customers, for example "enrich these 5 customers: …". No cohort is needed. Only companies with an active customer role can be enriched, at most 500 at a time. This way you can try a few customers, check them, then go on with the rest;

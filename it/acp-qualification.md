@@ -9,8 +9,9 @@ La qualificazione valuta un elenco di aziende rispetto all'ACP attivo.
 
 1. **Allega l'elenco** alla chat (per esempio un file Excel).
 2. **Chiedi di qualificarlo.** Prima Retriva controlla che si possa procedere: serve un ACP attivo e il documento sull'offerta dell'azienda (CCO). Se manca qualcosa, te lo dice.
-3. **Il lavoro gira in background.** Puoi chiedere lo stato, elencare le qualificazioni della chat o annullarne una in corso. Se per lo stesso allegato ce n'è già una in corso, Retriva riporta quella invece di avviarne un'altra.
-4. **Leggi i risultati.** Per ogni azienda ottieni un punteggio ufficiale tra 0,0 e 1,0, un verdetto, le evidenze e le statistiche di estrazione. Retriva non inventa né ricalcola i punteggi.
+3. **Conferma nella pagina di revisione.** Per ogni lead vedi se è già nel DBH, quali dati mancano e quante chiamate a Creditsafe e quanti crediti Apollo può usare al massimo. Confermando approvi anche questa spesa: durante il lavoro non ti viene chiesto altro. Prima di confermare puoi chiedere di fare a meno dei servizi a pagamento o di usarli solo per alcuni lead.
+4. **Il lavoro gira in background.** Puoi chiedere lo stato, elencare le qualificazioni della chat o annullarne una in corso. Se per lo stesso allegato ce n'è già una in corso, Retriva riporta quella invece di avviarne un'altra.
+5. **Leggi i risultati.** Per ogni azienda ottieni i punteggi ACP, ICP e CCO, il merito di credito, il punteggio complessivo tra 0,0 e 1,0, un verdetto, le evidenze e le statistiche di estrazione. Retriva non inventa né ricalcola i punteggi.
 
 I verdetti possibili sono: *strong fit*, *possible fit*, *weak fit*, *not a fit*, *insufficient evidence* (evidenze insufficienti), *identity unresolved* (azienda non identificata) ed *extraction review required* (serve rivedere l'estrazione dei dati).
 
@@ -20,7 +21,36 @@ Se l'amministratore ha attivato la valutazione con il modello, il punteggio ACP 
 
 Al termine trovi un rapporto in Markdown e uno in Excel nella pagina *Artefatti* (vedi *Esportare in Excel*).
 
+## I dati mancanti
+
+Prima di dare i punteggi, Retriva cerca per ogni lead i dati che servono e che mancano: identificativi, merito di credito, dipendenti, fatturato, settore e attività. Guarda prima nel DBH, poi sul web, poi usa Creditsafe e Apollo. Ciò che è già noto e ancora valido non viene cercato né pagato di nuovo.
+
+- **Il merito di credito viene solo da Creditsafe.** Un rating letto sul web o uno score inserito a mano non lo sostituiscono. Gli altri dati possono venire da ogni strumento di Retriva.
+- **Ogni dato ha la sua fonte.** Il rapporto indica il servizio, la pagina o la scheda da cui viene, e la data. Un valore senza fonte non viene usato.
+- **Se un dato non si trova**, il rapporto dice dove è stato cercato e perché manca.
+- **Se più aziende corrispondono al lead**, Retriva non paga nulla per quel lead e ti mostra i candidati. Dopo la tua scelta puoi far completare solo quel lead.
+- **Dove vanno i dati trovati.** Se l'azienda è nel DBH, il merito di credito viene registrato e gli altri valori aspettano che tu li accetti. Se non c'è, restano con la qualificazione.
+
+Il punteggio complessivo combina ACP, ICP e CCO, con i pesi delle impostazioni, e il merito di credito. Se il merito di credito manca, non c'è un punteggio complessivo e il verdetto è *insufficient evidence*. Se è sotto la soglia, il punteggio complessivo è 0 e il verdetto è *not a fit*.
+
+## Simulare una qualificazione
+
+Puoi chiedere a Retriva di trattare un'azienda come se fosse un lead, per vedere come nasce ogni punteggio. Per esempio: «Fai finta che Alfa Meccanica sia un lead e simulane la qualificazione». Non serve un file.
+
+- **Quali aziende:** clienti, altre aziende del DBH, aziende che non ci sono, oppure un'azienda che descrivi tu, anche inventata. In quest'ultimo caso Retriva usa solo la tua descrizione e non cerca nulla.
+- **Lo stesso processo:** la simulazione esegue la qualificazione vera, con la ricerca dei dati mancanti. Se può spendere, ti chiede di confermare il massimo nella pagina di revisione; altrimenti parte subito.
+- **Cosa vedi:** tutti i punteggi con i motivi e la formula, il punteggio ACP calcolato in due modi (dalle dimensioni dell'ACP e da un modello), i dati trovati con la fonte e ogni passo con il tempo, il modello e le chiamate a pagamento. Dove il processo vero si fermerebbe, la simulazione lo dice e prosegue.
+- **Prove:** puoi cambiare, solo per quella simulazione, la versione dell'ACP, il testo dell'ICP, i pesi, la soglia e il merito di credito. Puoi anche chiedere di ignorare ciò che il DBH sa già. Il risultato elenca che cosa è cambiato.
+- **Che cosa resta:** la simulazione viene salvata con il suo rapporto, così puoi rileggerla o confrontarne due. Non compare tra le qualificazioni vere e non cambia lo stato dell'azienda. I dati veri trovati per un'azienda del DBH si conservano come in una qualificazione.
+
+Se l'ACP è stato generato anche da quell'azienda, Retriva ti avvisa che il confronto è favorevole in partenza.
+
+Per simulare serve lo stesso permesso che serve per qualificare.
+
 ## Fonti
+- retriva-core/specs/088-simulated-qualification/spec.md (dati mancanti, merito di credito solo da Creditsafe, simulazione)
+- retriva-gateway/src/retriva_gateway/agent/simulation_tools.py (simulate_qualification, get_simulation, list_simulations)
+- retriva-crm-assistant/src/retriva_crm_assistant/lead_enrichment.py (ricerca dei dati mancanti di un lead)
 - retriva-core/specs/084-acp-narrative-is-the-profile/spec.md (punteggio ACP dato dal modello, con motivo e passi)
 - retriva-gateway/src/retriva_gateway/agent/tools.py (qualify_candidates, get_qualification_readiness, get_qualification_job, get_qualification_results, list_qualification_jobs, cancel_qualification_job)
 - retriva-crm-assistant/src/retriva_crm_assistant/models.py (QualificationTier)
