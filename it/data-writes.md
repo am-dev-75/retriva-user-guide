@@ -44,10 +44,10 @@ Restano comunque valide le regole di integrità: chiavi, collegamenti tra tabell
 Puoi inserire a mano lo score finanziario di una o più aziende, per esempio: «Inserisci questi score finanziari: Alfa Meccanica 0.5, Beta Robotica 0.72». Retriva cerca ogni nome nel DBH e prepara una sola proposta con una riga per azienda, con lo score attuale e quello nuovo. Se un nome corrisponde a più aziende, o a nessuna, te lo chiede invece di indovinare.
 
 - **Scala:** lo score va da 0 a 1. Retriva non converte mai una scala: per un valore come 72 ti chiede se intendi 0.72.
-- **Non conta nelle qualificazioni:** una qualificazione accetta solo il merito di credito dato da Creditsafe. Un'azienda che ha soltanto uno score manuale risulta senza merito di credito. Lo score manuale resta visibile nel DBH, e puoi usarlo come prova in una simulazione (vedi *Come funziona la qualificazione ACP*).
-- **Nel DBH** lo score manuale non scade, finché non lo sostituisci o lo chiudi. Gli aggiornamenti di Creditsafe restano registrati a parte.
+- **Quale score conta:** lo score manuale vale più di quello di Creditsafe e non scade, finché non lo sostituisci o lo chiudi. Gli aggiornamenti di Creditsafe restano registrati, ma non lo sostituiscono.
 - **Chiudere uno score manuale:** chiedi di toglierlo («togli lo score manuale di Alfa Meccanica»). L'azienda torna allo score di Creditsafe, se c'è.
 - **Storico:** ogni score inserito resta nello storico, anche quando lo sostituisci.
+- **Fonte:** ogni qualificazione indica se ha usato uno score manuale o di Creditsafe.
 
 Fino a 50 aziende basta una conferma; oltre, la modifica è delicata. Una proposta contiene al massimo 200 aziende.
 
@@ -93,5 +93,5 @@ Nella pagina di revisione:
 - retriva-crm-assistant/src/retriva_crm_assistant/data_writes_full.py (le tabelle con i pieni diritti, le protezioni)
 - retriva-crm-assistant/src/retriva_crm_assistant/data_registry.py (come si modifica ogni tabella del DBH)
 - retriva-crm-assistant/src/retriva_crm_assistant/change_set_operations.py (crm.record_financial_scores)
-- retriva-crm-assistant/src/retriva_crm_assistant/financial_gate.py (in una qualificazione conta solo lo score di Creditsafe)
+- retriva-crm-assistant/src/retriva_crm_assistant/financial_gate.py (lo score manuale vale più di Creditsafe e non scade)
 - retriva-crm-assistant/src/retriva_crm_assistant/postgres/sql/V025__full_manual_control.up.sql (modalità correzione, audit)

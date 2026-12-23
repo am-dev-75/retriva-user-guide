@@ -25,7 +25,7 @@ When the job finishes you find a Markdown report and an Excel report on the *Art
 
 Before giving the scores, Retriva looks for the data each lead needs and lacks: identifiers, credit score, employees, revenue, sector and activity. It looks first in the DBH, then on the web, then uses Creditsafe and Apollo. What is already known and still valid is neither searched nor paid for again.
 
-- **The credit score comes only from Creditsafe.** A rating read on the web or a score typed by hand does not replace it. The other data can come from any tool Retriva has.
+- **The credit score is looked for in Creditsafe only.** A rating read on the web does not replace it. If a user with the permission has entered the score by hand, that one counts and Creditsafe is not called (see *Correct data with an SQL statement*). The other data can come from any tool Retriva has.
 - **Every datum has its source.** The report names the service, the page or the record it comes from, and the date. A value without a source is not used.
 - **When a datum is not found**, the report says where it was looked for and why it is missing.
 - **When several companies match the lead**, Retriva pays nothing for that lead and shows you the candidates. Once you have chosen, you can have only that lead completed.
@@ -48,7 +48,7 @@ If the ACP was generated from that company too, Retriva warns you that the compa
 Simulating needs the same permission as qualifying.
 
 ## Sources
-- retriva-core/specs/088-simulated-qualification/spec.md (missing data, credit score only from Creditsafe, simulation)
+- retriva-core/specs/088-simulated-qualification/spec.md (missing data, credit score, simulation)
 - retriva-gateway/src/retriva_gateway/agent/simulation_tools.py (simulate_qualification, get_simulation, list_simulations)
 - retriva-crm-assistant/src/retriva_crm_assistant/lead_enrichment.py (search for the missing data of a lead)
 - retriva-core/specs/084-acp-narrative-is-the-profile/spec.md (ACP score given by the model, with reason and passages)

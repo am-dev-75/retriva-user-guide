@@ -25,7 +25,7 @@ Al termine trovi un rapporto in Markdown e uno in Excel nella pagina *Artefatti*
 
 Prima di dare i punteggi, Retriva cerca per ogni lead i dati che servono e che mancano: identificativi, merito di credito, dipendenti, fatturato, settore e attività. Guarda prima nel DBH, poi sul web, poi usa Creditsafe e Apollo. Ciò che è già noto e ancora valido non viene cercato né pagato di nuovo.
 
-- **Il merito di credito viene solo da Creditsafe.** Un rating letto sul web o uno score inserito a mano non lo sostituiscono. Gli altri dati possono venire da ogni strumento di Retriva.
+- **Il merito di credito si cerca solo su Creditsafe.** Un rating letto sul web non lo sostituisce. Se un utente che ne ha i permessi ha inserito lo score a mano, vale quello e Creditsafe non viene chiamato (vedi *Correggere i dati con un'istruzione SQL*). Gli altri dati possono venire da ogni strumento di Retriva.
 - **Ogni dato ha la sua fonte.** Il rapporto indica il servizio, la pagina o la scheda da cui viene, e la data. Un valore senza fonte non viene usato.
 - **Se un dato non si trova**, il rapporto dice dove è stato cercato e perché manca.
 - **Se più aziende corrispondono al lead**, Retriva non paga nulla per quel lead e ti mostra i candidati. Dopo la tua scelta puoi far completare solo quel lead.
@@ -48,7 +48,7 @@ Se l'ACP è stato generato anche da quell'azienda, Retriva ti avvisa che il conf
 Per simulare serve lo stesso permesso che serve per qualificare.
 
 ## Fonti
-- retriva-core/specs/088-simulated-qualification/spec.md (dati mancanti, merito di credito solo da Creditsafe, simulazione)
+- retriva-core/specs/088-simulated-qualification/spec.md (dati mancanti, merito di credito, simulazione)
 - retriva-gateway/src/retriva_gateway/agent/simulation_tools.py (simulate_qualification, get_simulation, list_simulations)
 - retriva-crm-assistant/src/retriva_crm_assistant/lead_enrichment.py (ricerca dei dati mancanti di un lead)
 - retriva-core/specs/084-acp-narrative-is-the-profile/spec.md (punteggio ACP dato dal modello, con motivo e passi)
