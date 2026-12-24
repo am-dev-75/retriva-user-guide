@@ -70,7 +70,7 @@ The Creditsafe financial score is saved during the enrichment. Every other value
 
 For each company the page shows, for every value found:
 - the value in the DBH now;
-- the value found, and the page it comes from. Sector and description also show the words of the source. *Not recorded* means that the source of that value is not known;
+- the value found, and the page it comes from. A website opens with a click, in a new tab. Sector and description also show the words of the source. *Not recorded* means that the source of that value is not known;
 - what approving does: the value is added, it is already there, it is different, or it cannot be written because another company has it. Sector, description, employees and revenue are used for the ACP and the scores, and appear on the company's page among the observations;
 - any warning, for example a legal name that differs or the same number found for two customers.
 
