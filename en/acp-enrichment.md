@@ -65,7 +65,7 @@ You can show one company only, or errors only.
 
 ## Checking and accepting the data found
 The Creditsafe financial score is saved during the enrichment. Every other value found changes the DBH only after you accept it on the review page. Open it in one of these ways:
-- on the status page, in the *Enrichments* tab, choose the label *to review* next to *finished*;
+- on the status page, in the *Enrichments* tab, choose the label *to review* next to *completed*;
 - follow the link in the notice when the job ends, or in the chat.
 
 For each company the page shows, for every value found:
@@ -90,7 +90,7 @@ You can follow it in three ways:
 
   Three labels tell what waits for you:
   - *to confirm*: the enrichment is only proposed and no search has started. The row shows the number of companies, the paid services and when it expires. The label opens the page where you confirm or discard it;
-  - *to review*, next to *finished*: the research has ended and there are data to accept. The label opens the review page and disappears when nothing is left to decide;
+  - *to review*, next to *completed*: the research has ended and there are data to accept. The label opens the review page and disappears when nothing is left to decide;
   - *simulation*: the enrichment comes from a simulated qualification.
 
   The box *Waiting for you* counts those to confirm and to review. Choose it to see only those.
