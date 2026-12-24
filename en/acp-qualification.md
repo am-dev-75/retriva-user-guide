@@ -39,8 +39,9 @@ You can ask Retriva to treat a company as if it were a lead, to see where each s
 
 - **Which companies:** customers, other companies of the DBH, companies that are not in it, or a company you describe, even an invented one. In the last case Retriva uses only your description and searches for nothing.
 - **The same process:** the simulation runs the real qualification, with the search for the missing data. If it may spend, it asks you to confirm the maximum on the review page; otherwise it starts at once.
-- **What you see:** every score with its reasons and the formula, the ACP score computed in two ways (from the dimensions of the ACP and by a model), the data found with their source, and each step with its time, model and paid calls. Where the real process would stop, the simulation says so and goes on.
-- **Trying things out:** for that simulation only, you can change the ACP version, the ICP text, the weights, the threshold and the credit score. You can also ask to ignore what the DBH already knows. The result lists what was changed.
+- **What you see:** every score with its reasons and the formula, the data found with their source, and each step with its time, model and paid calls. Where the real process would stop, the simulation says so and goes on.
+- **Two sets of scores:** next to the scores computed as in real qualifications, the simulation shows ACP, ICP and CCO scores given by a model that reads the information collected. Each score of the model has its reason and the passages it rests on. The verdict of this set depends only on the overall score. Real qualifications still use the computed scores.
+- **Trying things out:** for that simulation only, you can change the ACP version, the ICP text, the weights, the threshold, the credit score, and the model that gives the scores (the one of the tasks or the one of the chat) with its reasoning effort. You can also ask to ignore what the DBH already knows. The result lists what was changed.
 - **What stays:** the simulation is saved with its report, so you can read it again or compare two. It is not listed among the real qualifications and does not change the state of the company. Real data found for a company of the DBH are kept, as in a qualification.
 
 If the ACP was generated from that company too, Retriva warns you that the comparison is favourable from the start.
@@ -49,6 +50,7 @@ Simulating needs the same permission as qualifying.
 
 ## Sources
 - retriva-core/specs/088-simulated-qualification/spec.md (missing data, credit score, simulation)
+- retriva-core/specs/090-scores-given-by-a-model/spec.md (ACP, ICP and CCO scores given by a model, in simulations)
 - retriva-gateway/src/retriva_gateway/agent/simulation_tools.py (simulate_qualification, get_simulation, list_simulations)
 - retriva-crm-assistant/src/retriva_crm_assistant/lead_enrichment.py (search for the missing data of a lead)
 - retriva-core/specs/084-acp-narrative-is-the-profile/spec.md (ACP score given by the model, with reason and passages)

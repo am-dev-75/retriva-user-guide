@@ -39,8 +39,9 @@ Puoi chiedere a Retriva di trattare un'azienda come se fosse un lead, per vedere
 
 - **Quali aziende:** clienti, altre aziende del DBH, aziende che non ci sono, oppure un'azienda che descrivi tu, anche inventata. In quest'ultimo caso Retriva usa solo la tua descrizione e non cerca nulla.
 - **Lo stesso processo:** la simulazione esegue la qualificazione vera, con la ricerca dei dati mancanti. Se può spendere, ti chiede di confermare il massimo nella pagina di revisione; altrimenti parte subito.
-- **Cosa vedi:** tutti i punteggi con i motivi e la formula, il punteggio ACP calcolato in due modi (dalle dimensioni dell'ACP e da un modello), i dati trovati con la fonte e ogni passo con il tempo, il modello e le chiamate a pagamento. Dove il processo vero si fermerebbe, la simulazione lo dice e prosegue.
-- **Prove:** puoi cambiare, solo per quella simulazione, la versione dell'ACP, il testo dell'ICP, i pesi, la soglia e il merito di credito. Puoi anche chiedere di ignorare ciò che il DBH sa già. Il risultato elenca che cosa è cambiato.
+- **Cosa vedi:** tutti i punteggi con i motivi e la formula, i dati trovati con la fonte e ogni passo con il tempo, il modello e le chiamate a pagamento. Dove il processo vero si fermerebbe, la simulazione lo dice e prosegue.
+- **Due serie di punteggi:** accanto ai punteggi calcolati come nelle qualificazioni vere, la simulazione mostra ACP, ICP e CCO dati da un modello che legge le informazioni raccolte. Ogni punteggio del modello ha il motivo e i passi su cui si basa. Il verdetto di questa serie dipende solo dal punteggio complessivo. Le qualificazioni vere usano ancora i punteggi calcolati.
+- **Prove:** puoi cambiare, solo per quella simulazione, la versione dell'ACP, il testo dell'ICP, i pesi, la soglia, il merito di credito e il modello che dà i punteggi (quello delle attività o quello della chat) con il suo livello di ragionamento. Puoi anche chiedere di ignorare ciò che il DBH sa già. Il risultato elenca che cosa è cambiato.
 - **Che cosa resta:** la simulazione viene salvata con il suo rapporto, così puoi rileggerla o confrontarne due. Non compare tra le qualificazioni vere e non cambia lo stato dell'azienda. I dati veri trovati per un'azienda del DBH si conservano come in una qualificazione.
 
 Se l'ACP è stato generato anche da quell'azienda, Retriva ti avvisa che il confronto è favorevole in partenza.
@@ -49,6 +50,7 @@ Per simulare serve lo stesso permesso che serve per qualificare.
 
 ## Fonti
 - retriva-core/specs/088-simulated-qualification/spec.md (dati mancanti, merito di credito, simulazione)
+- retriva-core/specs/090-scores-given-by-a-model/spec.md (punteggi ACP, ICP e CCO dati da un modello, nelle simulazioni)
 - retriva-gateway/src/retriva_gateway/agent/simulation_tools.py (simulate_qualification, get_simulation, list_simulations)
 - retriva-crm-assistant/src/retriva_crm_assistant/lead_enrichment.py (ricerca dei dati mancanti di un lead)
 - retriva-core/specs/084-acp-narrative-is-the-profile/spec.md (punteggio ACP dato dal modello, con motivo e passi)
