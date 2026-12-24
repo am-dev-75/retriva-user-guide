@@ -72,9 +72,13 @@ For each company the page shows, for every value found:
 - the value in the DBH now;
 - the value found, and the page it comes from. A website opens with a click, in a new tab. Sector and description also show the words of the source. *Not recorded* means that the source of that value is not known;
 - what approving does: the value is added, it is already there, it is different, or it cannot be written because another company has it. Sector, description, employees and revenue are used for the ACP and the scores, and appear on the company's page among the observations;
-- any warning, for example a legal name that differs or the same number found for two customers. Choose the warning to see what caused it: the names or the number compared, the explanation of the research, the pages read and the link to the research steps.
+- any warning, for example a legal name that differs or the same number found for two customers. Choose the warning, or *It cannot be written*, to see what caused it: the names or the number compared, the explanation of the research, the pages read and the link to the research steps.
 
 For each value choose *Accept*, *Replace*, *Reject* or *Decide later*. When the page opens, only values that fill an empty field and have no warning are set to *Accept*. *Replace* closes the old value, which stays in the history. You can accept a rejected value later.
+
+A website or an official number identifies one company only. If another company already has it, the page shows *It cannot be written* and tells you what you can do:
+- **website:** if the two companies belong to the same group, choose *Save as the group's website*. The other company keeps the website, and it also appears on this company's page as the *group's website*. You can choose it even when the parent is not in the DBH. Retriva does not use the group's website to recognize a company and does not pass it to Apollo, which would answer with the data of the parent;
+- **VAT or registration number:** the same company is usually recorded twice. Check the two pages and, if so, ask in the chat to merge them. Otherwise reject the number.
 
 Choose *Apply* for one company, or *Apply the choices* for all the selected companies on the screen. A summary asks you to confirm. If the data of a company changed after you opened the page, nothing is written for that company and the page shows it again.
 
@@ -102,6 +106,7 @@ You can follow it in three ways:
 If a job stops making progress for 30 minutes, for example because the service restarted, it shows as *interrupted*. The calls already made stay counted. You can ask for a new enrichment.
 
 ## Sources
+- retriva-core/specs/092-value-of-another-company/spec.md (value of another company, group's website)
 - retriva-core/specs/091-enrichments-waiting-for-the-person/spec.md (labels to confirm, to review, simulation; box Waiting for you)
 - retriva-core/specs/083-company-sector-and-description/spec.md (sector, description, free tools first, words of the source, up to 200 customers)
 - retriva-core/specs/079-choose-paid-services/spec.md (Creditsafe and Apollo chosen per company, website before Apollo, estimate by company)

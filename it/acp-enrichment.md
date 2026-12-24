@@ -72,9 +72,13 @@ Per ogni azienda la pagina mostra, per ogni valore trovato:
 - il valore che c'è ora nel DBH;
 - il valore trovato e la pagina da cui viene. Il sito web si apre con un clic, in una nuova scheda. Per settore e descrizione mostra anche la frase della fonte;
 - che cosa comporta l'approvazione: il valore viene aggiunto, c'è già, è diverso, oppure non si può scrivere perché è di un'altra azienda. Settore, descrizione, dipendenti e fatturato valgono per l'ACP e i punteggi e compaiono nella scheda dell'azienda tra le osservazioni;
-- gli eventuali avvisi, per esempio una ragione sociale diversa o lo stesso numero trovato per due clienti. Scegli l'avviso per vedere che cosa lo ha generato: i nomi o il numero confrontati, la spiegazione della ricerca, le pagine lette e il link ai passi della ricerca.
+- gli eventuali avvisi, per esempio una ragione sociale diversa o lo stesso numero trovato per due clienti. Scegli l'avviso, oppure *Non si può scrivere*, per vedere che cosa lo ha generato: i nomi o il numero confrontati, la spiegazione della ricerca, le pagine lette e il link ai passi della ricerca.
 
 Per ogni valore scegli se accettarlo, sostituire quello attuale, rifiutarlo o decidere dopo. All'apertura sono già impostati su *accetta* solo i valori che riempiono un campo vuoto e non hanno avvisi. Se sostituisci un valore, quello vecchio resta nello storico. Un valore rifiutato si può accettare in seguito.
+
+Un sito web o un numero ufficiale identifica una sola azienda. Se è già di un'altra, la pagina mostra *Non si può scrivere* e ti dice che cosa puoi fare:
+- **sito web:** se le due aziende fanno parte dello stesso gruppo, scegli *Salva come sito del gruppo*. Il sito resta all'altra azienda e compare anche nella scheda di questa come *sito del gruppo*. Puoi sceglierlo anche quando la capogruppo non è nel DBH. Retriva non usa il sito del gruppo per riconoscere un'azienda e non lo passa ad Apollo, che risponderebbe con i dati della capogruppo;
+- **partita IVA o numero di registrazione:** di solito la stessa azienda è registrata due volte. Controlla le due schede e, se è così, chiedi in chat di unirle. Altrimenti rifiuta il numero.
 
 Applica le scelte a una sola azienda o a tutte quelle selezionate sullo schermo. Un riepilogo ti chiede conferma. Se i dati di un'azienda sono cambiati dopo che hai aperto la pagina, per quell'azienda non viene scritto nulla e la pagina te la mostra di nuovo.
 
@@ -102,6 +106,7 @@ Puoi seguirlo in tre modi:
 Se un lavoro smette di avanzare per 30 minuti, per esempio per un riavvio del servizio, risulta *interrotto*. Le chiamate già fatte restano contate. Puoi chiedere un nuovo arricchimento.
 
 ## Fonti
+- retriva-core/specs/092-value-of-another-company/spec.md (valore di un'altra azienda, sito del gruppo)
 - retriva-core/specs/091-enrichments-waiting-for-the-person/spec.md (etichette da confermare, da rivedere, simulazione; riquadro In attesa di te)
 - retriva-core/specs/083-company-sector-and-description/spec.md (settore, descrizione, strumenti gratuiti per primi, frase della fonte, fino a 200 clienti)
 - retriva-core/specs/079-choose-paid-services/spec.md (Creditsafe e Apollo scelti per azienda, sito prima di Apollo, stima per azienda)
