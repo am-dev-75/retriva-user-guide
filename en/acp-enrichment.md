@@ -72,7 +72,7 @@ For each company the page shows, for every value found:
 - the value in the DBH now;
 - the value found, and the page it comes from. A website opens with a click, in a new tab. Sector and description also show the words of the source. *Not recorded* means that the source of that value is not known;
 - what approving does: the value is added, it is already there, it is different, or it cannot be written because another company has it. Sector, description, employees and revenue are used for the ACP and the scores, and appear on the company's page among the observations;
-- any warning, for example a legal name that differs or the same number found for two customers.
+- any warning, for example a legal name that differs or the same number found for two customers. Choose the warning to see what caused it: the names or the number compared, the explanation of the research, the pages read and the link to the research steps.
 
 For each value choose *Accept*, *Replace*, *Reject* or *Decide later*. When the page opens, only values that fill an empty field and have no warning are set to *Accept*. *Replace* closes the old value, which stays in the history. You can accept a rejected value later.
 
