@@ -54,7 +54,7 @@ This happens during every enrichment. You can also ask for this alone, without C
 Every value carries the words of the source it comes from. If those words are not on a page the agent read, Retriva discards the value. If no source says what the company does, the value stays missing and the status page shows the reason. You accept the values on the review page, like the others.
 
 ## Seeing how the research works
-On the status page, open an enrichment and choose *Open the research console*. The console updates by itself while the job runs and stays available afterwards. For each company it shows:
+On the status page, open an enrichment and choose *Open the research console*. The console updates by itself while the job runs and stays available afterwards. Every operation has its date and time. For each company it shows:
 - the tools available and those that are not, with the reason;
 - each decision of the agent: the tool chosen and why;
 - each call, with the request, duration, cost and any error;
@@ -65,7 +65,7 @@ You can show one company only, or errors only.
 
 ## Checking and accepting the data found
 The Creditsafe financial score is saved during the enrichment. Every other value found changes the DBH only after you accept it on the review page. Open it in one of these ways:
-- on the status page, in the *Enrichments* tab, choose *companies to review* next to the job;
+- on the status page, in the *Enrichments* tab, choose the label *to review* next to *finished*;
 - follow the link in the notice when the job ends, or in the chat.
 
 For each company the page shows, for every value found:
@@ -88,6 +88,13 @@ You can follow it in three ways:
   - the paid calls used, next to the approved estimate;
   - its start, end and duration.
 
+  Three labels tell what waits for you:
+  - *to confirm*: the enrichment is only proposed and no search has started. The row shows the number of companies, the paid services and when it expires. The label opens the page where you confirm or discard it;
+  - *to review*, next to *finished*: the research has ended and there are data to accept. The label opens the review page and disappears when nothing is left to decide;
+  - *simulation*: the enrichment comes from a simulated qualification.
+
+  The box *Waiting for you* counts those to confirm and to review. Choose it to see only those.
+
   Open the job to see, company by company, the identification, Creditsafe and Apollo outcome, the companies to choose, and which data were found or are missing. For example: Creditsafe "not found" or "no VAT or registration number". This page shows the names of the data, not the values: you compare the values on the review page. The job stays visible for 90 days, even after a restart. The page shows the latest 50 jobs;
 - **on the proposal page**: after the commit, the enrichment item shows the job id and a link to the status page;
 - **in the chat and with a notice**: when the job ends, Retriva tells you how it went at your next message in the same conversation, once. The WebUI also shows a notice on any page, once per job.
@@ -95,6 +102,7 @@ You can follow it in three ways:
 If a job stops making progress for 30 minutes, for example because the service restarted, it shows as *interrupted*. The calls already made stay counted. You can ask for a new enrichment.
 
 ## Sources
+- retriva-core/specs/091-enrichments-waiting-for-the-person/spec.md (labels to confirm, to review, simulation; box Waiting for you)
 - retriva-core/specs/083-company-sector-and-description/spec.md (sector, description, free tools first, words of the source, up to 200 customers)
 - retriva-core/specs/079-choose-paid-services/spec.md (Creditsafe and Apollo chosen per company, website before Apollo, estimate by company)
 - retriva-core/specs/078-enrichment-review-page/spec.md (review page, effects, replace, reject, choice among companies)

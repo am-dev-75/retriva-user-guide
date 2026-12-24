@@ -54,7 +54,7 @@ Succede durante ogni arricchimento. Puoi anche chiedere solo questo, senza Credi
 Ogni valore porta la frase della fonte da cui viene. Se la frase non è in una pagina letta, Retriva scarta il valore. Se nessuna fonte dice che cosa fa l'azienda, il dato resta mancante e la pagina di stato mostra il motivo. I valori li accetti nella pagina di revisione, come gli altri.
 
 ## Vedere come lavora la ricerca
-Nella pagina di stato apri un arricchimento e scegli *Apri la console della ricerca*. La console si aggiorna da sola mentre il lavoro è in corso e resta consultabile dopo. Per ogni azienda mostra:
+Nella pagina di stato apri un arricchimento e scegli *Apri la console della ricerca*. La console si aggiorna da sola mentre il lavoro è in corso e resta consultabile dopo. Ogni operazione porta data e ora. Per ogni azienda mostra:
 - gli strumenti disponibili e quelli che non lo sono, con il motivo;
 - ogni decisione dell'agente: lo strumento scelto e perché;
 - ogni chiamata, con la richiesta, la durata, il costo e l'eventuale errore;
@@ -65,7 +65,7 @@ Puoi vedere una sola azienda o solo gli errori.
 
 ## Controllare e accettare i dati trovati
 Lo score finanziario Creditsafe viene salvato durante l'arricchimento. Ogni altro valore trovato modifica il DBH solo dopo che lo accetti nella pagina di revisione. Aprila in uno di questi modi:
-- nella pagina di stato, scheda *Arricchimenti*, scegli *aziende da rivedere* accanto al lavoro;
+- nella pagina di stato, scheda *Arricchimenti*, scegli l'etichetta *da rivedere* accanto a *concluso*;
 - segui il link nell'avviso di fine lavoro, oppure in chat.
 
 Per ogni azienda la pagina mostra, per ogni valore trovato:
@@ -88,6 +88,13 @@ Puoi seguirlo in tre modi:
   - le chiamate a pagamento usate, accanto alla stima approvata;
   - l'inizio, la fine e la durata.
 
+  Tre etichette dicono che cosa aspetta te:
+  - *da confermare*: l'arricchimento è solo proposto e non è partita nessuna ricerca. La riga mostra il numero di aziende, i servizi a pagamento e la scadenza. L'etichetta apre la pagina dove lo confermi o lo scarti;
+  - *da rivedere*, accanto a *concluso*: la ricerca è finita e ci sono dati da accettare. L'etichetta apre la pagina di revisione e sparisce quando non resta niente da decidere;
+  - *simulazione*: l'arricchimento viene da una qualificazione simulata.
+
+  Il riquadro *In attesa di te* conta quelli da confermare e da rivedere. Se lo scegli, vedi solo quelli.
+
   Apri il lavoro per vedere, azienda per azienda, l'esito dell'identificazione, di Creditsafe e di Apollo, con le aziende da scegliere e quali dati sono stati trovati o mancano. Per esempio: Creditsafe "non trovata" o "mancano partita IVA o numero di registrazione". Questa pagina mostra i nomi dei dati, non i valori: i valori li confronti nella pagina di revisione. Il lavoro resta visibile per 90 giorni, anche dopo un riavvio. La pagina mostra gli ultimi 50 lavori;
 - **nella pagina della proposta**: dopo il commit, la voce dell'arricchimento mostra l'identificativo del lavoro e il link alla pagina di stato;
 - **in chat e con un avviso**: quando il lavoro finisce, al tuo messaggio successivo nella stessa conversazione Retriva ti dice com'è andato, una volta sola. La WebUI mostra anche un avviso su qualsiasi pagina, una volta per lavoro.
@@ -95,6 +102,7 @@ Puoi seguirlo in tre modi:
 Se un lavoro smette di avanzare per 30 minuti, per esempio per un riavvio del servizio, risulta *interrotto*. Le chiamate già fatte restano contate. Puoi chiedere un nuovo arricchimento.
 
 ## Fonti
+- retriva-core/specs/091-enrichments-waiting-for-the-person/spec.md (etichette da confermare, da rivedere, simulazione; riquadro In attesa di te)
 - retriva-core/specs/083-company-sector-and-description/spec.md (settore, descrizione, strumenti gratuiti per primi, frase della fonte, fino a 200 clienti)
 - retriva-core/specs/079-choose-paid-services/spec.md (Creditsafe e Apollo scelti per azienda, sito prima di Apollo, stima per azienda)
 - retriva-core/specs/078-enrichment-review-page/spec.md (pagina di revisione, effetti, sostituzione, rifiuto, scelta tra più aziende)
