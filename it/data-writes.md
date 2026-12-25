@@ -29,7 +29,7 @@ Alcuni valori li imposta Retriva: gli identificativi delle righe nuove, i nomi e
 
 Senza i pieni diritti non si possono eliminare in questo modo gli identificativi, né modificare le altre tabelle. Le aziende non si uniscono mai con una correzione diretta: per i duplicati vedi la pagina *Gestire le aziende duplicate*.
 
-Una correzione cambia al massimo 200 righe; le modifiche in attesa di una conversazione, al massimo 1000. Quando chiedi delle proposte, Retriva ti dice solo quelle in attesa in quel momento: una proposta che hai confermato o scartato, o che è scaduta, non è più in attesa e Retriva può prepararla di nuovo.
+Una correzione cambia al massimo 200 righe; le modifiche in attesa di una conversazione, al massimo 1000, in non più di 50 blocchi: li approvi insieme, con una sola richiesta. Quando chiedi delle proposte, Retriva ti dice solo quelle in attesa in quel momento: una proposta che hai confermato o scartato, o che è scaduta, non è più in attesa e Retriva può prepararla di nuovo.
 
 Ogni correzione confermata resta registrata, con l'istruzione, chi l'ha proposta e chi l'ha confermata, e le righe prima e dopo.
 
@@ -73,7 +73,7 @@ Nella pagina di revisione:
 - **Campi:** *Solo i campi che cambiano* nasconde i campi che non cambiano in nessuna riga visibile. *Mostra i campi tecnici* mostra i valori impostati da Retriva (identificativi, fonte, impronta). *Prima e dopo affiancati* mostra due colonne per campo.
 - **Righe nuove e rimosse:** una riga nuova ha l'etichetta *Nuovo*; una riga rimossa è barrata.
 - **CSV:** *Scarica CSV* salva le righe che vedi.
-- **Decidere:** la barra in basso conferma i blocchi selezionati, rimuove il blocco scelto o scarta tutto. Dopo la conferma la pagina resta e mostra l'esito di ogni blocco.
+- **Decidere:** la barra in basso conferma i blocchi selezionati, rimuove un blocco o scarta tutto. Per rimuovere un blocco aprilo prima nell'elenco; se ne resta uno solo da decidere, non serve. Quando non c'è più nulla da decidere la richiesta si chiude. Se scarti dopo aver già confermato una parte, ciò che è stato applicato resta. Dopo la conferma la pagina resta e mostra l'esito di ogni blocco.
 
 ## Fonti
 - retriva-core/specs/056-generic-data-writes/spec.md (tabelle modificabili, controlli, anteprima annullata, STALE alla conferma, limiti)

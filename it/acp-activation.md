@@ -9,7 +9,7 @@ Un ACP nasce da due tue decisioni: da quali clienti ricavarlo e se il profilo va
 
 ## Da clienti che nomini tu
 1. **Nomina i clienti**, per esempio "crea l'ACP da questi cinque clienti: …". Retriva prepara una sola proposta.
-2. **Controlla la proposta.** Mostra ogni azienda con settore, paese, dipendenti e fatturato. Un'azienda senza settore, paese e almeno uno tra dipendenti e fatturato non ha i dati che servono al profilo: la pagina la nomina, dice che cosa manca e ti chiede che cosa fare.
+2. **Controlla la proposta.** Mostra ogni azienda con settore, paese, dipendenti e fatturato. Un'azienda senza settore, paese e almeno uno tra dipendenti e fatturato non ha i dati che servono al profilo: la pagina la nomina, dice che cosa manca e ti chiede che cosa fare. Se il paese non è tra i dati accettati, vale quello scritto nella scheda dell'azienda. Una proposta può contenere fino a 500 clienti.
    - **Procedi senza** è la scelta già impostata: l'azienda resta fuori, con il motivo registrato.
    - **Includile comunque**: l'azienda partecipa con i dati che ha. Quelli mancanti non vengono contati né inventati, e la bozza dell'ACP indica quali aziende sono state incluse così.
 

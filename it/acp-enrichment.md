@@ -5,7 +5,7 @@ title: "Arricchire i clienti: quelli scelti o una coorte ACP"
 applies_to: [AGENT_TOOLS_ENABLED, AGENT_ACP_TOOLS_ENABLED]
 since: "1.10.0"
 ---
-L'arricchimento cerca, per ogni cliente, lo score finanziario Creditsafe, i dati Apollo e alcuni dati da accettare: settore, paese e numero di dipendenti o fatturato. Per i lead, gli stessi dati si cercano durante la qualificazione: vedi *Come funziona la qualificazione ACP*. Per generare un ACP servono questi dati accettati per ogni azienda della coorte.
+L'arricchimento cerca, per ogni cliente, lo score finanziario Creditsafe, i dati Apollo e alcuni dati da accettare: settore, paese e numero di dipendenti o fatturato. Per i lead, gli stessi dati si cercano durante la qualificazione: vedi *Come funziona la qualificazione ACP*. Per generare un ACP servono questi dati accettati per ogni azienda della coorte; per il paese basta quello scritto nella scheda.
 
 1. **Scegli i clienti da arricchire.** Hai due modi:
    - **clienti scelti, senza coorte.** Nomina i clienti, per esempio "fai l'enrichment di questi 5 clienti: …". Non serve nessuna coorte. Si possono arricchire solo aziende con il ruolo di cliente attivo, al massimo 500 per volta. Così puoi provare su pochi clienti, controllarli e poi proseguire con gli altri;

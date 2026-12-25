@@ -29,7 +29,7 @@ Retriva sets some values itself: the ids of new rows, the normalized names and d
 
 Without full rights you cannot delete identifiers this way, nor change the other tables. Companies are never merged by a direct correction: for duplicates see the page *Handling duplicate organizations*.
 
-One correction changes at most 200 rows; the pending changes of one conversation, at most 1000. When you ask about proposals, Retriva tells you only those pending at that moment: a proposal you committed or discarded, or that expired, is no longer pending, and Retriva can prepare it again.
+One correction changes at most 200 rows; the pending changes of one conversation, at most 1000, in no more than 50 blocks: you approve them together, in one request. When you ask about proposals, Retriva tells you only those pending at that moment: a proposal you committed or discarded, or that expired, is no longer pending, and Retriva can prepare it again.
 
 Every committed correction is recorded with the statement, who proposed and who committed it, and the rows before and after.
 
@@ -73,7 +73,7 @@ On the review page:
 - **Fields:** *Only fields that change* hides fields that change on no visible row. *Show technical fields* shows the values Retriva sets (ids, source, fingerprint). *Before and after side by side* shows two columns per field.
 - **New and removed rows:** a new row has the *New* label; a removed row is struck through.
 - **CSV:** *Download CSV* saves the rows you see.
-- **Deciding:** the bar at the bottom commits the selected blocks, removes the chosen block or discards everything. After the commit the page stays and shows each block's result.
+- **Deciding:** the bar at the bottom commits the selected blocks, removes a block or discards everything. To remove a block, open it first in the list; when only one is left to decide, you do not need to. When nothing is left to decide, the request closes. If you discard after committing a part, what was applied stays. After the commit the page stays and shows each block's result.
 
 ## Sources
 - retriva-core/specs/056-generic-data-writes/spec.md (writable tables, checks, rolled-back preview, STALE on commit, limits)

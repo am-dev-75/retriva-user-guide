@@ -9,7 +9,7 @@ An ACP comes from two decisions of yours: which customers it is made of, and whe
 
 ## From customers you name
 1. **Name the customers**, for example "create the ACP from these five customers: …". Retriva prepares one proposal.
-2. **Check the proposal.** It shows each company with industry, country, employees and revenue. A company without industry, country, and employees or revenue lacks what the profile needs: the page names it, says what is missing and asks you what to do.
+2. **Check the proposal.** It shows each company with industry, country, employees and revenue. A company without industry, country, and employees or revenue lacks what the profile needs: the page names it, says what is missing and asks you what to do. When the country is not among the accepted data, the one in the company's record counts. A proposal can hold up to 500 customers.
    - **Go on without them** is already selected: the company stays out, with the reason recorded.
    - **Include them anyway**: the company takes part with the data it has. Missing data is neither counted nor invented, and the ACP draft says which companies were included this way.
 
