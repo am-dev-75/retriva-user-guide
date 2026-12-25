@@ -22,6 +22,8 @@ If your installation has no selector, the *Company database* switch is there ins
 
 **Which documents.** The *Active KBs* selector at the top chooses the knowledge bases to search; with *DBH* it is dimmed, because the knowledge bases are not used. See *Knowledge bases and the Retriva guide*.
 
+**Bringing back a question.** In the chat field, the *Up arrow* brings back the questions already asked in this conversation, from the latest; the *Down arrow* goes forward again, to what you were writing. You can change the question before you send it. In a text of more lines the arrows move the cursor first.
+
 ## How the answer is checked
 When the answer comes from the DBH, a second model compares it with the data read before you see it. Meanwhile the chat says *Checking the answer against the data…*. If something does not match, Retriva reads the data again and decides whether to correct it. You can stop it as always.
 
@@ -39,6 +41,7 @@ The administrator can turn the check off or change the model that does it.
 
 ## Sources
 - retriva-core/specs/095-answers-checked-against-data/spec.md (check of the answer, *Data read* box)
+- retriva-webui/src/features/chat/useQuestionHistory.ts (up and down arrows)
 - retriva-webui/src/features/chat/components/ChatContainer.tsx (forced-routing switch)
 - retriva-webui/src/locales/en.json (chat.plane_auto, chat.plane_kb, chat.plane_data, chat.routing_override_label, chat.routing_override_tooltip)
 - retriva-gateway/src/retriva_gateway/api/v2/chat.py (`_forced_agent_route`: read-only, guards and confirmations unchanged)

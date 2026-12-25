@@ -22,6 +22,8 @@ Se nella tua installazione il selettore non c'è, al suo posto c'è l'interrutto
 
 **Quali documenti.** Il selettore *Active KBs*, in alto, sceglie le knowledge base in cui cercare; con *DBH* appare attenuato, perché le knowledge base non vengono usate. Vedi *Le knowledge base e la guida di Retriva*.
 
+**Richiamare una domanda.** Nel campo della chat, *Freccia su* riporta le domande già fatte in questa conversazione, dalla più recente; *Freccia giù* torna avanti, fino a quello che stavi scrivendo. Puoi modificare la domanda prima di inviarla. In un testo di più righe le frecce spostano prima il cursore.
+
 ## Come viene controllata la risposta
 Quando la risposta viene dal DBH, un secondo modello la confronta con i dati letti prima che tu la veda. In quel momento la chat scrive *Controllo la risposta con i dati…*. Se qualcosa non torna, Retriva rilegge i dati e decide se correggere. Puoi interrompere come sempre.
 
@@ -39,6 +41,7 @@ L'amministratore può spegnere il controllo o cambiare il modello che lo esegue.
 
 ## Fonti
 - retriva-core/specs/095-answers-checked-against-data/spec.md (controllo della risposta, riquadro *Dati letti*)
+- retriva-webui/src/features/chat/useQuestionHistory.ts (frecce su e giù)
 - retriva-webui/src/features/chat/components/ChatContainer.tsx (interruttore di instradamento forzato)
 - retriva-webui/src/locales/it.json (chat.plane_auto, chat.plane_kb, chat.plane_data, chat.routing_override_label, chat.routing_override_tooltip)
 - retriva-gateway/src/retriva_gateway/api/v2/chat.py (`_forced_agent_route`: sola lettura, guardie e conferme invariate)
