@@ -35,6 +35,9 @@ If some members are still to be decided, Retriva prepares no proposal and tells 
 
 "Approve the cohort", without mentioning the ACP, only approves it. That page also offers the choice about the companies that lack data.
 
+## Who would take part now
+Before generating the ACP you can ask, for example, "how many customers would take part in the ACP now, and what do the others lack?". Retriva answers with the same check as the review page: how many take part, how many do not and for which missing data, and for how many it is enough to accept values already found. You can ask for the names of one group. It prepares and changes nothing.
+
 ## From all the customers
 If you name no company, Retriva proposes every eligible customer as a draft cohort. For each member you decide whether to include it, exclude it, weight it, or flag it as an outlier or as having insufficient data. Then you ask to generate the ACP from that cohort. The last step is the same review page.
 
@@ -52,6 +55,7 @@ Companies are never touched. If one of the cohorts changes in the meantime, noth
 ## Sources
 - retriva-core/specs/086-acp-generation-outcome/spec.md (outcome of the generation: page, panel, notice, chat)
 - retriva-core/specs/084-acp-narrative-is-the-profile/spec.md (the ACP is the detailed summary, without CCO or scores; text correctable in the draft)
+- retriva-core/specs/095-answers-checked-against-data/spec.md (who would take part now)
 - retriva-core/specs/082-acp-from-existing-cohort/spec.md (one proposal from a cohort, choice about the companies that lack data, new version)
 - retriva-crm-assistant/README.md ("How it works": cohort, generation, approval, activation)
 - retriva-gateway/src/retriva_gateway/agent/tools.py (propose_acp_cohort, update_acp_cohort_member, approve_acp_cohort, generate_acp, submit_acp_for_review, approve_acp, activate_acp, rollback_acp_activation)

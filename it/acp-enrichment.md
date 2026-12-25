@@ -49,7 +49,7 @@ Quando scegli un'azienda, Retriva aggiunge al cliente l'identificativo, la sede 
 ## Trovare settore e descrizione
 Retriva può cercare che cosa fa un'azienda: il settore, una descrizione di due o tre frasi in italiano e in inglese e, se una fonte li dichiara, i dipendenti e il fatturato. Un agente legge il sito dell'azienda e gli elenchi pubblici. Usa prima gli strumenti gratuiti: il sito, GLEIF e la ricerca web libera. Ricorre ai servizi di ricerca con una chiave solo se quelli gratuiti non bastano.
 
-Succede durante ogni arricchimento. Puoi anche chiedere solo questo, senza Creditsafe né Apollo: per esempio "trova settore e descrizione dei clienti che non li hanno". Retriva tratta al massimo 200 clienti per volta, tra quelli che hanno un identificativo o un sito.
+Succede durante ogni arricchimento. Puoi anche chiedere solo questo, senza Creditsafe né Apollo: per esempio "trova settore e descrizione dei clienti che non li hanno". Retriva tratta al massimo 200 clienti per volta, tra quelli che hanno un identificativo o un sito. La pagina di revisione dice quanti clienti sono compresi, quanti restano fuori e quanti sono saltati, e perché. Per quelli rimasti fuori ripeti la richiesta quando la ricerca è finita.
 
 Ogni valore porta la frase della fonte da cui viene. Se la frase non è in una pagina letta, Retriva scarta il valore. Se nessuna fonte dice che cosa fa l'azienda, il dato resta mancante e la pagina di stato mostra il motivo. I valori li accetti nella pagina di revisione, come gli altri.
 

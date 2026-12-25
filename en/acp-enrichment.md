@@ -49,7 +49,7 @@ When you choose a company, Retriva adds the identifier, registered address and w
 ## Finding sector and description
 Retriva can find out what a company does: its sector, a description of two or three sentences in Italian and in English and, when a source states them, employees and revenue. An agent reads the company's website and public directories. It uses the free tools first: the website, GLEIF and the free web search. It turns to the search services that need a key only when the free tools are not enough.
 
-This happens during every enrichment. You can also ask for this alone, without Creditsafe or Apollo: for example "find sector and description of the customers that lack them". Retriva handles at most 200 customers at a time, among those that have an identifier or a website.
+This happens during every enrichment. You can also ask for this alone, without Creditsafe or Apollo: for example "find sector and description of the customers that lack them". Retriva handles at most 200 customers at a time, among those that have an identifier or a website. The review page says how many customers are covered, how many are left out and how many are skipped, and why. For the ones left out, ask again when the search has ended.
 
 Every value carries the words of the source it comes from. If those words are not on a page the agent read, Retriva discards the value. If no source says what the company does, the value stays missing and the status page shows the reason. You accept the values on the review page, like the others.
 

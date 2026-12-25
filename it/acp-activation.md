@@ -35,6 +35,9 @@ Se ci sono membri ancora da decidere, Retriva non prepara la proposta e ti dice 
 
 "Approva la coorte", senza nominare l'ACP, la approva soltanto. Anche quella pagina offre la scelta sulle aziende prive di dati.
 
+## Chi parteciperebbe adesso
+Prima di generare l'ACP puoi chiedere, per esempio, "quanti clienti parteciperebbero all'ACP adesso, e che cosa manca agli altri?". Retriva risponde con lo stesso controllo della pagina di revisione: quanti partecipano, quanti no e per quale dato mancante, e per quanti basta accettare valori già trovati. Puoi chiedere i nomi di un gruppo. Non prepara e non cambia nulla.
+
 ## Da tutti i clienti
 Se non nomini aziende, Retriva propone tutti i clienti ammissibili come coorte in bozza. Per ogni membro decidi se includerlo, escluderlo, pesarlo o segnalarlo come anomalo o con dati insufficienti. Poi chiedi di generare l'ACP da quella coorte. L'ultimo passo è la stessa pagina di revisione.
 
@@ -52,6 +55,7 @@ Le aziende non vengono mai toccate. Se nel frattempo una delle coorti cambia, no
 ## Fonti
 - retriva-core/specs/086-acp-generation-outcome/spec.md (esito della generazione: pagina, pannello, avviso, chat)
 - retriva-core/specs/084-acp-narrative-is-the-profile/spec.md (l'ACP è il riassunto dettagliato, senza CCO né punteggi; testo correggibile nella bozza)
+- retriva-core/specs/095-answers-checked-against-data/spec.md (chi parteciperebbe adesso)
 - retriva-core/specs/082-acp-from-existing-cohort/spec.md (una proposta da una coorte, scelta sulle aziende prive di dati, nuova versione)
 - retriva-crm-assistant/README.md ("How it works": coorte, generazione, approvazione, attivazione)
 - retriva-gateway/src/retriva_gateway/agent/tools.py (propose_acp_cohort, update_acp_cohort_member, approve_acp_cohort, generate_acp, submit_acp_for_review, approve_acp, activate_acp, rollback_acp_activation)

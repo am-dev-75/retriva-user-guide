@@ -22,7 +22,23 @@ If your installation has no selector, the *Company database* switch is there ins
 
 **Which documents.** The *Active KBs* selector at the top chooses the knowledge bases to search; with *DBH* it is dimmed, because the knowledge bases are not used. See *Knowledge bases and the Retriva guide*.
 
+## How the answer is checked
+When the answer comes from the DBH, a second model compares it with the data read before you see it. Meanwhile the chat says *Checking the answer against the data…*. If something does not match, Retriva reads the data again and decides whether to correct it. You can stop it as always.
+
+- **Not verified**, under the answer, lists the statements still in doubt. They may be right: check them before you use them.
+- **This answer was not checked against the data** appears if the check failed or took more than 20 seconds.
+
+The check finds many errors, not all of them. For data that matters, rely on the *Data read* box and on the review page, which are not written by a model.
+
+**The Data read box** appears under the answer when Retriva prepared a request or read a count. It shows:
+- the state of each request **at this moment**, even under an old message: for example "applied on 2026-01-10 09:49";
+- how many companies are covered, how many are left out and how many are skipped, with the reason;
+- the counts read from the DBH, with the date and time of the reading.
+
+The administrator can turn the check off or change the model that does it.
+
 ## Sources
+- retriva-core/specs/095-answers-checked-against-data/spec.md (check of the answer, *Data read* box)
 - retriva-webui/src/features/chat/components/ChatContainer.tsx (forced-routing switch)
 - retriva-webui/src/locales/en.json (chat.plane_auto, chat.plane_kb, chat.plane_data, chat.routing_override_label, chat.routing_override_tooltip)
 - retriva-gateway/src/retriva_gateway/api/v2/chat.py (`_forced_agent_route`: read-only, guards and confirmations unchanged)
