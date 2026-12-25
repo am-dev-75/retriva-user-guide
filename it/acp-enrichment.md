@@ -51,7 +51,7 @@ Retriva può cercare che cosa fa un'azienda: il settore, una descrizione di due 
 
 Succede durante ogni arricchimento. Puoi anche chiedere solo questo, senza Creditsafe né Apollo: per esempio "trova settore e descrizione dei clienti che non li hanno". Retriva tratta al massimo 200 clienti per volta, tra quelli che hanno un identificativo o un sito. La pagina di revisione dice quanti clienti sono compresi, quanti restano fuori e quanti sono saltati, e perché. Per quelli rimasti fuori ripeti la richiesta quando la ricerca è finita.
 
-Ogni valore porta la frase della fonte da cui viene. Se la frase non è in una pagina letta, Retriva scarta il valore. Se nessuna fonte dice che cosa fa l'azienda, il dato resta mancante e la pagina di stato mostra il motivo. I valori li accetti nella pagina di revisione, come gli altri.
+Ogni valore porta la frase della fonte da cui viene. Se la frase non è in una pagina letta, Retriva scarta il valore. Se nessuna fonte dice che cosa fa l'azienda, il dato resta mancante e la pagina di stato mostra il motivo. Se invece la ricerca di un'azienda non è stata fatta, per esempio per un problema di connessione, la pagina di revisione la segna *non cercata*: non vuol dire che i dati non esistano, e la prossima ricerca la riprende. I valori li accetti nella pagina di revisione, come gli altri.
 
 ## Vedere come lavora la ricerca
 Nella pagina di stato apri un arricchimento e scegli *Apri la console della ricerca*. La console si aggiorna da sola mentre il lavoro è in corso e resta consultabile dopo. Ogni operazione porta data e ora. Per ogni azienda mostra:
@@ -102,6 +102,8 @@ Puoi seguirlo in tre modi:
   Apri il lavoro per vedere, azienda per azienda, l'esito dell'identificazione, di Creditsafe e di Apollo, con le aziende da scegliere e quali dati sono stati trovati o mancano. Per esempio: Creditsafe "non trovata" o "mancano partita IVA o numero di registrazione". Questa pagina mostra i nomi dei dati, non i valori: i valori li confronti nella pagina di revisione. Il lavoro resta visibile per 90 giorni, anche dopo un riavvio. La pagina mostra gli ultimi 50 lavori;
 - **nella pagina della proposta**: dopo il commit, la voce dell'arricchimento mostra l'identificativo del lavoro e il link alla pagina di stato;
 - **in chat e con un avviso**: quando il lavoro finisce, al tuo messaggio successivo nella stessa conversazione Retriva ti dice com'è andato, una volta sola. La WebUI mostra anche un avviso su qualsiasi pagina, una volta per lavoro.
+
+Se durante una ricerca manca la connessione, Retriva aspetta che torni, fino a 6 ore, e poi prosegue dalla stessa azienda. I passi della ricerca mostrano l'attesa.
 
 Se un lavoro smette di avanzare per 30 minuti, per esempio per un riavvio del servizio, risulta *interrotto*. Le chiamate già fatte restano contate. Puoi chiedere un nuovo arricchimento.
 
