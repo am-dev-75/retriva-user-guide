@@ -64,7 +64,7 @@ Per l'ACP basta uno dei due. Se vuoi completare solo i clienti che non hanno né
 
 ### Fasce e altre valute
 - **Fascia.** Se una fonte pubblica solo una fascia, Retriva la registra com'è: «50–99» oppure «più di 1.000». Non la trasforma mai in un numero. Se una fonte dà il numero esatto, usa quello.
-- **Altra valuta.** Retriva registra l'importo originale e il suo valore in euro, per esempio «11,7 milioni di EUR (convertiti da 10 milioni di GBP, cambio medio 2025)». Usa il cambio della Banca centrale europea: la media dell'anno del fatturato oppure, se l'anno manca o non è finito, l'ultimo cambio pubblicato. Il valore convertito non cambia più.
+- **Altra valuta.** Retriva registra l'importo originale e il suo valore in euro, per esempio «11,7 milioni di euro (da 10 milioni di GBP, cambio medio del 2025)». Usa il cambio della Banca centrale europea: la media dell'anno del fatturato oppure, se l'anno manca o non è finito, l'ultimo cambio pubblicato. Il valore convertito non cambia più.
 - **Importo non convertito.** La Banca centrale europea non pubblica tutte le valute, per esempio non il dirham. In quel caso resta l'importo originale e la pagina lo dice. Se invece la banca non ha risposto, Retriva riprova prima di registrare la tua accettazione.
 - **Fascia e numero già accettato.** Una fascia che contiene il numero già accettato è mostrata come la stessa informazione. Non lo sostituisce, a meno che tu non lo scelga.
 
