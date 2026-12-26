@@ -18,7 +18,7 @@ Enrichment looks up, for each customer, the Creditsafe financial score, the Apol
    - **Creditsafe**, with the VAT or registration number. The same report gives the official website, employees, revenue and activity;
    - **Apollo**, with the domain found. When there is no domain, Apollo looks the company up by name and country and uses the result only when it is unique;
    - **web research**, for whatever is still missing. The sector and a short description of what the company does come from here: see *Finding sector and description*.
-5. **Compare the values.** Every value stays *unverified* and carries its source. When sources disagree, you see all the values. Retriva proposes the Creditsafe value, then Apollo's, then the web's. An employee range (for example "10-19") or revenue in a currency other than the euro appears only as a note.
+5. **Compare the values.** Every value stays *unverified* and carries its source. When sources disagree, you see all the values. Retriva proposes the Creditsafe value, then Apollo's, then the web's. Employees and revenue can be a number or a range, and the revenue can be in another currency: see *Ranges and other currencies*.
 6. **Accept the evidence.** This is a separate decision. For each field you accept one value: the proposed one or another of your choice. When you accept the official website, the domain is added to the company. Likewise, when you accept the registration number, VAT number or registered address found by identification, they are added to the company. If another company already holds it, Retriva does not add it and tells you.
 
 Accepted evidence and the score belong to the company: a cohort proposed later already finds them, with no second enrichment.
@@ -57,7 +57,18 @@ Before you confirm, the review page lists the companies and under each name says
 - what was not kept last time, and why;
 - what was already found and waits for someone to accept it.
 
-Every value carries the words of the source it comes from. If those words are not on a page the agent read, Retriva does not record the value: the review page shows what it found, where, and why it was discarded, and marks *Data discarded* a company of which nothing was recorded. If the value is right you can enter it by hand. For employees and revenue the page also says when the sources give only a range, only the figure of the group or another currency. You can also ask in the chat what the search found for one company. If no source says what the company does, the value stays missing and the status page shows the reason. If instead a company was not searched, for example because of a connection problem, the review page marks it *not searched*: it does not mean that the data do not exist, and the next search takes it again. You accept the values on the review page, like the others.
+Every value carries the words of the source it comes from. If those words are not on a page the agent read, Retriva does not record the value: the review page shows what it found, where, and why it was discarded, and marks *Data discarded* a company of which nothing was recorded. If the value is right you can enter it by hand. For employees and revenue the page also says when the sources give only the figure of the group, are not reliable or do not state the currency. You can also ask in the chat what the search found for one company. If no source says what the company does, the value stays missing and the status page shows the reason. If instead a company was not searched, for example because of a connection problem, the review page marks it *not searched*: it does not mean that the data do not exist, and the next search takes it again. You accept the values on the review page, like the others.
+
+### Looking for employees and revenue only
+One of the two is enough for the ACP. To complete only the customers that have neither, ask for example "find employees and revenue of the customers that lack both". Retriva chooses them itself, at most 200 at a time, and calls neither Creditsafe nor Apollo. The review page says how many are covered and how many are left out, and why. A value that waits to be accepted counts as found and is not searched again.
+
+### Ranges and other currencies
+- **Range.** When a source publishes only a range, Retriva records it as it is: "50–99" or "more than 1,000". It never turns it into one number. When a source gives the exact number, it uses that.
+- **Other currency.** Retriva records the original amount and its value in euros, for example "EUR 11.7 million (converted from GBP 10 million, average rate of 2025)". It uses the rate of the European Central Bank: the average of the year of the revenue or, when the year is missing or not over, the last rate published. The converted value does not change afterwards.
+- **Amount not converted.** The European Central Bank does not publish every currency: the dirham, for example, is missing. The original amount then stays, and the page says so. When instead the bank did not answer, Retriva tries again before it records your acceptance.
+- **Range and number already accepted.** A range that contains the number already accepted is shown as the same information. It does not replace the number unless you choose so.
+
+A range, or a revenue in another currency, is enough for the customer to take part in the ACP. To enter these values by hand see *Correct data with an SQL statement*.
 
 ## Seeing how the research works
 On the status page, open an enrichment and choose *Open the research console*. The console updates by itself while the job runs and stays available afterwards. Every operation has its date and time. For each company it shows:
@@ -131,3 +142,4 @@ If a job stops making progress for 30 minutes, for example because the service r
 - retriva-crm-assistant/src/retriva_crm_assistant/postgres/qualification/enrichment/apollo_stage.py (Apollo name and country search, unique result only)
 - retriva-crm-assistant/src/retriva_crm_assistant/postgres/qualification/enrichment/paid_ledger.py (per-job and per-day limits, durable)
 - retriva-gateway/src/retriva_gateway/agent/tools.py (propose_acp_cohort sample_size, estimate_acp_enrichment_paid_calls, enrich_acp_cohort_evidence, accept_acp_enrichment_evidence)
+- retriva-core/specs/097-ranges-and-other-currencies/spec.md (ranges, other currencies, search for employees and revenue)

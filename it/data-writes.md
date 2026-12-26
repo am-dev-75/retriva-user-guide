@@ -51,6 +51,15 @@ Puoi inserire a mano lo score finanziario di una o più aziende, per esempio: «
 
 Fino a 50 aziende basta una conferma; oltre, la modifica è delicata. Una proposta contiene al massimo 200 aziende.
 
+## Dipendenti e fatturato a mano
+
+Puoi inserire a mano i dipendenti e il fatturato di una o più aziende, per esempio: «Alfa Meccanica ha 50-99 dipendenti e un fatturato 2025 di 10 milioni di sterline». Retriva prepara una sola proposta con il valore attuale e quello nuovo, e i valori confermati prendono il posto di quelli accettati.
+
+- **Fascia:** scrivi la fascia come la conosci, anche aperta («più di 1.000»). Retriva non la trasforma in un numero.
+- **Valuta:** indica quella originale. Retriva converte in euro con il cambio della Banca centrale europea; vedi *Fasce e altre valute* nella pagina sull'arricchimento.
+
+Fino a 50 aziende basta una conferma; oltre, la modifica è delicata. Una proposta contiene al massimo 200 aziende.
+
 ## Correzioni dei record protetti
 
 Alcuni record sono protetti: gli storici che si possono solo allungare (eventi delle campagne, transizioni, approvazioni e attivazioni degli ACP, osservazioni degli score), i record approvati o congelati (versioni degli ACP inviate, coorti approvate, policy di grazia dopo la bozza, esecuzioni avviate) e l'identità di una campagna. Le procedure normali non li cambiano.
@@ -92,6 +101,6 @@ Nella pagina di revisione:
 - retriva-core/specs/071-manual-financial-scores-and-write-paths/spec.md (tutto il DBH modificabile, score manuali, correzioni)
 - retriva-crm-assistant/src/retriva_crm_assistant/data_writes_full.py (le tabelle con i pieni diritti, le protezioni)
 - retriva-crm-assistant/src/retriva_crm_assistant/data_registry.py (come si modifica ogni tabella del DBH)
-- retriva-crm-assistant/src/retriva_crm_assistant/change_set_operations.py (crm.record_financial_scores)
+- retriva-crm-assistant/src/retriva_crm_assistant/change_set_operations.py (crm.record_financial_scores, crm.record_company_figures)
 - retriva-crm-assistant/src/retriva_crm_assistant/financial_gate.py (lo score manuale vale più di Creditsafe e non scade)
 - retriva-crm-assistant/src/retriva_crm_assistant/postgres/sql/V025__full_manual_control.up.sql (modalità correzione, audit)

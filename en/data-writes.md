@@ -51,6 +51,15 @@ You can enter the financial score of one or more companies by hand, for example:
 
 Up to 50 companies need one confirmation; above that the change is delicate. A proposal holds at most 200 companies.
 
+## Employees and revenue by hand
+
+You can enter the employees and the revenue of one or more companies by hand, for example: "Alfa Meccanica has 50-99 employees and a 2025 revenue of 10 million pounds". Retriva prepares one proposal with the current value and the new one, and the confirmed values take the place of the accepted ones.
+
+- **Range:** write the range as you know it, open ones too ("more than 1,000"). Retriva does not turn it into one number.
+- **Currency:** give the original one. Retriva converts to euros at the rate of the European Central Bank; see *Ranges and other currencies* on the enrichment page.
+
+Up to 50 companies one confirmation is enough; beyond that the change is sensitive. A proposal holds at most 200 companies.
+
 ## Correcting protected records
 
 Some records are protected: histories that can only grow (campaign events, transitions, ACP approvals and activations, score observations), approved or frozen records (submitted ACP versions, approved cohorts, grace policies after the draft, started runs) and the identity of a campaign. The normal workflows do not change them.
@@ -92,6 +101,6 @@ On the review page:
 - retriva-core/specs/071-manual-financial-scores-and-write-paths/spec.md (the whole DBH writable, manual scores, corrections)
 - retriva-crm-assistant/src/retriva_crm_assistant/data_writes_full.py (the full-rights tables, their protections)
 - retriva-crm-assistant/src/retriva_crm_assistant/data_registry.py (how each DBH table is changed)
-- retriva-crm-assistant/src/retriva_crm_assistant/change_set_operations.py (crm.record_financial_scores)
+- retriva-crm-assistant/src/retriva_crm_assistant/change_set_operations.py (crm.record_financial_scores, crm.record_company_figures)
 - retriva-crm-assistant/src/retriva_crm_assistant/financial_gate.py (a manual score counts over Creditsafe and never goes stale)
 - retriva-crm-assistant/src/retriva_crm_assistant/postgres/sql/V025__full_manual_control.up.sql (correction mode, audit)

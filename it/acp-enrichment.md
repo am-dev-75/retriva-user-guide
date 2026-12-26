@@ -18,7 +18,7 @@ L'arricchimento cerca, per ogni cliente, lo score finanziario Creditsafe, i dati
    - **Creditsafe**, con la partita IVA o il numero di registrazione. Dallo stesso report ricava il sito ufficiale, i dipendenti, il fatturato e l'attività;
    - **Apollo**, con il dominio trovato. Se il dominio manca, Apollo cerca l'azienda per nome e paese e la usa solo se il risultato è unico;
    - **la ricerca web**, per i dati ancora mancanti. Da qui arrivano il settore e una breve descrizione di ciò che fa l'azienda: vedi *Trovare settore e descrizione*.
-5. **Confronta i valori.** Ogni valore resta *non verificato* e porta con sé la fonte. Se le fonti danno valori diversi, li vedi tutti. Retriva propone quello di Creditsafe, poi quello di Apollo, poi quello del web. Una fascia di dipendenti (per esempio "10-19") o un fatturato in una valuta diversa dall'euro compaiono solo come nota.
+5. **Confronta i valori.** Ogni valore resta *non verificato* e porta con sé la fonte. Se le fonti danno valori diversi, li vedi tutti. Retriva propone quello di Creditsafe, poi quello di Apollo, poi quello del web. I dipendenti e il fatturato possono essere un numero o una fascia, e il fatturato può essere in un'altra valuta: vedi *Fasce e altre valute*.
 6. **Accetta le evidenze.** È una decisione separata. Per ogni campo accetti un solo valore: quello proposto oppure un altro a tua scelta. Se accetti il sito ufficiale, il dominio viene aggiunto all'azienda. Allo stesso modo, se accetti il numero di registrazione, la partita IVA o la sede legale trovati dall'identificazione, vengono aggiunti all'azienda. Se appartiene già a un'altra azienda, Retriva non lo aggiunge e te lo segnala.
 
 Le evidenze accettate e lo score appartengono all'azienda: una coorte proposta più tardi le trova già, senza un secondo arricchimento.
@@ -57,7 +57,18 @@ Prima di confermare, la pagina di revisione elenca le aziende e sotto ogni nome 
 - che cosa l'altra volta non è stato tenuto, e perché;
 - che cosa è già stato trovato e aspetta che qualcuno lo accetti.
 
-Ogni valore porta la frase della fonte da cui viene. Se la frase non è in una pagina letta, Retriva non registra il valore: la pagina di revisione mostra che cosa ha trovato, dove e perché l'ha scartato, e segna *Dati scartati* un'azienda di cui non ha registrato nulla. Se il valore è giusto puoi inserirlo a mano. Per i dipendenti e il fatturato la pagina dice anche se le fonti danno solo una fascia, solo il dato del gruppo o un'altra valuta. Puoi anche chiedere in chat che cosa ha trovato la ricerca per una sola azienda. Se nessuna fonte dice che cosa fa l'azienda, il dato resta mancante e la pagina di stato mostra il motivo. Se invece la ricerca di un'azienda non è stata fatta, per esempio per un problema di connessione, la pagina di revisione la segna *non cercata*: non vuol dire che i dati non esistano, e la prossima ricerca la riprende. I valori li accetti nella pagina di revisione, come gli altri.
+Ogni valore porta la frase della fonte da cui viene. Se la frase non è in una pagina letta, Retriva non registra il valore: la pagina di revisione mostra che cosa ha trovato, dove e perché l'ha scartato, e segna *Dati scartati* un'azienda di cui non ha registrato nulla. Se il valore è giusto puoi inserirlo a mano. Per i dipendenti e il fatturato la pagina dice anche se le fonti danno solo il dato del gruppo, se sono poco affidabili o se non dicono la valuta. Puoi anche chiedere in chat che cosa ha trovato la ricerca per una sola azienda. Se nessuna fonte dice che cosa fa l'azienda, il dato resta mancante e la pagina di stato mostra il motivo. Se invece la ricerca di un'azienda non è stata fatta, per esempio per un problema di connessione, la pagina di revisione la segna *non cercata*: non vuol dire che i dati non esistano, e la prossima ricerca la riprende. I valori li accetti nella pagina di revisione, come gli altri.
+
+### Cercare solo dipendenti e fatturato
+Per l'ACP basta uno dei due. Se vuoi completare solo i clienti che non hanno né l'uno né l'altro, chiedi per esempio "cerca dipendenti e fatturato dei clienti che non li hanno". Retriva li sceglie da sola, al massimo 200 per volta, e non chiama Creditsafe né Apollo. La pagina di revisione dice quanti sono compresi e quanti restano fuori, e perché. Un valore che aspetta di essere accettato conta come trovato e non viene cercato di nuovo.
+
+### Fasce e altre valute
+- **Fascia.** Se una fonte pubblica solo una fascia, Retriva la registra com'è: «50–99» oppure «più di 1.000». Non la trasforma mai in un numero. Se una fonte dà il numero esatto, usa quello.
+- **Altra valuta.** Retriva registra l'importo originale e il suo valore in euro, per esempio «11,7 milioni di EUR (convertiti da 10 milioni di GBP, cambio medio 2025)». Usa il cambio della Banca centrale europea: la media dell'anno del fatturato oppure, se l'anno manca o non è finito, l'ultimo cambio pubblicato. Il valore convertito non cambia più.
+- **Importo non convertito.** La Banca centrale europea non pubblica tutte le valute, per esempio non il dirham. In quel caso resta l'importo originale e la pagina lo dice. Se invece la banca non ha risposto, Retriva riprova prima di registrare la tua accettazione.
+- **Fascia e numero già accettato.** Una fascia che contiene il numero già accettato è mostrata come la stessa informazione. Non lo sostituisce, a meno che tu non lo scelga.
+
+Una fascia o un fatturato in un'altra valuta bastano perché il cliente partecipi all'ACP. Per inserire questi valori a mano vedi *Correggere i dati con un'istruzione SQL*.
 
 ## Vedere come lavora la ricerca
 Nella pagina di stato apri un arricchimento e scegli *Apri la console della ricerca*. La console si aggiorna da sola mentre il lavoro è in corso e resta consultabile dopo. Ogni operazione porta data e ora. Per ogni azienda mostra:
@@ -131,3 +142,4 @@ Se un lavoro smette di avanzare per 30 minuti, per esempio per un riavvio del se
 - retriva-crm-assistant/src/retriva_crm_assistant/postgres/qualification/enrichment/apollo_stage.py (ricerca Apollo per nome e paese, solo risultato unico)
 - retriva-crm-assistant/src/retriva_crm_assistant/postgres/qualification/enrichment/paid_ledger.py (limiti per lavoro e per giorno, durevoli)
 - retriva-gateway/src/retriva_gateway/agent/tools.py (propose_acp_cohort sample_size, estimate_acp_enrichment_paid_calls, enrich_acp_cohort_evidence, accept_acp_enrichment_evidence)
+- retriva-core/specs/097-ranges-and-other-currencies/spec.md (fasce, altre valute, ricerca di dipendenti e fatturato)
