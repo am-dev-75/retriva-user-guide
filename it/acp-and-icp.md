@@ -33,7 +33,7 @@ Ogni famiglia dell'offerta riceve un suo punteggio, quindi conta che Retriva le 
 - per una famiglia non trovata, scegli il suo titolo dall'elenco e premi *Aggiungi come famiglia*;
 - *Chiedi di nuovo al modello* ripete la ricerca. Se il modello non risponde, puoi scegliere tu tutti i titoli.
 
-La pagina segnala le famiglie con pochissimo testo e quelle che c'erano nella versione in uso e non ci sono più. Le qualifiche reali usano ancora regole fisse per riconoscere le famiglie: se una non viene riconosciuta, la pagina lo dice. Le simulazioni con il modello usano la divisione che hai controllato.
+La pagina segnala le famiglie con pochissimo testo e quelle che c'erano nella versione in uso e non ci sono più. Qualifiche e simulazioni usano la divisione che hai controllato.
 
 Puoi provare una bozza prima di metterla in uso. Chiedi in chat, per esempio: «Simula la qualificazione di queste aziende con la bozza del CCO».
 

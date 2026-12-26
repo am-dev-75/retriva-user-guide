@@ -44,7 +44,7 @@ Before generating the ACP you can ask, for example, "how many customers would ta
 ## From all the customers
 If you name no company, Retriva proposes every eligible customer as a draft cohort. For each member you decide whether to include it, exclude it, weight it, or flag it as an outlier or as having insufficient data. Then you ask to generate the ACP from that cohort. The last step is the same review page.
 
-There is one ACP in use at a time, and each time one is put into use it is recorded. To go back to an earlier ACP, open it from the list of versions in the ACP tab and put it into use again.
+There is one ACP in use at a time, and each time one is put into use it is recorded. To go back to an earlier ACP, open it from the list of earlier versions in the ACP tab and put it into use again. The same tab tells the name of the ACP in use and how many customers it was made from.
 
 ## Delete a cohort
 

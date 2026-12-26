@@ -44,7 +44,7 @@ Prima di generare l'ACP puoi chiedere, per esempio, "quanti clienti partecipereb
 ## Da tutti i clienti
 Se non nomini aziende, Retriva propone tutti i clienti ammissibili come coorte in bozza. Per ogni membro decidi se includerlo, escluderlo, pesarlo o segnalarlo come anomalo o con dati insufficienti. Poi chiedi di generare l'ACP da quella coorte. L'ultimo passo è la stessa pagina di revisione.
 
-C'è un solo ACP in uso alla volta, e ogni messa in uso è registrata. Per tornare a un ACP precedente, aprilo dall'elenco delle versioni nella scheda ACP e mettilo di nuovo in uso.
+C'è un solo ACP in uso alla volta, e ogni messa in uso è registrata. Per tornare a un ACP precedente, aprilo dall'elenco delle versioni precedenti nella scheda ACP e mettilo di nuovo in uso. La stessa scheda dice come si chiama l'ACP in uso e da quanti clienti è stato fatto.
 
 ## Eliminare una coorte
 

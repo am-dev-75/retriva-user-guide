@@ -33,7 +33,7 @@ Each family of the offering gets its own score, so it matters that Retriva recog
 - for a family that was not found, choose its title from the list and press *Add as a family*;
 - *Ask the model again* repeats the search. If the model does not answer, you can choose all the titles yourself.
 
-The page points out families with very little text, and those that were in the version in use and are gone. Real qualifications still use fixed rules to recognize the families: if one is not recognized, the page says so. Simulations with the model use the division you checked.
+The page points out families with very little text, and those that were in the version in use and are gone. Qualifications and simulations use the division you checked.
 
 You can try a draft before putting it into use. Ask in the chat, for example: "Simulate the qualification of these companies with the draft of the CCO".
 
