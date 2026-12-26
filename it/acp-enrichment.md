@@ -51,6 +51,12 @@ Retriva può cercare che cosa fa un'azienda: il settore, una descrizione di due 
 
 Succede durante ogni arricchimento. Puoi anche chiedere solo questo, senza Creditsafe né Apollo: per esempio "trova settore e descrizione dei clienti che non li hanno". Retriva tratta al massimo 200 clienti per volta, tra quelli che hanno un identificativo o un sito. La pagina di revisione dice quanti clienti sono compresi, quanti restano fuori e quanti sono saltati, e perché. Per quelli rimasti fuori ripeti la richiesta quando la ricerca è finita.
 
+Prima di confermare, la pagina di revisione elenca le aziende e sotto ogni nome scrive perché c'è:
+- *Da cercare*: i dati che mancano o sono troppo vecchi. Retriva cerca solo quelli;
+- *Mai cercata prima*, oppure *Già cercata il* con la data. Se era stata solo riconosciuta (nome, indirizzo, numeri), lo dice;
+- che cosa l'altra volta non è stato tenuto, e perché;
+- che cosa è già stato trovato e aspetta che qualcuno lo accetti.
+
 Ogni valore porta la frase della fonte da cui viene. Se la frase non è in una pagina letta, Retriva non registra il valore: la pagina di revisione mostra che cosa ha trovato, dove e perché l'ha scartato, e segna *Dati scartati* un'azienda di cui non ha registrato nulla. Se il valore è giusto puoi inserirlo a mano. Per i dipendenti e il fatturato la pagina dice anche se le fonti danno solo una fascia, solo il dato del gruppo o un'altra valuta. Puoi anche chiedere in chat che cosa ha trovato la ricerca per una sola azienda. Se nessuna fonte dice che cosa fa l'azienda, il dato resta mancante e la pagina di stato mostra il motivo. Se invece la ricerca di un'azienda non è stata fatta, per esempio per un problema di connessione, la pagina di revisione la segna *non cercata*: non vuol dire che i dati non esistano, e la prossima ricerca la riprende. I valori li accetti nella pagina di revisione, come gli altri.
 
 ## Vedere come lavora la ricerca

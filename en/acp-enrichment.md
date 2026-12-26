@@ -51,6 +51,12 @@ Retriva can find out what a company does: its sector, a description of two or th
 
 This happens during every enrichment. You can also ask for this alone, without Creditsafe or Apollo: for example "find sector and description of the customers that lack them". Retriva handles at most 200 customers at a time, among those that have an identifier or a website. The review page says how many customers are covered, how many are left out and how many are skipped, and why. For the ones left out, ask again when the search has ended.
 
+Before you confirm, the review page lists the companies and under each name says why it is there:
+- *To look for*: the data that are missing or too old. Retriva looks for those only;
+- *Never searched before*, or *Already searched on* with the date. If it was only recognised (name, address, numbers), it says so;
+- what was not kept last time, and why;
+- what was already found and waits for someone to accept it.
+
 Every value carries the words of the source it comes from. If those words are not on a page the agent read, Retriva does not record the value: the review page shows what it found, where, and why it was discarded, and marks *Data discarded* a company of which nothing was recorded. If the value is right you can enter it by hand. For employees and revenue the page also says when the sources give only a range, only the figure of the group or another currency. You can also ask in the chat what the search found for one company. If no source says what the company does, the value stays missing and the status page shows the reason. If instead a company was not searched, for example because of a connection problem, the review page marks it *not searched*: it does not mean that the data do not exist, and the next search takes it again. You accept the values on the review page, like the others.
 
 ## Seeing how the research works
