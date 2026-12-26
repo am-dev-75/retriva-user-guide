@@ -107,7 +107,7 @@ Puoi seguirlo in tre modi:
 
   Apri il lavoro per vedere, azienda per azienda, l'esito dell'identificazione, di Creditsafe e di Apollo, con le aziende da scegliere e quali dati sono stati trovati o mancano. Per esempio: Creditsafe "non trovata" o "mancano partita IVA o numero di registrazione". Questa pagina mostra i nomi dei dati, non i valori: i valori li confronti nella pagina di revisione. Il lavoro resta visibile per 90 giorni, anche dopo un riavvio. La pagina mostra gli ultimi 50 lavori;
 - **nella pagina della proposta**: dopo il commit, la voce dell'arricchimento mostra l'identificativo del lavoro e il link alla pagina di stato;
-- **in chat e con un avviso**: quando il lavoro finisce, al tuo messaggio successivo nella stessa conversazione Retriva ti dice com'è andato, una volta sola. La WebUI mostra anche un avviso su qualsiasi pagina, una volta per lavoro.
+- **in chat e con un avviso**: quando il lavoro finisce, al tuo messaggio successivo nella stessa conversazione Retriva ti dice com'è andato, una volta sola. Ti invita a controllare i valori solo se resta qualcosa da decidere. La WebUI mostra anche un avviso su qualsiasi pagina, una volta per lavoro.
 
 Se durante una ricerca manca la connessione, Retriva aspetta che torni, fino a 6 ore, e poi prosegue dalla stessa azienda. I passi della ricerca mostrano l'attesa.
 

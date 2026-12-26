@@ -107,7 +107,7 @@ You can follow it in three ways:
 
   Open the job to see, company by company, the identification, Creditsafe and Apollo outcome, the companies to choose, and which data were found or are missing. For example: Creditsafe "not found" or "no VAT or registration number". This page shows the names of the data, not the values: you compare the values on the review page. The job stays visible for 90 days, even after a restart. The page shows the latest 50 jobs;
 - **on the proposal page**: after the commit, the enrichment item shows the job id and a link to the status page;
-- **in the chat and with a notice**: when the job ends, Retriva tells you how it went at your next message in the same conversation, once. The WebUI also shows a notice on any page, once per job.
+- **in the chat and with a notice**: when the job ends, Retriva tells you how it went at your next message in the same conversation, once. It asks you to check the values only if something is still to be decided. The WebUI also shows a notice on any page, once per job.
 
 If the connection is lost during a search, Retriva waits for it to come back, for up to 6 hours, and then goes on from the same company. The steps of the search show the wait.
 
