@@ -6,9 +6,9 @@ applies_to: []
 since: "1.10.0"
 ---
 - **DBH** (Database Hemisphere): l'emisfero dei dati strutturati di Retriva (aziende, campagne, profili ACP, storico degli indirizzamenti). Il CRM Assistant è uno dei moduli che lo usano.
-- **ACP** (Average Customer Profile): profilo del cliente medio; riassunto dettagliato, scritto da un modello, delle caratteristiche ricorrenti dei clienti di riferimento. Non tiene conto dell'offerta (CCO) e non contiene punteggi. Era chiamato ICP.
+- **ACP** (Average Customer Profile): profilo del cliente medio; riassunto dettagliato, scritto da un modello, delle caratteristiche ricorrenti dei clienti di riferimento. Non tiene conto dell'offerta (CCO) e non contiene punteggi. Fino al 2026-09 era chiamato ICP.
 - **Fit**: somiglianza di un'azienda con l'ACP attivo, non un giudizio su quanto sia ideale.
-- **CCO**: il documento globale, scritto a mano, che descrive l'offerta dell'azienda (famiglie di offerta, prodotti, servizi, mercati).
+- **CCO** (Company Commercial Offering): il testo, scritto da te, che descrive ciò che l'azienda vende, diviso in famiglie. Come ACP e ICP, ha una bozza e una versione in uso.
 - **Coorte di riferimento**: l'insieme di aziende clienti da cui si ricava un ACP; una volta approvata è un'istantanea non modificabile.
 - **Azienda indirizzata**: azienda per cui un'azione di campagna in uscita è stata davvero svolta (evento ADDRESS_CONFIRMED).
 - **Grace period**: periodo, in giorni di calendario, durante il quale un'azienda indirizzata non può essere inserita in una nuova campagna.

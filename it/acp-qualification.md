@@ -8,7 +8,7 @@ since: "1.10.0"
 La qualificazione valuta un elenco di aziende rispetto all'ACP attivo.
 
 1. **Allega l'elenco** alla chat (per esempio un file Excel).
-2. **Chiedi di qualificarlo.** Prima Retriva controlla che si possa procedere: serve un ACP attivo e il documento sull'offerta dell'azienda (CCO). Se manca qualcosa, te lo dice.
+2. **Chiedi di qualificarlo.** Prima Retriva controlla che si possa procedere: servono un ACP e un CCO, cioè il testo sull'offerta dell'azienda, in uso. Se manca qualcosa, te lo dice.
 3. **Conferma nella pagina di revisione.** Per ogni lead vedi se è già nel DBH, quali dati mancano e quante chiamate a Creditsafe e quanti crediti Apollo può usare al massimo. Confermando approvi anche questa spesa: durante il lavoro non ti viene chiesto altro. Prima di confermare puoi chiedere di fare a meno dei servizi a pagamento o di usarli solo per alcuni lead.
 4. **Il lavoro gira in background.** Puoi chiedere lo stato, elencare le qualificazioni della chat o annullarne una in corso. Se per lo stesso allegato ce n'è già una in corso, Retriva riporta quella invece di avviarne un'altra.
 5. **Leggi i risultati.** Per ogni azienda ottieni i punteggi ACP, ICP e CCO, il merito di credito, il punteggio complessivo tra 0,0 e 1,0, un verdetto, le evidenze e le statistiche di estrazione. Retriva non inventa né ricalcola i punteggi.
@@ -41,7 +41,7 @@ Puoi chiedere a Retriva di trattare un'azienda come se fosse un lead, per vedere
 - **Lo stesso processo:** la simulazione esegue la qualificazione vera, con la ricerca dei dati mancanti. Se può spendere, ti chiede di confermare il massimo nella pagina di revisione; altrimenti parte subito.
 - **Cosa vedi:** tutti i punteggi con i motivi e la formula, i dati trovati con la fonte e ogni passo con il tempo, il modello e le chiamate a pagamento. Dove il processo vero si fermerebbe, la simulazione lo dice e prosegue.
 - **Due serie di punteggi:** accanto ai punteggi calcolati come nelle qualificazioni vere, la simulazione mostra ACP, ICP e CCO dati da un modello che legge le informazioni raccolte. Ogni punteggio del modello ha il motivo e i passi su cui si basa. Il verdetto di questa serie dipende solo dal punteggio complessivo. Le qualificazioni vere usano ancora i punteggi calcolati.
-- **Prove:** puoi cambiare, solo per quella simulazione, la versione dell'ACP, il testo dell'ICP, i pesi, la soglia, il merito di credito e il modello che dà i punteggi (quello delle attività o quello della chat) con il suo livello di ragionamento. Puoi anche chiedere di ignorare ciò che il DBH sa già. Il risultato elenca che cosa è cambiato.
+- **Prove:** puoi cambiare, solo per quella simulazione, la versione dell'ACP, il testo dell'ICP o del CCO (anche la loro bozza), i pesi, la soglia, il merito di credito e il modello che dà i punteggi (quello delle attività o quello della chat) con il suo livello di ragionamento. Puoi anche chiedere di ignorare ciò che il DBH sa già. Il risultato elenca che cosa è cambiato.
 - **Che cosa resta:** la simulazione viene salvata con il suo rapporto, così puoi rileggerla o confrontarne due. Non compare tra le qualificazioni vere e non cambia lo stato dell'azienda. I dati veri trovati per un'azienda del DBH si conservano come in una qualificazione.
 
 Se l'ACP è stato generato anche da quell'azienda, Retriva ti avvisa che il confronto è favorevole in partenza.

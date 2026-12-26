@@ -8,7 +8,7 @@ since: "1.10.0"
 Qualification evaluates a list of companies against the active ACP.
 
 1. **Attach the list** to the chat (for example an Excel file).
-2. **Ask to qualify it.** First Retriva checks that it can proceed: it needs an active ACP and the company's offering document (CCO). If something is missing, it tells you.
+2. **Ask to qualify it.** First Retriva checks that it can proceed: it needs an ACP and a CCO, the text on the company's offering, in use. If something is missing, it tells you.
 3. **Confirm on the review page.** For each lead you see whether it is already in the DBH, which data are missing, and the most Creditsafe calls and Apollo credits it may use. Confirming approves this spending too: nothing else is asked while it runs. Before confirming you can ask to go without the paid services, or to use them for some leads only.
 4. **The work runs in the background.** You can ask for its status, list the qualifications of the chat, or cancel one in progress. If one is already running for the same attachment, Retriva reports that one instead of starting another.
 5. **Read the results.** For each company you get the ACP, ICP and CCO scores, the credit score, the overall score between 0.0 and 1.0, a verdict, the evidence and extraction statistics. Retriva never invents or recomputes scores.
@@ -41,7 +41,7 @@ You can ask Retriva to treat a company as if it were a lead, to see where each s
 - **The same process:** the simulation runs the real qualification, with the search for the missing data. If it may spend, it asks you to confirm the maximum on the review page; otherwise it starts at once.
 - **What you see:** every score with its reasons and the formula, the data found with their source, and each step with its time, model and paid calls. Where the real process would stop, the simulation says so and goes on.
 - **Two sets of scores:** next to the scores computed as in real qualifications, the simulation shows ACP, ICP and CCO scores given by a model that reads the information collected. Each score of the model has its reason and the passages it rests on. The verdict of this set depends only on the overall score. Real qualifications still use the computed scores.
-- **Trying things out:** for that simulation only, you can change the ACP version, the ICP text, the weights, the threshold, the credit score, and the model that gives the scores (the one of the tasks or the one of the chat) with its reasoning effort. You can also ask to ignore what the DBH already knows. The result lists what was changed.
+- **Trying things out:** for that simulation only, you can change the ACP version, the text of the ICP or of the CCO (their drafts too), the weights, the threshold, the credit score, and the model that gives the scores (the one of the tasks or the one of the chat) with its reasoning effort. You can also ask to ignore what the DBH already knows. The result lists what was changed.
 - **What stays:** the simulation is saved with its report, so you can read it again or compare two. It is not listed among the real qualifications and does not change the state of the company. Real data found for a company of the DBH are kept, as in a qualification.
 
 If the ACP was generated from that company too, Retriva warns you that the comparison is favourable from the start.

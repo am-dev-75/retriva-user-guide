@@ -6,9 +6,9 @@ applies_to: []
 since: "1.10.0"
 ---
 - **DBH** (Database Hemisphere): Retriva's hemisphere of structured data (companies, campaigns, ACP profiles, address history). The CRM Assistant is one of the modules that use it.
-- **ACP** (Average Customer Profile): a detailed summary, written by a model, of the recurring characteristics of the reference customers. It ignores the offering (CCO) and holds no scores. It used to be called ICP.
+- **ACP** (Average Customer Profile): a detailed summary, written by a model, of the recurring characteristics of the reference customers. It ignores the offering (CCO) and holds no scores. Until 2026-09 it was called ICP.
 - **Fit**: how much a company resembles the active ACP, not a judgment of how ideal it is.
-- **CCO**: the global, manually written document that describes the company's offering (offering families, products, services, markets).
+- **CCO** (Company Commercial Offering): the text, written by you, that describes what the company sells, divided into families. Like the ACP and the ICP, it has a draft and a version in use.
 - **Reference cohort**: the set of customer companies an ACP is derived from; once approved it is an immutable snapshot.
 - **Addressed company**: a company for which an outbound campaign action was actually carried out (the ADDRESS_CONFIRMED event).
 - **Grace period**: the period, in calendar days, during which an addressed company cannot enter a new campaign.
