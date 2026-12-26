@@ -100,7 +100,7 @@ Puoi seguirlo in tre modi:
 
   Tre etichette dicono che cosa aspetta te:
   - *da confermare*: l'arricchimento è solo proposto e non è partita nessuna ricerca. La riga mostra il numero di aziende, i servizi a pagamento e la scadenza. L'etichetta apre la pagina dove lo confermi o lo scarti;
-  - *da rivedere*, accanto a *concluso*: la ricerca è finita e ci sono dati da accettare. L'etichetta apre la pagina di revisione e sparisce quando non resta niente da decidere;
+  - *da rivedere*, accanto a *concluso*: la ricerca è finita e ci sono dati da accettare. L'etichetta apre la pagina di revisione e sparisce quando non resta niente da decidere. Non conta le aziende che non sono più clienti: nella pagina di revisione le trovi sotto *Non più clienti*, e puoi ancora decidere i loro dati;
   - *simulazione*: l'arricchimento viene da una qualificazione simulata.
 
   Il riquadro *In attesa di te* conta quelli da confermare e da rivedere. Se lo scegli, vedi solo quelli.

@@ -100,7 +100,7 @@ You can follow it in three ways:
 
   Three labels tell what waits for you:
   - *to confirm*: the enrichment is only proposed and no search has started. The row shows the number of companies, the paid services and when it expires. The label opens the page where you confirm or discard it;
-  - *to review*, next to *completed*: the research has ended and there are data to accept. The label opens the review page and disappears when nothing is left to decide;
+  - *to review*, next to *completed*: the research has ended and there are data to accept. The label opens the review page and disappears when nothing is left to decide. It does not count companies that are no longer customers: on the review page they are under *No longer customers*, and you can still decide their data;
   - *simulation*: the enrichment comes from a simulated qualification.
 
   The box *Waiting for you* counts those to confirm and to review. Choose it to see only those.
