@@ -9,7 +9,9 @@ Una domanda può essere risolta in due modi: cercando nei **documenti** delle kn
 
 **Scelta predefinita.** Retriva decide da solo quale fonte usare, in base alla domanda. Le risposte tratte dai documenti riportano le citazioni.
 
-**Il selettore Auto, KB, DBH.** Nella pagina Chat, nella riga in alto accanto ad *Active KBs*, scegli da dove arriva la risposta:
+**La riga in alto della chat.** A sinistra trovi il nome della conversazione aperta (*Nuova chat* se non è ancora iniziata), al centro il selettore della fonte e a destra *Active KBs*.
+
+**Il selettore Auto, KB, DBH.** Al centro della riga in alto scegli da dove arriva la risposta:
 - *Auto*: decide Retriva, in base alla domanda;
 - *KB*: cerca solo nei documenti delle knowledge base;
 - *DBH*: risponde dal database aziendale.
@@ -20,7 +22,7 @@ Se nella tua installazione il selettore non c'è, al suo posto c'è l'interrutto
 - Una modifica ai dati è sempre e solo una proposta: valgono le consuete regole di conferma, e il selettore non le aggira.
 - Una richiesta ambigua riceve comunque la richiesta di chiarimento.
 
-**Quali documenti.** Il selettore *Active KBs*, in alto, sceglie le knowledge base in cui cercare; con *DBH* appare attenuato, perché le knowledge base non vengono usate. Vedi *Le knowledge base e la guida di Retriva*.
+**Quali documenti.** Il selettore *Active KBs*, in alto a destra nella chat, sceglie le knowledge base in cui cercare; con *DBH* appare attenuato, perché le knowledge base non vengono usate. Vedi *Le knowledge base e la guida di Retriva*.
 
 **Richiamare una domanda.** Nel campo della chat, *Freccia su* riporta le domande già fatte in questa conversazione, dalla più recente; *Freccia giù* torna avanti, fino a quello che stavi scrivendo. Puoi modificare la domanda prima di inviarla. In un testo di più righe le frecce spostano prima il cursore.
 

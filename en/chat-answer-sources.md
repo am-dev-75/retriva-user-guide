@@ -9,7 +9,9 @@ A question can be answered in two ways: by searching the **documents** of the se
 
 **Default.** Retriva decides by itself which source to use, based on the question. Answers taken from documents show their citations.
 
-**The Auto, KB, DBH selector.** On the Chat page, in the top row next to *Active KBs*, choose where the answer comes from:
+**The top row of the chat.** On the left is the name of the open conversation (*New chat* if it has not started), in the middle the source selector and on the right *Active KBs*.
+
+**The Auto, KB, DBH selector.** In the middle of the top row, choose where the answer comes from:
 - *Auto*: Retriva decides, based on the question;
 - *KB*: it searches only the documents of the knowledge bases;
 - *DBH*: it answers from the company database.
@@ -20,7 +22,7 @@ If your installation has no selector, the *Company database* switch is there ins
 - A data change is only ever a proposal: the usual confirmation rules apply, and the selector does not bypass them.
 - An ambiguous request still gets a clarifying question.
 
-**Which documents.** The *Active KBs* selector at the top chooses the knowledge bases to search; with *DBH* it is dimmed, because the knowledge bases are not used. See *Knowledge bases and the Retriva guide*.
+**Which documents.** The *Active KBs* selector, at the top right of the chat, chooses the knowledge bases to search; with *DBH* it is dimmed, because the knowledge bases are not used. See *Knowledge bases and the Retriva guide*.
 
 **Bringing back a question.** In the chat field, the *Up arrow* brings back the questions already asked in this conversation, from the latest; the *Down arrow* goes forward again, to what you were writing. You can change the question before you send it. In a text of more lines the arrows move the cursor first.
 
