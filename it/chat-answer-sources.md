@@ -32,17 +32,19 @@ Quando la risposta viene dal DBH, un secondo modello la confronta con i dati let
 - **Non verificato**, sotto la risposta, elenca le frasi che restano in dubbio. Possono essere giuste: controllale prima di usarle.
 - **Questa risposta non è stata controllata con i dati** compare se il controllo non è riuscito o ha superato 20 secondi.
 
-Il controllo trova molti errori, non tutti. Per i dati che contano fai riferimento al riquadro *Dati letti* e alla pagina di revisione, che non sono scritti da un modello.
+Il controllo trova molti errori, non tutti. Per i dati che contano fai riferimento alla riga *Dati scritti dal sistema* e alla pagina di revisione, che non sono scritti da un modello.
 
-**Il riquadro Dati letti** compare sotto la risposta quando Retriva ha preparato una richiesta o letto un conteggio. Mostra:
-- lo stato di ogni richiesta **in questo momento**, anche sotto un messaggio vecchio: per esempio «applicata il 2026-01-10 09:49»;
-- quante aziende sono comprese, quante restano fuori e quante sono saltate, con il motivo;
-- i conteggi letti dal DBH, con data e ora della lettura.
+**La riga Dati scritti dal sistema** compare sotto la risposta quando Retriva ha preparato una richiesta o letto un conteggio. La risposta la scrive l'intelligenza artificiale, che può sbagliare; questa riga invece la scrive il sistema. Se i numeri sono diversi, chiedi a Retriva di ricontrollare.
+
+- Per una richiesta dice a che punto è **in questo momento**, anche sotto un messaggio vecchio: per esempio «aspetta una conferma» o «confermata e fatta il 2026-01-10 09:49». Per una ricerca trovi «confermata, lavoro avviato»: la ricerca finisce più tardi.
+- *Apri e controlla* apre la pagina in cui vedi che cosa cambierebbe. Finché non confermi, non cambia nulla.
+- *Dettagli* mostra i numeri: quante aziende sono comprese, quante restano fuori e quante sono saltate, con il motivo, e i conteggi letti dal DBH con data e ora.
+- Fermati sul punto interrogativo per leggere una breve spiegazione.
 
 L'amministratore può spegnere il controllo o cambiare il modello che lo esegue.
 
 ## Fonti
-- retriva-core/specs/095-answers-checked-against-data/spec.md (controllo della risposta, riquadro *Dati letti*)
+- retriva-core/specs/095-answers-checked-against-data/spec.md (controllo della risposta, riga *Dati scritti dal sistema*)
 - retriva-webui/src/features/chat/useQuestionHistory.ts (frecce su e giù)
 - retriva-webui/src/features/chat/components/ChatContainer.tsx (interruttore di instradamento forzato)
 - retriva-webui/src/locales/it.json (chat.plane_auto, chat.plane_kb, chat.plane_data, chat.routing_override_label, chat.routing_override_tooltip)

@@ -32,17 +32,19 @@ When the answer comes from the DBH, a second model compares it with the data rea
 - **Not verified**, under the answer, lists the statements still in doubt. They may be right: check them before you use them.
 - **This answer was not checked against the data** appears if the check failed or took more than 20 seconds.
 
-The check finds many errors, not all of them. For data that matters, rely on the *Data read* box and on the review page, which are not written by a model.
+The check finds many errors, not all of them. For data that matters, rely on the line *Data written by the system* and on the review page, which are not written by a model.
 
-**The Data read box** appears under the answer when Retriva prepared a request or read a count. It shows:
-- the state of each request **at this moment**, even under an old message: for example "applied on 2026-01-10 09:49";
-- how many companies are covered, how many are left out and how many are skipped, with the reason;
-- the counts read from the DBH, with the date and time of the reading.
+**The line Data written by the system** appears under the answer when Retriva prepared a request or read a count. The answer is written by artificial intelligence, which can be wrong; this line is written by the system. If the numbers differ, ask Retriva to check again.
+
+- For a request it tells where it is **at this moment**, even under an old message: for example "waits for a confirmation" or "confirmed and done on 2026-01-10 09:49". For a search it says "confirmed, work started": the search ends later.
+- *Open and check* opens the page where you see what would change. Nothing changes until you confirm.
+- *Details* shows the numbers: how many companies are covered, how many are left out and how many are skipped, with the reason, and the counts read from the DBH with date and time.
+- Rest on the question mark to read a short explanation.
 
 The administrator can turn the check off or change the model that does it.
 
 ## Sources
-- retriva-core/specs/095-answers-checked-against-data/spec.md (check of the answer, *Data read* box)
+- retriva-core/specs/095-answers-checked-against-data/spec.md (check of the answer, line *Data written by the system*)
 - retriva-webui/src/features/chat/useQuestionHistory.ts (up and down arrows)
 - retriva-webui/src/features/chat/components/ChatContainer.tsx (forced-routing switch)
 - retriva-webui/src/locales/en.json (chat.plane_auto, chat.plane_kb, chat.plane_data, chat.routing_override_label, chat.routing_override_tooltip)
