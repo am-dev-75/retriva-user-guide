@@ -33,7 +33,7 @@ The **Download PDF** button saves the text you are looking at on your computer, 
 - The PDF of an ACP says how many companies it was made from, but does not list them.
 - While you change the text the button is off: first save or cancel.
 
-You can also ask in the chat, for example: "Make a PDF of the CCO in use". The file appears on the *Artifacts* page.
+You can also ask in the chat, for example: "Make a PDF of the CCO in use". The answer holds the file to download, which also stays on the *Artifacts* page.
 
 ## The families of the CCO
 Each family of the offering gets its own score, so it matters that Retriva recognizes them all. When you open the page to put a CCO into use, a model divides the text into families and general parts, without rewriting it. It usually takes less than a minute. Check the result:

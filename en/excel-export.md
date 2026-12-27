@@ -10,7 +10,7 @@ since: "1.10.0"
 - The export is read-only: it does not change data and adds nothing to a knowledge base.
 - The Excel (XLSX) file is saved as an artifact of the chat session.
 
-**Where to download it.** Open the *Artifacts* page and press *Download* next to the file.
+**Where to download it.** Press the name of the file in the answer. Or open the *Artifacts* page and press *Download* next to the file.
 
 The reports of an ACP qualification (one in Markdown and one in Excel) also appear among the chat's artifacts.
 

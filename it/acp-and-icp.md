@@ -33,7 +33,7 @@ Il pulsante **Scarica PDF** salva sul tuo computer il testo che stai guardando, 
 - Il PDF di un ACP dice da quante aziende è ricavato, ma non le elenca.
 - Mentre modifichi il testo il pulsante è spento: prima salva o annulla.
 
-Puoi anche chiederlo in chat, per esempio: «Fammi il PDF del CCO in uso». Il file compare nella pagina *Artefatti*.
+Puoi anche chiederlo in chat, per esempio: «Fammi il PDF del CCO in uso». La risposta contiene il file da scaricare, che resta anche nella pagina *Artefatti*.
 
 ## Le famiglie del CCO
 Ogni famiglia dell'offerta riceve un suo punteggio, quindi conta che Retriva le riconosca tutte. Quando apri la pagina per mettere in uso un CCO, un modello divide il testo in famiglie e parti generali, senza riscriverlo. Di solito serve meno di un minuto. Controlla il risultato:

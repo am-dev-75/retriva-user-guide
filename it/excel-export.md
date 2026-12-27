@@ -10,7 +10,7 @@ since: "1.10.0"
 - L'esportazione è in sola lettura: non modifica i dati e non aggiunge nulla a una knowledge base.
 - Il file Excel (XLSX) viene salvato come artefatto della sessione di chat.
 
-**Dove scaricarlo.** Apri la pagina *Artefatti* e premi *Scarica* accanto al file.
+**Dove scaricarlo.** Premi il nome del file nella risposta. In alternativa apri la pagina *Artefatti* e premi *Scarica* accanto al file.
 
 Anche i rapporti di una qualificazione ACP (uno in Markdown e uno in Excel) compaiono tra gli artefatti della chat.
 
