@@ -25,7 +25,7 @@ L'ACP ha due passi, come l'ICP e il CCO: prima c'è una **bozza**, poi la **mett
 
    Puoi anche decidere più tardi: tutte le bozze sono elencate nella scheda ACP di CRM Assistant.
 
-L'ACP è un riassunto dettagliato delle aziende da cui deriva, in italiano e in inglese, scritto da un modello con i loro dati accettati, comprese le descrizioni. Descrive i tuoi clienti e basta: non tiene conto della tua offerta (CCO) e non contiene punteggi né pesi. Se il modello non risponde, la bozza non viene creata, la coorte approvata resta e puoi ripetere la richiesta.
+L'ACP è un riassunto dettagliato delle aziende da cui deriva, in italiano e in inglese, scritto da un modello con i loro dati accettati, comprese le descrizioni. Descrive i tuoi clienti e basta: non tiene conto della tua offerta (CCO) e non contiene punteggi né pesi. Non dovrebbe nominare le aziende: se nel testo resta un nome, la pagina della bozza lo segnala e puoi correggerlo. In fondo trovi i dati del gruppo; con almeno dieci aziende, dei settori sono elencati quelli di due o più aziende e degli altri c'è solo il numero. Se il modello non risponde, la bozza non viene creata, la coorte approvata resta e puoi ripetere la richiesta.
 
 Nella pagina della bozza leggi prima il riassunto. Con *Correggi il testo* puoi modificarlo prima di metterlo in uso: correggi entrambe le lingue, perché se differiscono vale quella in italiano. Con meno di dieci aziende il profilo si basa su pochi esempi, e la pagina lo segnala.
 
@@ -47,7 +47,7 @@ Chiedi, per esempio, "genera l'ACP da tutti i clienti attivi". Retriva li prende
 
 Contano solo i valori accettati: quelli trovati da una ricerca e ancora in attesa di revisione non bastano. Un cliente aggiunto dopo la preparazione della proposta non viene compreso. Se invece cambiano i dati o il ruolo di un cliente già compreso, non viene applicato nulla: rifai la richiesta.
 
-Con migliaia di clienti la generazione può richiedere anche un quarto d'ora, e l'ACP elenca i settori più frequenti e dice quanti altri ce ne sono.
+Con migliaia di clienti la generazione può richiedere anche un quarto d'ora.
 
 Se preferisci decidere cliente per cliente, chiedi di preparare soltanto la coorte: la trovi in bozza e per ogni membro decidi se includerlo, escluderlo, pesarlo o segnalarlo come anomalo o con dati insufficienti. Poi chiedi di generare l'ACP da quella coorte.
 
@@ -63,6 +63,7 @@ Chiedi in chat, per esempio: «Elimina le coorti Clienti 2025 e Prova». Retriva
 Le aziende non vengono mai toccate. Se nel frattempo una delle coorti cambia, non viene applicato nulla e devi ripetere la richiesta.
 
 ## Fonti
+- retriva-core/specs/099-shorter-acp-text/spec.md (settori elencati e nomi delle aziende)
 - retriva-core/specs/098-acp-of-all-active-customers/spec.md (tutti i clienti attivi in una sola proposta)
 - retriva-core/specs/096-cco-in-use-and-verdict/spec.md (due passi per ACP, ICP e CCO: bozza e messa in uso)
 - retriva-core/specs/086-acp-generation-outcome/spec.md (esito della generazione: pagina, pannello, avviso, chat)
