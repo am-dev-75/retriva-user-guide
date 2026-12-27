@@ -31,6 +31,8 @@ Each company can use Creditsafe, Apollo, both or neither. If you approve the pai
 - **Apollo only:** employees, industry and other company data, but no financial score. When the company has no website in the DBH, the research agent looks for one first, and Apollo uses it. If it finds none, Apollo searches by name and country.
 - **Neither:** free research only.
 
+**How Creditsafe recognizes the company.** With the VAT or registration number, a similar name is enough. Without a number, the name must be the same and the postcode, the city or the street must agree. Capitals, dots, accents and a legal form written in another way do not count: "Alfa Meccanica SpA" and "ALFA MECCANICA S.P.A." are the same company.
+
 The estimate counts only the services you chose. The proposal page shows, for each company, the services and the most calls each may make. Retriva cannot call a service you left out: the status page shows it as *not requested*. To change the choice, ask again in the chat: Retriva prepares a new estimate.
 
 ## Identifying customers without an identifier
@@ -116,7 +118,7 @@ You can follow it in three ways:
 
   The box *Waiting for you* counts those to confirm and to review. Choose it to see only those.
 
-  Open the job to see, company by company, the identification, Creditsafe and Apollo outcome, the companies to choose, and which data were found or are missing. For example: Creditsafe "not found" or "no VAT or registration number". This page shows the names of the data, not the values: you compare the values on the review page. The job stays visible for 90 days, even after a restart. The page shows the latest 50 jobs;
+  Open the job to see, company by company, the identification, Creditsafe and Apollo outcome, the companies to choose, and which data were found or are missing. For example: Creditsafe "not found" or "no VAT or registration number". If you read that *our Creditsafe account cannot read reports of this country*, the company was found but its score cannot be downloaded: ask Creditsafe to enable the reports of that country for the API. Meanwhile you can enter the score by hand. This page shows the names of the data, not the values: you compare the values on the review page. The job stays visible for 90 days, even after a restart. The page shows the latest 50 jobs;
 - **on the proposal page**: after the commit, the enrichment item shows the job id and a link to the status page;
 - **in the chat and with a notice**: when the job ends, Retriva tells you how it went at your next message in the same conversation, once. It asks you to check the values only if something is still to be decided. The WebUI also shows a notice on any page, once per job.
 
@@ -138,6 +140,7 @@ If a job stops making progress for 30 minutes, for example because the service r
 - retriva-core/specs/074-enrich-chosen-companies/spec.md (chosen customers without a cohort, customers only, at most 500)
 - retriva-core/specs/055-provider-backed-acp-enrichment/spec.md (source order, precedence, estimate and approval, sample, domain on acceptance)
 - retriva-crm-assistant/src/retriva_crm_assistant/postgres/qualification/enrichment/service.py (compute_paid_estimate, _execute, accept_job_evidence)
+- retriva-crm-assistant/src/retriva_crm_assistant/creditsafe/resolver.py (how Creditsafe recognizes the company)
 - retriva-crm-assistant/src/retriva_crm_assistant/creditsafe/firmographics.py (data read from the Creditsafe report, ranges and currencies as notes)
 - retriva-crm-assistant/src/retriva_crm_assistant/postgres/qualification/enrichment/apollo_stage.py (Apollo name and country search, unique result only)
 - retriva-crm-assistant/src/retriva_crm_assistant/postgres/qualification/enrichment/paid_ledger.py (per-job and per-day limits, durable)

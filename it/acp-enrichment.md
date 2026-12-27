@@ -31,6 +31,8 @@ Ogni azienda può usare Creditsafe, Apollo, entrambi o nessuno dei due. Se appro
 - **Solo Apollo:** dipendenti, settore e altri dati dell'azienda, ma nessuno score finanziario. Se l'azienda non ha un sito nel DBH, l'agente di ricerca lo cerca prima e Apollo usa quello. Se non lo trova, Apollo cerca per nome e paese.
 - **Nessuno dei due:** solo ricerche gratuite.
 
+**Come Creditsafe riconosce l'azienda.** Con la partita IVA o il numero di registrazione, basta che il nome sia simile. Senza numero, il nome deve essere lo stesso e deve coincidere il CAP, la città o la via. Maiuscole, punti, accenti e forma societaria scritta in un altro modo non contano: "Alfa Meccanica SpA" e "ALFA MECCANICA S.P.A." sono la stessa azienda.
+
 La stima conta solo i servizi che hai scelto. La pagina della proposta mostra, per ogni azienda, i servizi e il numero massimo di chiamate. Retriva non può chiamare un servizio che hai escluso: la pagina di stato lo mostra come *non richiesta*. Per cambiare la scelta, chiedi di nuovo in chat: Retriva prepara una nuova stima.
 
 ## Identificare i clienti senza identificativo
@@ -116,7 +118,7 @@ Puoi seguirlo in tre modi:
 
   Il riquadro *In attesa di te* conta quelli da confermare e da rivedere. Se lo scegli, vedi solo quelli.
 
-  Apri il lavoro per vedere, azienda per azienda, l'esito dell'identificazione, di Creditsafe e di Apollo, con le aziende da scegliere e quali dati sono stati trovati o mancano. Per esempio: Creditsafe "non trovata" o "mancano partita IVA o numero di registrazione". Questa pagina mostra i nomi dei dati, non i valori: i valori li confronti nella pagina di revisione. Il lavoro resta visibile per 90 giorni, anche dopo un riavvio. La pagina mostra gli ultimi 50 lavori;
+  Apri il lavoro per vedere, azienda per azienda, l'esito dell'identificazione, di Creditsafe e di Apollo, con le aziende da scegliere e quali dati sono stati trovati o mancano. Per esempio: Creditsafe "non trovata" o "mancano partita IVA o numero di registrazione". Se leggi che *il nostro account Creditsafe non può leggere i report di questo paese*, l'azienda è stata trovata ma lo score non si può scaricare: chiedi a Creditsafe di attivare i report di quel paese per le API. Intanto puoi inserire lo score a mano. Questa pagina mostra i nomi dei dati, non i valori: i valori li confronti nella pagina di revisione. Il lavoro resta visibile per 90 giorni, anche dopo un riavvio. La pagina mostra gli ultimi 50 lavori;
 - **nella pagina della proposta**: dopo il commit, la voce dell'arricchimento mostra l'identificativo del lavoro e il link alla pagina di stato;
 - **in chat e con un avviso**: quando il lavoro finisce, al tuo messaggio successivo nella stessa conversazione Retriva ti dice com'è andato, una volta sola. Ti invita a controllare i valori solo se resta qualcosa da decidere. La WebUI mostra anche un avviso su qualsiasi pagina, una volta per lavoro.
 
@@ -138,6 +140,7 @@ Se un lavoro smette di avanzare per 30 minuti, per esempio per un riavvio del se
 - retriva-core/specs/074-enrich-chosen-companies/spec.md (clienti scelti senza coorte, solo clienti, al massimo 500)
 - retriva-core/specs/055-provider-backed-acp-enrichment/spec.md (ordine delle fonti, precedenza, stima e approvazione, campione, dominio all'accettazione)
 - retriva-crm-assistant/src/retriva_crm_assistant/postgres/qualification/enrichment/service.py (compute_paid_estimate, _execute, accept_job_evidence)
+- retriva-crm-assistant/src/retriva_crm_assistant/creditsafe/resolver.py (come Creditsafe riconosce l'azienda)
 - retriva-crm-assistant/src/retriva_crm_assistant/creditsafe/firmographics.py (dati letti dal report Creditsafe, fasce e valute come note)
 - retriva-crm-assistant/src/retriva_crm_assistant/postgres/qualification/enrichment/apollo_stage.py (ricerca Apollo per nome e paese, solo risultato unico)
 - retriva-crm-assistant/src/retriva_crm_assistant/postgres/qualification/enrichment/paid_ledger.py (limiti per lavoro e per giorno, durevoli)
