@@ -33,7 +33,7 @@ Il punteggio complessivo combina i tre punteggi, con i pesi delle impostazioni, 
 | sotto 0,25 | *not a fit* |
 | non disponibile | *insufficient evidence* |
 
-Un solo punteggio basso, quindi, non basta a escludere un'azienda. Se il merito di credito è sotto la soglia, il punteggio complessivo è 0. Se manca il merito di credito o uno dei tre punteggi, per esempio perché le informazioni non bastano o il modello non risponde, il punteggio complessivo non c'è: non è uno zero, e il rapporto dice che cosa manca.
+Un solo punteggio basso, quindi, non basta a escludere un'azienda. Il merito di credito passa se è maggiore o uguale alla soglia: con soglia 0,60 uno score di 0,60 passa. Se è sotto la soglia, il punteggio complessivo è 0. Se manca il merito di credito o uno dei tre punteggi, per esempio perché le informazioni non bastano o il modello non risponde, il punteggio complessivo non c'è: non è uno zero, e il rapporto dice che cosa manca.
 
 Una qualificazione già conclusa tiene i suoi punteggi e il suo verdetto. Fino al 2026-12-26 il verdetto dipendeva solo dall'ACP: il rapporto lo segnala. Per avere il nuovo, qualifica di nuovo l'azienda.
 

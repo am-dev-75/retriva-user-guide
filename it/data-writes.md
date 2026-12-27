@@ -43,7 +43,7 @@ Restano comunque valide le regole di integrità: chiavi, collegamenti tra tabell
 
 Puoi inserire a mano lo score finanziario di una o più aziende, per esempio: «Inserisci questi score finanziari: Alfa Meccanica 0.5, Beta Robotica 0.72». Retriva cerca ogni nome nel DBH e prepara una sola proposta con una riga per azienda, con lo score attuale e quello nuovo. Se un nome corrisponde a più aziende, o a nessuna, te lo chiede invece di indovinare.
 
-- **Scala:** lo score va da 0 a 1. Retriva non converte mai una scala: per un valore come 72 ti chiede se intendi 0.72.
+- **Scala:** lo score va da 0 a 1. Retriva non converte mai una scala: per un valore come 72 ti chiede se intendi 0.72. Lo score che leggi sul sito di Creditsafe va da 1 a 100: dividilo per 100, come fa Retriva con quello che riceve da Creditsafe. Per esempio 47 diventa 0.47.
 - **Quale score conta:** lo score manuale vale più di quello di Creditsafe e non scade, finché non lo sostituisci o lo chiudi. Gli aggiornamenti di Creditsafe restano registrati, ma non lo sostituiscono.
 - **Chiudere uno score manuale:** chiedi di toglierlo («togli lo score manuale di Alfa Meccanica»). L'azienda torna allo score di Creditsafe, se c'è.
 - **Storico:** ogni score inserito resta nello storico, anche quando lo sostituisci.

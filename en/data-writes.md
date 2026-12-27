@@ -43,7 +43,7 @@ The integrity rules still hold: keys, links between tables, allowed values and t
 
 You can enter the financial score of one or more companies by hand, for example: "Enter these financial scores: Alfa Meccanica 0.5, Beta Robotica 0.72". Retriva looks up each name in the DBH and prepares one proposal with a row per company, showing the current score and the new one. If a name matches several companies, or none, it asks you instead of guessing.
 
-- **Scale:** a score goes from 0 to 1. Retriva never converts a scale: for a value like 72 it asks whether you mean 0.72.
+- **Scale:** a score goes from 0 to 1. Retriva never converts a scale: for a value like 72 it asks whether you mean 0.72. The score you read on the Creditsafe site goes from 1 to 100: divide it by 100, as Retriva does with the one it receives from Creditsafe. For example, 47 becomes 0.47.
 - **Which score counts:** a manual score counts over the Creditsafe one and never goes stale, until you replace it or end it. Creditsafe updates are still recorded, but they do not replace it.
 - **Ending a manual score:** ask to remove it ("remove the manual score of Alfa Meccanica"). The company goes back to its Creditsafe score, if it has one.
 - **History:** every score you enter stays in the history, even when you replace it.

@@ -33,7 +33,7 @@ The overall score combines the three scores, with the weights in the settings, a
 | below 0.25 | *not a fit* |
 | not available | *insufficient evidence* |
 
-So a single low score is not enough to rule a company out. If the credit score is below the threshold, the overall score is 0. If the credit score or one of the three scores is missing, for example because there is not enough information or the model does not answer, there is no overall score: it is not a zero, and the report says what is missing.
+So a single low score is not enough to rule a company out. The credit score passes when it is greater than or equal to the threshold: with a threshold of 0.60, a score of 0.60 passes. If it is below the threshold, the overall score is 0. If the credit score or one of the three scores is missing, for example because there is not enough information or the model does not answer, there is no overall score: it is not a zero, and the report says what is missing.
 
 A finished qualification keeps its scores and its verdict. Until 2026-12-26 the verdict depended on the ACP only, and the report says so. To get the new one, qualify the company again.
 
