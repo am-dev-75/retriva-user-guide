@@ -18,6 +18,7 @@ L'ACP ha due passi, come l'ICP e il CCO: prima c'è una **bozza**, poi la **mett
    In alternativa puoi arricchirla, cercarne settore e descrizione o inserire i valori nella sua scheda, poi rifare la richiesta. Non puoi includere un'azienda che non è un cliente attivo, o che è archiviata o unita a un'altra.
 3. **Conferma.** Retriva crea la coorte con quelle aziende e nessun'altra, la approva e genera la bozza dell'ACP. L'ACP in uso non cambia. Se i dati di un'azienda sono cambiati dopo la proposta, non viene applicato nulla: rifai la richiesta.
    La generazione richiede di solito meno di un minuto e la pagina dice che è in corso. Alla fine, in cima alla pagina e nel pannello delle modifiche, leggi se l'ACP è stato generato, con nome, versione, ora e link alla sua revisione, oppure perché non lo è stato. Se intanto sei passato a un'altra pagina di Retriva, l'esito compare lì in un avviso che resta finché non lo chiudi. Anche la risposta successiva in chat te lo dice.
+   Trovi ogni generazione anche in *Stato del sistema*, scheda *Generazioni ACP*: quelle che aspettano la tua conferma, quelle in corso e quelle finite, con inizio, fine e durata. Se una è fallita, lì leggi perché e che cosa fare.
 4. **Decidi sulla bozza** nella sua pagina di revisione, che mostra il profilo, le aziende da cui deriva, l'ACP che sostituisce e che cosa cambia nel testo:
    - **Metti in uso**: la qualifica dei candidati lo usa da subito;
    - **Scarta la bozza**: l'ACP in uso non cambia.

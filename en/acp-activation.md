@@ -18,6 +18,7 @@ The ACP has two steps, like the ICP and the CCO: first there is a **draft**, the
    Otherwise you can enrich it, look for its sector and description or enter the values on its page, then ask again. You cannot include a company that is not an active customer, or that is archived or merged into another.
 3. **Confirm.** Retriva creates the cohort with exactly those companies, approves it and generates the ACP draft. The ACP in use does not change. If the data of a company changed after the proposal, nothing is applied: ask again.
    The generation usually takes less than a minute, and the page says it is running. At the end, the top of the page and the changes panel say whether the ACP was generated, with its name, version, time and the link to its review, or why it was not. If you moved to another page of Retriva meanwhile, the outcome appears there in a notice that stays until you close it. The next reply in the chat tells you too.
+   Every generation is also in the system status page, tab *ACP generations*: those that wait for you to confirm, those running and those that ended, with start, end and duration. If one failed, there you read why and what to do.
 4. **Decide on the draft** on its review page, which shows the profile, the companies it comes from, the ACP it replaces and what changes in the text:
    - **Put into use**: the qualification of candidates uses it from now on;
    - **Discard the draft**: the ACP in use does not change.
