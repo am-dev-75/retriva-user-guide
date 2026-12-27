@@ -16,7 +16,7 @@ The ACP has two steps, like the ICP and the CCO: first there is a **draft**, the
    - **Include them anyway**: the company takes part with the data it has. Missing data is neither counted nor invented, and the ACP draft says which companies were included this way.
 
    Otherwise you can enrich it, look for its sector and description or enter the values on its page, then ask again. You cannot include a company that is not an active customer, or that is archived or merged into another.
-3. **Confirm.** Retriva creates the cohort with exactly those companies, approves it and generates the ACP draft. The ACP in use does not change. If the data of a company changed after the proposal, nothing is applied: ask again.
+3. **Confirm.** Retriva creates the cohort with exactly those companies, approves it and generates the ACP draft. The ACP in use does not change, unless you choose *Put the new ACP into use as soon as it is ready* (see below). If the data of a company changed after the proposal, nothing is applied: ask again.
    The generation usually takes less than a minute, and the page says it is running. At the end, the top of the page and the changes panel say whether the ACP was generated, with its name, version, time and the link to its review, or why it was not. If you moved to another page of Retriva meanwhile, the outcome appears there in a notice that stays until you close it. The next reply in the chat tells you too.
    Every generation is also in the system status page, tab *ACP generations*: those that wait for you to confirm, those running and those that ended, with start, end and duration. If one failed, there you read why and what to do.
 4. **Decide on the draft** on its review page, which shows the profile, the companies it comes from, the ACP it replaces and what changes in the text:
@@ -31,13 +31,14 @@ On the draft's page you read the summary first. With *Correct the text* you can 
 
 ## From a cohort that already exists
 Ask, for example, "generate the ACP from the cohort Customers 2026". You can use its name or its identifier. If the name matches more than one cohort, Retriva asks which. There is one proposal, and it uses the latest version of the cohort:
-- if it is a **draft** with every member decided, confirming approves it and generates the ACP draft. The approval is permanent;
+- if it is a **draft**, confirming approves it and generates the ACP draft. If some companies are still to be decided, confirming decides them too: active customers with the data needed come in, the others stay out, or come in anyway if you choose so. The table shows which ones they are. Decisions already taken do not change. The approval is permanent;
 - if it is **approved**, the ACP draft is generated and the cohort does not change;
 - if it is approved but some companies lack data, you choose on the page as above. If you go on without them, Retriva approves a new version of the cohort, with the same companies and today's data. The earlier version stays in the history.
 
-If some members are still to be decided, Retriva prepares no proposal and tells you how many they are and the first names.
+"Approve the cohort", without mentioning the ACP, only approves it. That page also offers the choice about the companies that lack data, and decides those still to be decided.
 
-"Approve the cohort", without mentioning the ACP, only approves it. That page also offers the choice about the companies that lack data.
+## Putting it into use as soon as it is ready
+The review page of the request has the checkbox *Put the new ACP into use as soon as it is ready*. It is off, because at that moment nobody has read the text. If you turn it on, the new ACP replaces the one in use at once. It still stays a draft, and Retriva tells you why, if the check of the text gives a warning, if another ACP was put into use meanwhile, or if you do not have the permission to put it into use.
 
 ## Who would take part now
 Before generating the ACP you can ask, for example, "how many customers would take part in the ACP now, and what do the others lack?". Retriva answers with the same check as the review page: how many take part, how many do not and for which missing data, and for how many it is enough to accept values already found. You can ask for the names of one group. It prepares and changes nothing.
@@ -49,7 +50,9 @@ Only accepted values count: values found by a search and still waiting for revie
 
 With thousands of customers the generation can take a quarter of an hour.
 
-If you prefer to decide customer by customer, ask to prepare only the cohort: you find it as a draft, and for each member you decide whether to include it, exclude it, weight it, or flag it as an outlier or as having insufficient data. Then you ask to generate the ACP from that cohort.
+If you prefer to decide customer by customer, ask to prepare the cohort **as a draft**: for each member you decide whether to include it, exclude it, weight it, or flag it as an outlier or as having insufficient data. Then you ask to generate the ACP from that cohort.
+
+If you only ask to create a cohort, confirming creates it already approved: you do not approve it again.
 
 There is one ACP in use at a time, and each time one is put into use it is recorded. To go back to an earlier ACP, open it from the list of earlier versions in the ACP tab and put it into use again. The same tab tells the name of the ACP in use and how many customers it was made from.
 
@@ -77,6 +80,7 @@ Ask in the chat, for example: "Delete the cohorts Customers 2025 and Trial". Ret
 Companies are never touched. If one of the cohorts changes in the meantime, nothing is applied and you need to ask again.
 
 ## Sources
+- retriva-core/specs/102-one-approval/spec.md (one request, one review page, one confirmation)
 - retriva-core/specs/101-acp-prompt/spec.md (prompt of the ACP: reading, changing, versions)
 - retriva-core/specs/099-shorter-acp-text/spec.md (sectors listed and names of companies)
 - retriva-core/specs/098-acp-of-all-active-customers/spec.md (all the active customers in one proposal)
@@ -86,6 +90,6 @@ Companies are never touched. If one of the cohorts changes in the meantime, noth
 - retriva-core/specs/095-answers-checked-against-data/spec.md (who would take part now)
 - retriva-core/specs/082-acp-from-existing-cohort/spec.md (one proposal from a cohort, choice about the companies that lack data, new version)
 - retriva-crm-assistant/README.md ("How it works": cohort, generation, approval, activation)
-- retriva-gateway/src/retriva_gateway/agent/tools.py (propose_acp_cohort, update_acp_cohort_member, approve_acp_cohort, generate_acp, submit_acp_for_review, approve_acp, activate_acp, rollback_acp_activation)
+- retriva-gateway/src/retriva_gateway/agent/tools.py (propose_acp_cohort, update_acp_cohort_member, approve_acp_cohort, generate_acp, activate_acp, rollback_acp_activation)
 - retriva-crm-assistant/docs/acp-replacement-activation-slice-c2.md (replacing an active ACP is a separate governed operation)
 - retriva-core/specs/080-acp-from-chosen-customers/spec.md (one proposal from named customers, one review page for the ACP)

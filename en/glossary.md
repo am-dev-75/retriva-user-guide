@@ -13,7 +13,7 @@ since: "1.10.0"
 - **Addressed company**: a company for which an outbound campaign action was actually carried out (the ADDRESS_CONFIRMED event).
 - **Grace period**: the period, in calendar days, during which an addressed company cannot enter a new campaign.
 - **Campaign code**: the unique, human-readable identifier of a campaign, for example 2026-CRA-IT.
-- **Import batch**: the analyzed rows of a file, waiting for review, approval and commit.
+- **Import batch**: the analyzed rows of a file, waiting for review and confirmation.
 - **AMBIGUOUS_MATCH**: an import row that resembles existing companies by name only; it needs your choice.
 - **CONFLICT**: an import row blocked by an identifier already assigned to another company.
 - **Session artifact**: a file generated in a chat (for example an Excel file), downloadable from the *Artifacts* page.

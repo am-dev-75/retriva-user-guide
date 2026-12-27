@@ -10,8 +10,7 @@ L'importazione porta nel database aziendale le aziende di un file ERP. Prima di 
 1. **Allega il file** ERP (Excel) alla chat e chiedi di importare le aziende.
 2. **Analisi.** Retriva prepara un *batch* con le modifiche proposte, i conflitti e un link per la revisione. L'analisi non modifica mai i dati. Se il tipo di file è ambiguo, ti chiede quale profilo usare; se lo stesso file è già stato analizzato, ti dice lo stato del batch esistente.
 3. **Revisione.** Il link apre la pagina di revisione dell'import; la trovi anche sotto *Import* nella pagina *Modifiche*. Vedi *La pagina di revisione* qui sotto.
-4. **Approvazione.** *Approva* nella pagina di revisione. Resta disattivato, con il motivo, finché ci sono righe che attendono la tua decisione.
-5. **Commit.** Solo se lo chiedi esplicitamente, Retriva scrive nel database e ti restituisce il rapporto di cosa è stato creato o aggiornato. Il commit è una transazione unica e ripetibile: se un conflitto lo blocca, nulla viene scritto e puoi riprovare.
+4. **Conferma.** *Conferma* nella pagina di revisione approva l'import e lo scrive nel database: non serve altro. Resta disattivato, con il motivo, finché ci sono righe che attendono la tua decisione. Puoi anche chiederlo in chat. La scrittura è unica e ripetibile: se un conflitto la blocca, nulla viene scritto e puoi riprovare.
 
 ## La pagina di revisione
 
@@ -28,7 +27,7 @@ La pagina mostra il file in un'unica tabella, una riga per ogni riga del file: l
 
 Il nome in *Azienda nel DBH*, e quello di ogni candidata, apre la pagina dell'azienda (vedi *La pagina dell'organizzazione*).
 
-La barra delle azioni mantiene le regole dell'import: *Approva* (anche con le proposte in attesa), *Conferma* su un import approvato, *Rifiuta l'import*. *Dettagli tecnici* mostra i codici delle righe; *Console tecnica* apre i controlli di dettaglio (data della campagna, data di contatto, singole proposte).
+La barra delle azioni mantiene le regole dell'import: *Conferma*, che accetta anche le proposte in attesa e dice quante sono, e *Rifiuta l'import*. *Dettagli tecnici* mostra i codici delle righe; *Console tecnica* apre i controlli di dettaglio (data della campagna, data di contatto, singole proposte).
 
 **Esito di ogni riga:** *CREATE_ORGANIZATION* (nuova azienda), *UPDATE_EXISTING* (aggiorna un'azienda esistente), *NO_CHANGE* (nessuna modifica), *CONFLICT*, *AMBIGUOUS_MATCH*, *REJECTED_ROW* (riga scartata) e *INTERNAL_OR_TEST_ENTITY* (record interno o di prova, mai applicato).
 
@@ -36,6 +35,7 @@ La barra delle azioni mantiene le regole dell'import: *Approva* (anche con le pr
 - **AMBIGUOUS_MATCH:** la riga somiglia a una o più aziende solo per il nome. Un nome da solo non autorizza mai una scrittura: devi scegliere la corrispondenza giusta oppure scartare la riga.
 
 ## Fonti
+- retriva-core/specs/102-one-approval/spec.md (una richiesta, una pagina di revisione, una conferma)
 - retriva-gateway/src/retriva_gateway/agent/tools.py (analyze_company_import, commit_company_import)
 - retriva-crm-assistant/src/retriva_crm_assistant/postgres/imports/matcher.py (regole di corrispondenza; AMBIGUOUS_MATCH, CONFLICT)
 - retriva-crm-assistant/docs/erp-customer-identity-delivery.md (elenco delle disposizioni di riga)

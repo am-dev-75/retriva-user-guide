@@ -8,7 +8,7 @@ since: "1.10.0"
 Knowing the limits helps you phrase requests that work.
 
 - **It answers from your organization's data**: the documents of the knowledge bases and the company database. In chat it has no general web search tool.
-- **It does not change data without an explicit request.** Important operations (approving, activating, importing) need a separate step.
+- **It does not change data without an explicit request.** Important operations (approving, activating, importing) go through a review page: one confirmation is enough, and what you confirm is in force at once.
 - **It understands what you ask from the context, not from keywords.** Retriva reads each message with the conversation, its files and the pending changes, and always answers. Data changes become proposals, which you confirm on the review page. Some actions on campaigns, exclusions, grace policies, the ACP and paid runs still change data directly: if you ask for one together with other things, Retriva does the rest and tells you to ask for it in a message of its own.
 - **It does not invent or recompute** qualification scores and does not name the "ideal customer": the ACP describes observed recurring characteristics.
 - **It does not rewrite history.** Corrections are added as new entries.

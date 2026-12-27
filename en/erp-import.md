@@ -10,8 +10,7 @@ Importing brings the companies of an ERP file into the company database. There i
 1. **Attach the ERP file** (Excel) to the chat and ask to import the companies.
 2. **Analysis.** Retriva prepares a *batch* with the proposed changes, the conflicts and a review link. Analysis never changes data. If the file type is ambiguous it asks which profile to use; if the same file was already analyzed, it tells you the status of the existing batch.
 3. **Review.** The link opens the import's review page; you also find it under *Imports* on the *Changes* page. See *The review page* below.
-4. **Approval.** *Approve* on the review page. It stays disabled, with the reason, while rows wait for your decision.
-5. **Commit.** Only when you explicitly ask for it, Retriva writes to the database and returns the report of what was created or updated. The commit is a single, repeatable transaction: if a conflict blocks it, nothing is written and you can retry.
+4. **Confirm.** *Confirm* on the review page approves the import and writes it to the database: nothing else is needed. It stays disabled, with the reason, while rows wait for your decision. You can also ask for it in the chat. The writing is a single, repeatable transaction: if a conflict blocks it, nothing is written and you can retry.
 
 ## The review page
 
@@ -28,7 +27,7 @@ The page shows the file in one table, one line per row: the company in the file,
 
 The name in *Company in the DBH*, and each candidate's name, opens the company's page (see *The organization page*).
 
-The actions bar keeps the rules of the import: *Approve* (also with the pending proposals), *Commit* on an approved import, *Reject import*. *Technical details* shows the row codes; *Technical console* opens the detailed controls (campaign date, addressed date, single proposals).
+The actions bar keeps the rules of the import: *Confirm*, which also accepts the pending proposals and says how many they are, and *Reject import*. *Technical details* shows the row codes; *Technical console* opens the detailed controls (campaign date, addressed date, single proposals).
 
 **Outcome of each row:** *CREATE_ORGANIZATION* (new company), *UPDATE_EXISTING* (updates an existing company), *NO_CHANGE*, *CONFLICT*, *AMBIGUOUS_MATCH*, *REJECTED_ROW* and *INTERNAL_OR_TEST_ENTITY* (an internal or test record, never applied).
 
@@ -36,6 +35,7 @@ The actions bar keeps the rules of the import: *Approve* (also with the pending 
 - **AMBIGUOUS_MATCH:** the row resembles one or more companies by name only. A name alone never authorizes a write: you must choose the right match or reject the row.
 
 ## Sources
+- retriva-core/specs/102-one-approval/spec.md (one request, one review page, one confirmation)
 - retriva-gateway/src/retriva_gateway/agent/tools.py (analyze_company_import, commit_company_import)
 - retriva-crm-assistant/src/retriva_crm_assistant/postgres/imports/matcher.py (matching rules; AMBIGUOUS_MATCH, CONFLICT)
 - retriva-crm-assistant/docs/erp-customer-identity-delivery.md (list of row dispositions)

@@ -82,9 +82,10 @@ Nella pagina di revisione:
 - **Campi:** *Solo i campi che cambiano* nasconde i campi che non cambiano in nessuna riga visibile. *Mostra i campi tecnici* mostra i valori impostati da Retriva (identificativi, fonte, impronta). *Prima e dopo affiancati* mostra due colonne per campo.
 - **Righe nuove e rimosse:** una riga nuova ha l'etichetta *Nuovo*; una riga rimossa è barrata.
 - **CSV:** *Scarica CSV* salva le righe che vedi.
-- **Decidere:** la barra in basso conferma i blocchi selezionati, rimuove un blocco o scarta tutto. Per rimuovere un blocco aprilo prima nell'elenco; se ne resta uno solo da decidere, non serve. Quando non c'è più nulla da decidere la richiesta si chiude. Se scarti dopo aver già confermato una parte, ciò che è stato applicato resta. Dopo la conferma la pagina resta e mostra l'esito di ogni blocco.
+- **Decidere:** la barra in basso conferma i blocchi selezionati, rimuove un blocco o scarta tutto. Per rimuovere un blocco aprilo prima nell'elenco; se ne resta uno solo da decidere, non serve. Quando non c'è più nulla da decidere la richiesta si chiude. Se scarti dopo aver già confermato una parte, ciò che è stato applicato resta. Dopo la conferma la pagina resta e mostra l'esito di ogni blocco. Accanto al pulsante di conferma leggi che cosa sarà in vigore dopo; con l'esito, che cosa lo è adesso. Una richiesta si conferma una volta sola. Se ti manca un permesso per farla entrare in vigore, la pagina lo dice prima: puoi confermare lo stesso, e a chi ha quel permesso basterà una conferma.
 
 ## Fonti
+- retriva-core/specs/102-one-approval/spec.md (una richiesta, una pagina di revisione, una conferma)
 - retriva-core/specs/056-generic-data-writes/spec.md (tabelle modificabili, controlli, anteprima annullata, STALE alla conferma, limiti)
 - retriva-core/docs/adr/adr-053-generic-writes-declared-operation.md
 - retriva-core/src/retriva/data_access/write_service.py (preview, commit, limiti, audit)

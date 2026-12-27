@@ -82,9 +82,10 @@ On the review page:
 - **Fields:** *Only fields that change* hides fields that change on no visible row. *Show technical fields* shows the values Retriva sets (ids, source, fingerprint). *Before and after side by side* shows two columns per field.
 - **New and removed rows:** a new row has the *New* label; a removed row is struck through.
 - **CSV:** *Download CSV* saves the rows you see.
-- **Deciding:** the bar at the bottom commits the selected blocks, removes a block or discards everything. To remove a block, open it first in the list; when only one is left to decide, you do not need to. When nothing is left to decide, the request closes. If you discard after committing a part, what was applied stays. After the commit the page stays and shows each block's result.
+- **Deciding:** the bar at the bottom commits the selected blocks, removes a block or discards everything. To remove a block, open it first in the list; when only one is left to decide, you do not need to. When nothing is left to decide, the request closes. If you discard after committing a part, what was applied stays. After the commit the page stays and shows each block's result. Next to the confirm button you read what will be in force afterwards; with the result, what is in force now. A request is confirmed only once. If you lack a permission to put it into force, the page says so first: you can still confirm, and one confirmation by somebody who has that permission will be enough.
 
 ## Sources
+- retriva-core/specs/102-one-approval/spec.md (one request, one review page, one confirmation)
 - retriva-core/specs/056-generic-data-writes/spec.md (writable tables, checks, rolled-back preview, STALE on commit, limits)
 - retriva-core/docs/adr/adr-053-generic-writes-declared-operation.md
 - retriva-core/src/retriva/data_access/write_service.py (preview, commit, limits, audit)

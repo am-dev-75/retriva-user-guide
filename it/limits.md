@@ -8,7 +8,7 @@ since: "1.10.0"
 Conoscere i limiti ti aiuta a formulare richieste che funzionano.
 
 - **Risponde dai dati della tua organizzazione**: i documenti delle knowledge base e il database aziendale. In chat non ha uno strumento di ricerca web generale.
-- **Non modifica dati senza una richiesta esplicita.** Le operazioni importanti (approvare, attivare, importare) richiedono un passaggio separato.
+- **Non modifica dati senza una richiesta esplicita.** Le operazioni importanti (approvare, attivare, importare) passano da una pagina di revisione: una sola conferma basta, e ciò che confermi è subito in vigore.
 - **Capisce cosa chiedi dal contesto, non da parole chiave.** Retriva legge ogni messaggio con la conversazione, i file e le modifiche in attesa, e risponde sempre. Le modifiche ai dati diventano proposte, che confermi tu nella pagina di revisione. Alcune azioni sulle campagne, sulle esclusioni, sui periodi di tolleranza, sull'ACP e le esecuzioni a pagamento modificano ancora i dati direttamente: se le chiedi insieme ad altro, Retriva fa il resto e ti dice di chiederle in un messaggio a parte.
 - **Non inventa né ricalcola punteggi** di qualificazione e non indica il "cliente ideale": l'ACP descrive caratteristiche ricorrenti osservate.
 - **Non riscrive lo storico.** Le correzioni si aggiungono come nuove voci.

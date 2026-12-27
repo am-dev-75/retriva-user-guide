@@ -13,7 +13,7 @@ since: "1.10.0"
 - **Azienda indirizzata**: azienda per cui un'azione di campagna in uscita è stata davvero svolta (evento ADDRESS_CONFIRMED).
 - **Grace period**: periodo, in giorni di calendario, durante il quale un'azienda indirizzata non può essere inserita in una nuova campagna.
 - **Codice campagna**: identificativo leggibile e unico di una campagna, per esempio 2026-CRA-IT.
-- **Batch di importazione**: l'insieme delle righe analizzate di un file, in attesa di revisione, approvazione e commit.
+- **Batch di importazione**: l'insieme delle righe analizzate di un file, in attesa di revisione e conferma.
 - **AMBIGUOUS_MATCH**: riga di importazione che somiglia ad aziende esistenti solo per il nome; serve la tua scelta.
 - **CONFLICT**: riga di importazione bloccata da un identificativo già assegnato a un'altra azienda.
 - **Artefatto di sessione**: file generato in una chat (per esempio un Excel), scaricabile dalla pagina *Artefatti*.
