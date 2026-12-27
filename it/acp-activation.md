@@ -46,7 +46,7 @@ Chiedi, per esempio, "genera l'ACP da tutti i clienti attivi". Retriva li prende
 
 Contano solo i valori accettati: quelli trovati da una ricerca e ancora in attesa di revisione non bastano. Un cliente aggiunto dopo la preparazione della proposta non viene compreso. Se invece cambiano i dati o il ruolo di un cliente già compreso, non viene applicato nulla: rifai la richiesta.
 
-Con migliaia di clienti la generazione richiede alcuni minuti, e l'ACP elenca i settori più frequenti e dice quanti altri ce ne sono.
+Con migliaia di clienti la generazione può richiedere anche un quarto d'ora, e l'ACP elenca i settori più frequenti e dice quanti altri ce ne sono.
 
 Se preferisci decidere cliente per cliente, chiedi di preparare soltanto la coorte: la trovi in bozza e per ogni membro decidi se includerlo, escluderlo, pesarlo o segnalarlo come anomalo o con dati insufficienti. Poi chiedi di generare l'ACP da quella coorte.
 

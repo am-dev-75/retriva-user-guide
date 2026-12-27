@@ -46,7 +46,7 @@ Ask, for example, "generate the ACP from all the active customers". Retriva take
 
 Only accepted values count: values found by a search and still waiting for review are not enough. A customer added after the proposal was prepared is not included. If the data or the role of a customer already included change, nothing is applied: make the request again.
 
-With thousands of customers the generation takes a few minutes, and the ACP lists the most frequent sectors and says how many more there are.
+With thousands of customers the generation can take a quarter of an hour, and the ACP lists the most frequent sectors and says how many more there are.
 
 If you prefer to decide customer by customer, ask to prepare only the cohort: you find it as a draft, and for each member you decide whether to include it, exclude it, weight it, or flag it as an outlier or as having insufficient data. Then you ask to generate the ACP from that cohort.
 
