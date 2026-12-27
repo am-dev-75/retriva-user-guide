@@ -53,6 +53,20 @@ If you prefer to decide customer by customer, ask to prepare only the cohort: yo
 
 There is one ACP in use at a time, and each time one is put into use it is recorded. To go back to an earlier ACP, open it from the list of earlier versions in the ACP tab and put it into use again. The same tab tells the name of the ACP in use and how many customers it was made from.
 
+## The prompt of the ACP
+
+In the ACP tab, below the profile, you find the prompt: the instructions Retriva gives to the model that writes the ACP. You see which version is in use, since when and who put it into use.
+
+With the permission `EDIT_ACP_PROMPT` you can modify it:
+1. Change the text and choose *Save draft*. Nothing changes yet.
+2. Choose *Put into use…*, check the differences and confirm. The next generations will use it; ACPs already written do not change.
+
+Every text put into use stays in the list of versions. To go back to an earlier one, open it and put it into use: it becomes a new version. The page of each new ACP says which version it was written with and opens that text; for those written before this feature there is only the label.
+
+If an update of Retriva brings a new text and you did not modify the prompt, the new one comes into use by itself. If you modified it, yours stays, and the tab offers to compare them.
+
+The second text, *Instructions to read the companies in groups*, is used only with very many companies, about 1,300 or more.
+
 ## Delete a cohort
 
 Ask in the chat, for example: "Delete the cohorts Customers 2025 and Trial". Retriva prepares one proposal for all of them, even with hundreds of members. The review page shows the creation date, the versions, the members and the ACPs that come from each.
@@ -63,6 +77,7 @@ Ask in the chat, for example: "Delete the cohorts Customers 2025 and Trial". Ret
 Companies are never touched. If one of the cohorts changes in the meantime, nothing is applied and you need to ask again.
 
 ## Sources
+- retriva-core/specs/101-acp-prompt/spec.md (prompt of the ACP: reading, changing, versions)
 - retriva-core/specs/099-shorter-acp-text/spec.md (sectors listed and names of companies)
 - retriva-core/specs/098-acp-of-all-active-customers/spec.md (all the active customers in one proposal)
 - retriva-core/specs/096-cco-in-use-and-verdict/spec.md (two steps for ACP, ICP and CCO: draft, then put into use)
