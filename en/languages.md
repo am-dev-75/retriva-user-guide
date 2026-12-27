@@ -11,7 +11,7 @@ since: "1.10.0"
 
 **Dates.** In every language dates are written as `2026-03-31`, and with a time as `2026-03-31 14:05`: on the pages, in the chat answers and in the files Retriva produces.
 
-**Voice dictation.** It is turned off in this version.
+**Voice dictation.** Click the microphone next to the chat box, speak, and click again to stop. The *IT* / *EN* button beside it tells the language you dictate in: one click changes it. When you change the language of the interface, dictation switches to the same language. If there is no microphone, dictation is turned off in your installation.
 
 ## Sources
 - retriva-core/specs/087-iso-dates/spec.md (date format)

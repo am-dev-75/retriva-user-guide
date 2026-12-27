@@ -11,7 +11,7 @@ The ACP has two steps, like the ICP and the CCO: first there is a **draft**, the
 
 ## From customers you name
 1. **Name the customers**, for example "create the ACP from these five customers: …". Retriva prepares one proposal.
-2. **Check the proposal.** It shows each company with industry, country, employees and revenue. A company without industry, country, and employees or revenue lacks what the profile needs: the page names it, says what is missing and asks you what to do. When the country is not among the accepted data, the one in the company's record counts. A proposal can hold up to 500 customers.
+2. **Check the proposal.** It shows each company with industry, country, employees and revenue. A company without industry, country, and employees or revenue lacks what the profile needs: the page names it, says what is missing and asks you what to do. When the country is not among the accepted data, the one in the company's record counts. You can name up to 500.
    - **Go on without them** is already selected: the company stays out, with the reason recorded.
    - **Include them anyway**: the company takes part with the data it has. Missing data is neither counted nor invented, and the ACP draft says which companies were included this way.
 
@@ -42,7 +42,13 @@ If some members are still to be decided, Retriva prepares no proposal and tells 
 Before generating the ACP you can ask, for example, "how many customers would take part in the ACP now, and what do the others lack?". Retriva answers with the same check as the review page: how many take part, how many do not and for which missing data, and for how many it is enough to accept values already found. You can ask for the names of one group. It prepares and changes nothing.
 
 ## From all the customers
-If you name no company, Retriva proposes every eligible customer as a draft cohort. For each member you decide whether to include it, exclude it, weight it, or flag it as an outlier or as having insufficient data. Then you ask to generate the ACP from that cohort. The last step is the same review page.
+Ask, for example, "generate the ACP from all the active customers". Retriva takes them all by itself, up to 10,000, with the same check described above, and prepares one proposal. The review page says that it covers all the active customers and how many they are, shows the companies without accepted data first and lets you choose, as for the customers you name: if you change nothing they stay out. With many companies the table shows 200 at a time, but the confirmation is always about all of them.
+
+Only accepted values count: values found by a search and still waiting for review are not enough. A customer added after the proposal was prepared is not included. If the data or the role of a customer already included change, nothing is applied: make the request again.
+
+With thousands of customers the generation takes a few minutes, and the ACP lists the most frequent sectors and says how many more there are.
+
+If you prefer to decide customer by customer, ask to prepare only the cohort: you find it as a draft, and for each member you decide whether to include it, exclude it, weight it, or flag it as an outlier or as having insufficient data. Then you ask to generate the ACP from that cohort.
 
 There is one ACP in use at a time, and each time one is put into use it is recorded. To go back to an earlier ACP, open it from the list of earlier versions in the ACP tab and put it into use again. The same tab tells the name of the ACP in use and how many customers it was made from.
 
@@ -56,6 +62,7 @@ Ask in the chat, for example: "Delete the cohorts Customers 2025 and Trial". Ret
 Companies are never touched. If one of the cohorts changes in the meantime, nothing is applied and you need to ask again.
 
 ## Sources
+- retriva-core/specs/098-acp-of-all-active-customers/spec.md (all the active customers in one proposal)
 - retriva-core/specs/096-cco-in-use-and-verdict/spec.md (two steps for ACP, ICP and CCO: draft, then put into use)
 - retriva-core/specs/086-acp-generation-outcome/spec.md (outcome of the generation: page, panel, notice, chat)
 - retriva-core/specs/084-acp-narrative-is-the-profile/spec.md (the ACP is the detailed summary, without CCO or scores; text correctable in the draft)

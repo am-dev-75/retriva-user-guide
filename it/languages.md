@@ -11,7 +11,7 @@ since: "1.10.0"
 
 **Date.** In qualunque lingua le date sono scritte come `2026-03-31`, e con l'ora come `2026-03-31 14:05`: nelle pagine, nelle risposte in chat e nei file prodotti da Retriva.
 
-**Dettatura vocale.** In questa versione è disattivata.
+**Dettatura vocale.** Fai clic sul microfono accanto alla casella della chat, parla e fai di nuovo clic per fermarti. Il pulsante *IT* / *EN* lì accanto dice in quale lingua detti: un clic la cambia. Quando cambi la lingua dell'interfaccia, la dettatura passa alla stessa lingua. Se il microfono non c'è, la dettatura è disattivata nella tua installazione.
 
 ## Fonti
 - retriva-core/specs/087-iso-dates/spec.md (formato delle date)

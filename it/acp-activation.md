@@ -11,7 +11,7 @@ L'ACP ha due passi, come l'ICP e il CCO: prima c'è una **bozza**, poi la **mett
 
 ## Da clienti che nomini tu
 1. **Nomina i clienti**, per esempio "crea l'ACP da questi cinque clienti: …". Retriva prepara una sola proposta.
-2. **Controlla la proposta.** Mostra ogni azienda con settore, paese, dipendenti e fatturato. Un'azienda senza settore, paese e almeno uno tra dipendenti e fatturato non ha i dati che servono al profilo: la pagina la nomina, dice che cosa manca e ti chiede che cosa fare. Se il paese non è tra i dati accettati, vale quello scritto nella scheda dell'azienda. Una proposta può contenere fino a 500 clienti.
+2. **Controlla la proposta.** Mostra ogni azienda con settore, paese, dipendenti e fatturato. Un'azienda senza settore, paese e almeno uno tra dipendenti e fatturato non ha i dati che servono al profilo: la pagina la nomina, dice che cosa manca e ti chiede che cosa fare. Se il paese non è tra i dati accettati, vale quello scritto nella scheda dell'azienda. Puoi nominarne fino a 500.
    - **Procedi senza** è la scelta già impostata: l'azienda resta fuori, con il motivo registrato.
    - **Includile comunque**: l'azienda partecipa con i dati che ha. Quelli mancanti non vengono contati né inventati, e la bozza dell'ACP indica quali aziende sono state incluse così.
 
@@ -42,7 +42,13 @@ Se ci sono membri ancora da decidere, Retriva non prepara la proposta e ti dice 
 Prima di generare l'ACP puoi chiedere, per esempio, "quanti clienti parteciperebbero all'ACP adesso, e che cosa manca agli altri?". Retriva risponde con lo stesso controllo della pagina di revisione: quanti partecipano, quanti no e per quale dato mancante, e per quanti basta accettare valori già trovati. Puoi chiedere i nomi di un gruppo. Non prepara e non cambia nulla.
 
 ## Da tutti i clienti
-Se non nomini aziende, Retriva propone tutti i clienti ammissibili come coorte in bozza. Per ogni membro decidi se includerlo, escluderlo, pesarlo o segnalarlo come anomalo o con dati insufficienti. Poi chiedi di generare l'ACP da quella coorte. L'ultimo passo è la stessa pagina di revisione.
+Chiedi, per esempio, "genera l'ACP da tutti i clienti attivi". Retriva li prende tutti da sé, fino a 10.000, con lo stesso controllo descritto sopra, e prepara una sola proposta. La pagina di revisione dice che riguarda tutti i clienti attivi e quanti sono, mostra per prime le aziende prive di dati accettati e ti fa scegliere, come per i clienti nominati: se non cambi nulla restano fuori. Se le aziende sono molte, la tabella ne mostra 200 alla volta, ma la conferma riguarda sempre tutte.
+
+Contano solo i valori accettati: quelli trovati da una ricerca e ancora in attesa di revisione non bastano. Un cliente aggiunto dopo la preparazione della proposta non viene compreso. Se invece cambiano i dati o il ruolo di un cliente già compreso, non viene applicato nulla: rifai la richiesta.
+
+Con migliaia di clienti la generazione richiede alcuni minuti, e l'ACP elenca i settori più frequenti e dice quanti altri ce ne sono.
+
+Se preferisci decidere cliente per cliente, chiedi di preparare soltanto la coorte: la trovi in bozza e per ogni membro decidi se includerlo, escluderlo, pesarlo o segnalarlo come anomalo o con dati insufficienti. Poi chiedi di generare l'ACP da quella coorte.
 
 C'è un solo ACP in uso alla volta, e ogni messa in uso è registrata. Per tornare a un ACP precedente, aprilo dall'elenco delle versioni precedenti nella scheda ACP e mettilo di nuovo in uso. La stessa scheda dice come si chiama l'ACP in uso e da quanti clienti è stato fatto.
 
@@ -56,6 +62,7 @@ Chiedi in chat, per esempio: «Elimina le coorti Clienti 2025 e Prova». Retriva
 Le aziende non vengono mai toccate. Se nel frattempo una delle coorti cambia, non viene applicato nulla e devi ripetere la richiesta.
 
 ## Fonti
+- retriva-core/specs/098-acp-of-all-active-customers/spec.md (tutti i clienti attivi in una sola proposta)
 - retriva-core/specs/096-cco-in-use-and-verdict/spec.md (due passi per ACP, ICP e CCO: bozza e messa in uso)
 - retriva-core/specs/086-acp-generation-outcome/spec.md (esito della generazione: pagina, pannello, avviso, chat)
 - retriva-core/specs/084-acp-narrative-is-the-profile/spec.md (l'ACP è il riassunto dettagliato, senza CCO né punteggi; testo correggibile nella bozza)
