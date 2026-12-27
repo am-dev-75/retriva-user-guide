@@ -25,6 +25,16 @@ La scheda dice quale versione è in uso e da quando, e avvisa se c'è una bozza.
 
 L'ICP e il CCO li scrivi tu. L'ACP lo genera Retriva dai tuoi clienti: vedi [Come si crea un ACP](acp-activation.md).
 
+## Scaricare un profilo in PDF
+Il pulsante **Scarica PDF** salva sul tuo computer il testo che stai guardando, da stampare o da mandare a qualcuno. È nelle schede ACP, ICP e CCO della pagina CRM Assistant e nella pagina di ogni versione.
+
+- Il PDF contiene tutto il testo; quello dell'ACP ha sia la parte in italiano sia quella in inglese.
+- In alto trovi il nome, la versione, se è in uso e la data. Se il testo non è in uso, ogni pagina lo dice: per esempio *Bozza, non in uso*.
+- Il PDF di un ACP dice da quante aziende è ricavato, ma non le elenca.
+- Mentre modifichi il testo il pulsante è spento: prima salva o annulla.
+
+Puoi anche chiederlo in chat, per esempio: «Fammi il PDF del CCO in uso». Il file compare nella pagina *Artefatti*.
+
 ## Le famiglie del CCO
 Ogni famiglia dell'offerta riceve un suo punteggio, quindi conta che Retriva le riconosca tutte. Quando apri la pagina per mettere in uso un CCO, un modello divide il testo in famiglie e parti generali, senza riscriverlo. Di solito serve meno di un minuto. Controlla il risultato:
 
@@ -39,5 +49,6 @@ Puoi provare una bozza prima di metterla in uso. Chiedi in chat, per esempio: «
 
 ## Fonti
 - retriva-core/specs/096-cco-in-use-and-verdict/spec.md (bozza e messa in uso, famiglie del CCO)
+- retriva-core/specs/100-profiles-in-pdf/spec.md (PDF di ACP, ICP e CCO)
 - retriva-crm-assistant/docs/adr/adr-017-icp-to-acp-migration.md (decisione, definizione, invarianti, semantica del fit)
 - retriva-crm-assistant/README.md (un ACP attivo; la qualificazione si lega alla versione attiva all'avvio)
